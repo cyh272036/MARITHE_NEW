@@ -9,8 +9,8 @@
 
   /* 상품 : style3.js 의 MFG_PRODUCTS (검색 팝업과 같은 데이터) 를 복사해서 씀 */
   var PRODUCTS = (window.MFG_PRODUCTS || []).map(function (p) { var o = {}; for (var k in p) o[k] = p[k]; return o; });
-  // 시안용 : 위 12개를 반복해서 24개로 채움 (실제 데이터 연결 시 삭제)
-  for (var r = 0; PRODUCTS.length < 24; r++) {
+  // 시안용 : 위 12개를 반복해서 28개로 채움 (와이드 배너 위 한 줄 추가 · 실제 데이터 연결 시 삭제)
+  for (var r = 0; PRODUCTS.length < 28; r++) {
     var base = PRODUCTS[r % 12], copy = {};
     for (var key in base) copy[key] = base[key];
     copy.badge = '';
@@ -31,7 +31,7 @@
   var COLORS = { '화이트': '#f4f2ec', '그레이': '#a9a9a9', '차콜': '#444', '네이비': '#1f2a44', '블루': '#4a6c9b', '브라운': '#7a5a40' };
   var SIZES = ['XS', 'S', 'M', 'L', 'XL'];
   var WIDE_AFTER = 12;     // 와이드 배너 위치 (상품 몇 개 뒤)
-  var SPLIT_AFTER = 16;   // 반반 배너 위치 (상품 몇 개 뒤)
+  var SPLIT_AFTER = 20;   // 반반 배너 위치 (상품 몇 개 뒤)
   var SPLIT_COUNT = 6;    // 반반 배너 왼쪽에서 넘겨 볼 상품 수 (상품 목록 앞에서부터)
 
   var grid = document.getElementById('plGrid');
