@@ -570,9 +570,9 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 .h2-btn:hover { background: #fff; color: var(--ink); }
 
-/* 왼쪽 아래 썸네일 목록 : 현재 슬라이드만 위로 길게 */
+/* 아래 가운데 썸네일 목록 : 현재 슬라이드만 위로 길게 */
 .h2-thumbs {
-  position: absolute; left: 4.2%; bottom: 3.5%; z-index: 5;
+  position: absolute; left: 0; right: 0; bottom: 3.5%; z-index: 5; width: max-content; margin: 0 auto;   /* 가운데 (transform 은 등장 효과가 써서 안 씀) */
   display: flex; align-items: flex-end; gap: 3px;
 }
 .h2-thumb { display: flex; flex-direction: column; align-items: center; gap: 9px; opacity: .75; transition: opacity .3s; }
@@ -599,7 +599,7 @@ input[type="search"]::-webkit-search-cancel-button {
       linear-gradient(to top, rgba(0,0,0,.45), rgba(0,0,0,0) 40%);
   }
   .h2-thumbs {
-    left: 0; right: 0; bottom: 28px;
+    left: 0; right: 0; bottom: 28px; width: auto; margin: 0;
     gap: 0; padding: 0 22px;
     overflow-x: auto; scrollbar-width: none;
   }
@@ -848,11 +848,11 @@ input[type="search"]::-webkit-search-cancel-button {
    - PC = 상단 메뉴 아래 오른쪽 500px 카드 (뒤 어둡게 X) / 모바일 = 아래에서 올라오는 시트 (뒤 어둡게 · 열려 있는 동안 Q&A 숨김) */
 .mpop { position: fixed; inset: 0; z-index: 96; pointer-events: none; }
 .mpop-dim { display: none; }
-.mpop-box {   /* PC : 상단 메뉴 바로 아래 오른쪽 (메인 문구 · 썸네일 · Q&A 와 겹치지 않음) · 살짝 내려오며 나타남 */
-  position: absolute; right: 30px; top: calc(var(--strip-h, 0px) + 88px);
+.mpop-box {   /* PC : 왼쪽 아래 (썸네일은 아래 가운데) · 살짝 올라오며 나타남 */
+  position: absolute; left: 30px; bottom: 30px;
   width: 500px; background: #fff; pointer-events: auto;
   box-shadow: 0 10px 34px rgba(0,0,0,.2);
-  opacity: 0; visibility: hidden; transform: translateY(-12px);
+  opacity: 0; visibility: hidden; transform: translateY(12px);
   transition: opacity .4s ease, transform .4s cubic-bezier(.22, 1, .36, 1), visibility 0s .4s;
 }
 .mpop.is-open .mpop-box { opacity: 1; visibility: visible; transform: none; transition: opacity .4s ease, transform .4s cubic-bezier(.22, 1, .36, 1); }
