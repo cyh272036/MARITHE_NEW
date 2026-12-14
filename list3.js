@@ -203,38 +203,22 @@
       stage.appendChild(el);
       return { d: d, el: el, img: el.querySelector('img') };
     });
-    // 옷마다 + 버튼 : 지금 룩 위에 그림 · 누르면(PC 는 올려도) 상품명 · 가격 태그 → 누르면 상품으로
+    // 옷마다 + 버튼 : 지금 룩 위에 그림 · 누르면 바로 상품 상세로 (정보 태그 없음)
     var PLUS = '<svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9"/></svg>';
-    var closeHot = function (except) {
-      ed.querySelectorAll('.pl-hot.is-open').forEach(function (h) {
-        if (h === except) return;
-        h.classList.remove('is-open'); h.querySelector('.pl-hot-btn').setAttribute('aria-expanded', 'false');
-      });
-    };
     var drawHot = function (el, lk) {
       el.querySelectorAll('.pl-hot').forEach(function (h) { h.remove(); });
       (lk.spots || []).forEach(function (s) {
-        var h = document.createElement('div');
-        h.className = 'pl-hot' + (s.x > 55 ? ' is-left' : '');   // 오른쪽 옷은 태그를 왼쪽으로
-        h.style.left = s.x + '%'; h.style.top = s.y + '%';
-        h.innerHTML = '<button type="button" class="pl-hot-btn" aria-expanded="false">' + PLUS + '</button>' +
-          '<a class="pl-hot-tag"><b></b><span></span></a>';
-        var btn = h.querySelector('.pl-hot-btn'), tag = h.querySelector('.pl-hot-tag');
-        btn.setAttribute('aria-label', s.name + ' 상품 보기');
-        tag.href = s.href;
-        tag.querySelector('b').textContent = s.name;
-        tag.querySelector('span').textContent = s.price;
-        btn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          var open = !h.classList.contains('is-open');
-          closeHot(h);
-          h.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        h.addEventListener('pointerdown', function (e) { e.stopPropagation(); });   // + · 태그 누를 땐 밀기로 안 넘어가게
-        el.appendChild(h);
+        var a = document.createElement('a');
+        a.className = 'pl-hot';
+        a.href = s.href;
+        a.style.left = s.x + '%'; a.style.top = s.y + '%';
+        a.innerHTML = PLUS;
+        a.setAttribute('aria-label', s.name + ' ' + s.price + ' 상품 보기');
+        a.setAttribute('draggable', 'false');
+        a.addEventListener('pointerdown', function (e) { e.stopPropagation(); });   // + 누를 땐 밀기로 안 넘어가게
+        el.appendChild(a);
       });
     };
-    document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.pl-hot')) closeHot(); });
     // which : 'side' = 양옆만 / 'cur' = 가운데만 / 없으면 전부
     // 왼쪽 아래 썸네일 줄 : 전체 룩 가로 나열 · 지금 룩 = 아래 검정 줄 · 누르면 그 룩으로
     var thumbs = document.createElement('ul');

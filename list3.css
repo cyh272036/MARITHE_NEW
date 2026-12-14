@@ -147,50 +147,19 @@ body.page-list { background: var(--paper); }
   height: 100%; width: auto; max-width: none; -webkit-user-drag: none; user-select: none;
   transition: opacity .35s ease;
 }
-.pl-edit-stage.is-swap .pl-edit-look img, .pl-edit-stage.is-swap .pl-hot { opacity: 0; }
+.pl-edit-stage.is-swap .pl-edit-look img, .pl-edit-stage.is-swap .pl-hot { opacity: 0; }   /* 바뀌는 순간 : 제자리에서 살짝 사라짐 → 다음 이미지로 나타남 */
 
-/* 옷마다 + 버튼 : 흰 동그라미 + 퍼지는 링 / 누르거나(PC 는 올려도) 상품명 · 가격 태그 */
-.pl-hot { position: absolute; z-index: 2; width: 26px; height: 26px; margin: -13px 0 0 -13px; transition: opacity .35s ease; }
-.pl-hot-btn {
-  position: relative; display: flex; align-items: center; justify-content: center;
-  width: 100%; height: 100%; border-radius: 50%;
-  background: rgba(255,255,255,.92); box-shadow: 0 1px 6px rgba(0,0,0,.16);
-  transition: transform .2s ease;
+/* 옷마다 + 버튼 : 흰 동그라미 · 누르면 바로 상품 상세 (효과 없음) */
+.pl-hot {
+  position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+  background: #fff; transition: opacity .35s ease;
 }
-.pl-hot-btn::before {
-  content: ""; position: absolute; inset: 0; border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.9); animation: plHotRing 2.4s ease-out infinite; pointer-events: none;
-}
-@keyframes plHotRing { 0% { transform: scale(1); opacity: .9; } 70%, 100% { transform: scale(1.8); opacity: 0; } }
-.pl-hot-btn svg { width: 10px; height: 10px; fill: none; stroke: var(--ink); stroke-width: 1.4; transition: transform .25s ease; }
-.pl-hot-btn:hover { transform: scale(1.1); }
-.pl-hot.is-open .pl-hot-btn svg { transform: rotate(45deg); }
-.pl-hot.is-open .pl-hot-btn::before { animation: none; opacity: 0; }
-.pl-hot-tag {
-  position: absolute; left: calc(100% + 8px); top: 50%; z-index: 1;
-  display: flex; flex-direction: column; gap: 3px; padding: 9px 13px;
-  background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.1);
-  font-size: 12px; line-height: 1.3; white-space: nowrap; text-align: left;
-  opacity: 0; visibility: hidden; transform: translate(-4px, -50%);
-  transition: opacity .2s ease, transform .2s ease, visibility 0s .2s;
-}
-.pl-hot-tag::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 10px; }   /* + 와 태그 사이 틈 : 마우스가 지나가도 안 닫힘 */
-.pl-hot.is-left .pl-hot-tag::before { right: auto; left: 100%; }
-.pl-hot-tag b { font-weight: 400; }
-.pl-hot-tag span { color: #666; }
-.pl-hot-tag:hover b { text-decoration: underline; text-underline-offset: 3px; }
-.pl-hot.is-left .pl-hot-tag { left: auto; right: calc(100% + 8px); transform: translate(4px, -50%); }
-.pl-hot.is-open { z-index: 3; }
-.pl-hot.is-open .pl-hot-tag { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity .2s ease, transform .2s ease; }
-@media (hover: hover) {
-  .pl-hot:hover { z-index: 3; }
-  .pl-hot:hover .pl-hot-tag { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity .2s ease, transform .2s ease; }
-}
+.pl-hot svg { width: 10px; height: 10px; fill: none; stroke: var(--ink); stroke-width: 1.4; }
 @media (max-width: 1024px) {
   .pl-hot { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
-  .pl-hot-btn svg { width: 9px; height: 9px; }
-  .pl-hot-tag { font-size: 11px; padding: 7px 10px; }
-}   /* 바뀌는 순간 : 제자리에서 살짝 사라짐 → 다음 이미지로 나타남 */
+  .pl-hot svg { width: 9px; height: 9px; }
+}
 
 .pl-edit-arrow {
   position: absolute; top: calc(var(--edit-pad) + var(--look-h) / 2); z-index: 3;
