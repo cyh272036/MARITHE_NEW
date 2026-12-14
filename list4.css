@@ -137,7 +137,7 @@ body.page-list { background: var(--paper); }
 /* 왼쪽 = 밝은 바탕 가운데 상품 하나 (이미지 · 상품명 · 가격) + 좌우 화살표 / 오른쪽 = 캠페인 이미지 꽉 차게 */
 .pl-split {
   grid-column: 1 / -1;
-  display: grid; grid-template-columns: 1fr 1fr;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);   /* minmax(0) : 슬라이드 트랙 폭 때문에 칸이 늘어나지 않게 */
   margin: 0 0 72px; background: #f7f7f7;   /* 아래 여백 = 상품 줄과 동일 */
 }
 .pl-split-left { display: flex; align-items: center; justify-content: center; padding: 70px 0; }
@@ -309,7 +309,7 @@ body.page-list { background: var(--paper); }
 
   /* 에디토리얼 : 제목 · 글 → 큰 룩(가운데) + 상품명 → 썸네일 줄(맨 아래 · 옆으로 스크롤) · 손가락으로 밀어 넘김 */
   .pl-wide { margin: 0 0 40px; }
-  .pl-split { grid-template-columns: 1fr; min-height: 0; margin: 0 0 40px; }
+  .pl-split { grid-template-columns: minmax(0, 1fr); margin: 0 0 40px; }
   .pl-split-visual { order: -1; aspect-ratio: 1 / 1; }   /* 모바일 : 캠페인 이미지 위 */
   .pl-split-left { padding: 36px 0 40px; }
   .pl-split-box { width: 62%; min-width: 0; }
