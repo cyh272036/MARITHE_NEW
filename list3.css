@@ -117,7 +117,6 @@ body.page-list { background: var(--paper); }
 .pl-wish svg { width: 18px; height: 18px; fill: none; stroke: #333; stroke-width: 1.4; stroke-linejoin: round; }
 .pl-wish.is-on svg { fill: #333; }
 .pl-thumb:hover .pl-wish, .pl-wish:focus-visible { opacity: 1; }
-@media (hover: none) { .pl-wish { opacity: 1; } }   /* 터치 기기는 호버가 없어 항상 보임 */
 
 .pl-info { padding: 12px 8px 0; }
 .pl-item { padding-bottom: 72px; }   /* 상품명 · 가격 아래 ~ 다음 줄 이미지까지 여백 */
