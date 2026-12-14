@@ -356,8 +356,9 @@ body.page-list { background: var(--paper); }
   .pl-feature-txt strong { font-size: 17px; margin: 0; }
   .pl-feature-txt small { font-size: 11px; }
 
-  .pl-pager { padding: 0 0 30px; gap: 8px; }
-  .pl-pager-prev, .pl-pager-next { margin: 0 6px; }
+  .pl-pager { padding: 0 0 30px; gap: 0; }   /* 모바일 : 칸 24px 붙여서 촘촘하게 */
+  .pl-pager button { min-width: 24px; }
+  .pl-pager-prev, .pl-pager-next { margin: 0 4px; }
   .pl-cat { bottom: 16px; }
   .pl-cat-btn { height: 52px; min-width: 170px; }
   .pl-cat-panel {
