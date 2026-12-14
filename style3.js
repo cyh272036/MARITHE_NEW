@@ -766,7 +766,7 @@
   }
 
   /* 메인 팝업 : 0.5초 뒤에 나타남 (메인에만 · #mainPop 이 있을 때)
-     - 슬라이드 : 좌우 화살표 · 스와이프/드래그 (자동 넘김 없음) · 끝에서 처음으로 이어짐 · 1 / 5 카운터
+     - 슬라이드 : 좌우 화살표 · 스와이프/드래그 (자동 넘김 없음) · 처음 · 마지막 장에서 멈춤 (화살표 연하게) · 1/5 카운터
      - 닫기 / 오늘 하루 보지 않기(시안이라 저장 안 함 · 새로고침하면 다시 뜸) / 모바일 바깥 어두운 곳 / ESC 로 닫힘
      - 팝업 위에서 휠 · 터치를 해도 섹션이 넘어가지 않게 막음 */
   var mpop = document.getElementById('mainPop');
@@ -777,38 +777,28 @@
     var mpNum = mpop.querySelector('.mpop-count b');
     mpop.querySelector('.mpop-count i').textContent = mpN;
     if (mpN < 2) { mpop.querySelector('.mpop-prev').hidden = true; mpop.querySelector('.mpop-next').hidden = true; }
-    // 무한 루프 : 앞에 마지막 장 복제 · 뒤에 첫 장 복제 → 5 → 1 / 1 → 5 도 같은 방향으로 이어서 넘어감
-    //   (복제에 도착하면 애니메이션 없이 진짜 위치로 몰래 이동 · mpPos = 복제 포함 트랙 위치)
-    if (mpN > 1) {
-      var mpFirst = mpSlides[0].cloneNode(true), mpLast = mpSlides[mpN - 1].cloneNode(true);
-      mpFirst.setAttribute('aria-hidden', 'true'); mpLast.setAttribute('aria-hidden', 'true');
-      mpTrack.appendChild(mpFirst);
-      mpTrack.insertBefore(mpLast, mpSlides[0]);
-      mpPos = 1;
-    }
+    // 처음 / 마지막 장에서 멈춤 (이어지지 않음) · 더 갈 수 없는 쪽 화살표는 연하게
+    var mpPrev = mpop.querySelector('.mpop-prev'), mpNext = mpop.querySelector('.mpop-next');
     var mpPaint = function (anim, dx) {
       mpTrack.classList.toggle('is-anim', !!anim);
-      mpTrack.style.transform = 'translateX(calc(' + (-mpPos * 100) + '% + ' + (dx || 0) + 'px))';
+      mpTrack.style.transform = 'translateX(calc(' + (-mpCur * 100) + '% + ' + (dx || 0) + 'px))';
     };
-    var mpSnap = function () {   // 복제 위치 → 진짜 위치 (눈에 안 보이게)
-      if (mpN < 2 || (mpPos > 0 && mpPos < mpN + 1)) return;
-      mpPos = mpPos === 0 ? mpN : 1;
-      mpPaint(false);
-      void mpTrack.offsetWidth;
+    var mpArrows = function () {
+      mpPrev.disabled = mpCur === 0;
+      mpNext.disabled = mpCur === mpN - 1;
     };
-    mpTrack.addEventListener('transitionend', function (e) { if (e.target === mpTrack) mpSnap(); });
-    var mpGo = function (n) {   // n = 진짜 번호 (-1 / mpN 이면 복제 쪽으로 이어서 넘어감)
+    var mpGo = function (n) {
       if (mpN < 2) return;
-      mpSnap();
-      var d = Math.max(-1, Math.min(1, n - mpCur));
-      mpPos = Math.max(0, Math.min(mpN + 1, mpPos + d));
-      mpCur = (n + mpN) % mpN;
+      mpCur = Math.max(0, Math.min(mpN - 1, n));
       mpPaint(true);
       mpNum.textContent = mpCur + 1;
+      mpArrows();
       mpSlides.forEach(function (s, k) { if (k === mpCur) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
     };
-    mpop.querySelector('.mpop-prev').addEventListener('click', function () { mpGo(mpCur - 1); });
-    mpop.querySelector('.mpop-next').addEventListener('click', function () { mpGo(mpCur + 1); });
+    var mpSnap = function () {};
+    mpArrows();
+    mpPrev.addEventListener('click', function () { mpGo(mpCur - 1); });
+    mpNext.addEventListener('click', function () { mpGo(mpCur + 1); });
     // 스와이프 / 드래그 : 40px 이상 밀면 넘어감
     var mpView = mpop.querySelector('.mpop-view'), mpX0 = null, mpDx = 0, mpMoved = false;
     mpView.addEventListener('pointerdown', function (e) {
@@ -819,6 +809,7 @@
     window.addEventListener('pointermove', function (e) {
       if (mpX0 === null) return;
       mpDx = e.clientX - mpX0;
+      if ((mpCur === 0 && mpDx > 0) || (mpCur === mpN - 1 && mpDx < 0)) mpDx /= 3;   // 끝에서는 덜 밀림
       if (Math.abs(mpDx) > 5) { mpMoved = true; mpPaint(false, mpDx); }
     });
     window.addEventListener('pointerup', function () {
