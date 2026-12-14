@@ -218,7 +218,7 @@ body.page-list { background: var(--paper); }
 
 /* ============ 5. 페이지 번호 ============ */
 /* 번호끼리 6px · 번호 ↔ ‹ › 14px · ‹ ↔ « 14px (화살표 칸 28px) */
-.pl-pager { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 80px 0 120px; }
+.pl-pager { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 40px 0 80px; }
 .pl-pager button { min-width: 28px; height: 28px; font-size: 13px; color: #8a8a8a; transition: color .2s; }
 .pl-pager button:hover, .pl-pager button.is-on { color: var(--ink); }
 .pl-pager button.is-on { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
