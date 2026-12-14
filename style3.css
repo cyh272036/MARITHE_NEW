@@ -874,8 +874,8 @@ input[type="search"]::-webkit-search-cancel-button {
 .mpop-next { right: 2px; }
 .mpop-count {
   position: absolute; left: 14px; bottom: 14px; z-index: 2;   /* 좌측 하단 */
-  padding: 3px 8px; border-radius: 4px; background: rgba(0,0,0,.55);
-  color: #fff; font-size: 14px; line-height: 1.4; letter-spacing: .02em;
+  padding: 3px 10px; border-radius: 10px; background: rgba(0, 0, 0, .35);
+  color: #fff; font-size: 12px; line-height: 1.4; letter-spacing: .02em;
 }
 .mpop-count b, .mpop-count i { font-weight: 500; font-style: normal; }
 .mpop-foot { display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 16px; font-size: 12px; }   /* PC · 모바일 동일 */
@@ -903,7 +903,7 @@ input[type="search"]::-webkit-search-cancel-button {
   .mpop-txt small { font-size: 12px; }
   .mpop-txt em { bottom: 14px; font-size: 11px; }
   .mpop-arrow { display: none; }   /* 모바일 = 스와이프 */
-  .mpop-count { left: 12px; bottom: 12px; padding: 2px 7px; font-size: 12px; }
+  .mpop-count { left: 12px; bottom: 12px; }
   .mpop-foot { padding: 0 22px env(safe-area-inset-bottom, 0px); }
   body.has-mpop .ft-qna { opacity: 0; pointer-events: none; }
 }
