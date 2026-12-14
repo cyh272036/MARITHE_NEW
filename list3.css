@@ -110,13 +110,14 @@ body.page-list { background: var(--paper); }
 
 .pl-info { padding: 12px 8px 0; }
 .pl-item { padding-bottom: 72px; }   /* 상품명 · 가격 아래 ~ 다음 줄 이미지까지 여백 */
-.pl-name { display: block; font-size: 11px; line-height: 1.45; color: #333; }
+.pl-name { display: block; font-size: 14px; line-height: 1.45; color: #333; }
 .pl-name:hover { text-decoration: underline; text-underline-offset: 3px; }
-.pl-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px; margin-top: 4px; font-size: 11px; }
+.pl-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px; margin-top: 4px; font-size: 14px; }
 .pl-price del { color: #9a9a9a; }
 .pl-price em { font-style: normal; font-weight: 600; color: #f26a1b; }
 .pl-price strong { font-weight: 400; color: var(--ink); }
-.pl-grid.is-dense .pl-name, .pl-grid.is-dense .pl-price { font-size: 11px; }
+.pl-grid.is-dense .pl-name, .pl-grid.is-dense .pl-price { font-size: 14px; }   /* PC 최소 글자 크기 14px */
+@media (max-width: 1024px) { .pl-name, .pl-price, .pl-grid.is-dense .pl-name, .pl-grid.is-dense .pl-price { font-size: 11px; } }   /* 모바일은 그대로 11px */
 
 /* ============ 4. 중간 배너 ============ */
 .pl-edit { grid-column: 1 / -1; }
