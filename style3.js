@@ -415,7 +415,7 @@
     var list = document.querySelector('.wish-list');
     if (!list) return;
     list.innerHTML = '';
-    // 팝업에는 최근 찜한 5개까지만 (나머지는 '북마크 전체보기'에서) · 목록은 팝업 안에서 스크롤
+    // 팝업에는 최근 찜한 5개까지만 (나머지는 '위시리스트 전체보기'에서) · 목록은 팝업 안에서 스크롤
     WISH.slice(0, WISH_MAX).forEach(function (it, i) {
       list.appendChild(popItem(it, function (li) {
         li.querySelector('.pop-sub').innerHTML = '<button type="button" class="pop-link">장바구니 담기</button>';
@@ -429,14 +429,14 @@
           go.textContent = '장바구니 보러가기';
           this.replaceWith(go);
         });
-        li.insertAdjacentHTML('beforeend', '<button type="button" class="pop-x pop-x--heart" aria-label="북마크 해제">' + ICON_HEART + '</button>');
+        li.insertAdjacentHTML('beforeend', '<button type="button" class="pop-x pop-x--heart" aria-label="위시리스트에서 삭제">' + ICON_HEART + '</button>');
         li.querySelector('.pop-x').addEventListener('click', function () { WISH.splice(i, 1); renderWish(); });
       }));
     });
     document.querySelector('.wish-empty').hidden = WISH.length > 0;
     document.querySelectorAll('.wish-count').forEach(function (el) { el.textContent = WISH.length; });
     var all = document.querySelector('.wish-all');
-    if (all) all.textContent = '북마크 전체보기' + (WISH.length > WISH_MAX ? ' (' + WISH.length + ')' : '');
+    if (all) all.textContent = '위시리스트 전체보기' + (WISH.length > WISH_MAX ? ' (' + WISH.length + ')' : '');
   }
   function renderCart() {
     var list = document.querySelector('.cart-list');
