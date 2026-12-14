@@ -332,6 +332,7 @@ body.page-list { background: var(--paper); }
   .pl-item { padding-bottom: 40px; }
   .pl-grid.is-dense { --cols: 3; }
   .pl-info { padding: 10px 8px 0; }
+  .pl-name, .pl-price, .pl-grid.is-dense .pl-name, .pl-grid.is-dense .pl-price { font-size: 13px; }   /* 모바일 상품명 · 가격 */
   .pl-dots { bottom: 10px; }
   .pl-size-btn { right: 6px; bottom: 6px; }
   .pl-sizes { flex-wrap: wrap; padding: 12px 8px 36px; }
