@@ -85,7 +85,6 @@ body.page-list { background: var(--paper); }
 .pl-dots { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 4px; pointer-events: none; }
 .pl-dots i { width: 5px; height: 5px; border-radius: 50%; border: 1px solid #555; transition: background-color .2s; }
 .pl-dots i.is-on { background: #555; }
-.pl-badge { position: absolute; left: 12px; top: 12px; font-size: 10px; letter-spacing: .04em; color: var(--ink); pointer-events: none; }
 
 /* SIZE : 누르면 이미지 아래쪽에 사이즈 목록이 올라옴 → 고르면 장바구니에 담김(시안) */
 .pl-size-btn {

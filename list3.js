@@ -64,13 +64,11 @@
     li.innerHTML =
       '<div class="pl-thumb">' +
         '<div class="pl-imgs">' + imgs + '</div>' + dots +
-        '<span class="pl-badge"></span>' +
         '<div class="pl-sizes" role="group" aria-label="사이즈 선택"></div>' +
         '<button type="button" class="pl-size-btn" aria-expanded="false">SIZE' + CHEV + '</button>' +
       '</div>' +
       '<div class="pl-info"><a href="#" class="pl-name"></a><p class="pl-price"></p></div>';
     li.querySelectorAll('.pl-imgs img').forEach(function (im, k) { im.src = p.imgs[k]; });
-    li.querySelector('.pl-badge').textContent = p.badge || '';
     li.querySelector('.pl-name').textContent = p.name;
     var price = li.querySelector('.pl-price');
     if (p.sale < p.price) {
