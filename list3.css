@@ -330,10 +330,9 @@ body.page-list { background: var(--paper); }
   .pl-chips::-webkit-scrollbar { display: none; }
   .pl-chips button { flex: none; }
   .pl-bar { margin-top: 18px; padding: 0 16px; }
-  /* 모바일 도구 줄 : 상품 수 옆에 보기 아이콘 · 오른쪽 FILTER / SORT (겹치지 않게 간격 줄임) */
+  /* 모바일 도구 줄 : 왼쪽 상품 수 · 오른쪽 FILTER / SORT */
   .pl-count { font-size: 12px; }
-  .pl-view { position: static; transform: none; gap: 6px; margin: 0 auto 0 10px; }
-  .pl-view svg { width: 16px; height: 16px; }
+  .pl-view { display: none; }   /* 모바일 : 보기 방식(4열 / 6열) 버튼 숨김 */
   .pl-tools { gap: 16px; }
   .pl-filter-btn, .pl-sort-btn { gap: 6px; font-size: 12px; letter-spacing: 0; }
   .pl-filter-btn svg { width: 14px; height: 14px; }
@@ -341,7 +340,7 @@ body.page-list { background: var(--paper); }
   .pl-tools { gap: 18px; }
   .pl-grid { --cols: 2; }
   .pl-item { padding-bottom: 40px; }
-  .pl-grid.is-dense { --cols: 3; }
+  .pl-grid.is-dense { --cols: 2; }   /* 모바일은 보기 버튼이 없어 항상 2열 */
   .pl-info { padding: 10px 8px 0; }
   .pl-name, .pl-price, .pl-grid.is-dense .pl-name, .pl-grid.is-dense .pl-price { font-size: 12px; }   /* 모바일 상품명 · 가격 */
   .pl-dots { bottom: 10px; }
