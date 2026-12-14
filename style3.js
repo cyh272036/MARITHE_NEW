@@ -437,7 +437,19 @@
     document.querySelectorAll('.wish-count').forEach(function (el) { el.textContent = WISH.length; });
     var all = document.querySelector('.wish-all');
     if (all) all.textContent = '위시리스트 전체보기' + (WISH.length > WISH_MAX ? ' (' + WISH.length + ')' : '');
+    document.dispatchEvent(new Event('mfgwish'));   // 상품 목록 카드의 위시리스트 아이콘 상태 맞춤
   }
+  /* 상품 목록(list3.js) 카드에서 위시리스트 담기 / 빼기 (시안 : 새로고침하면 처음 상태) */
+  window.mfgWish = {
+    has: function (name) { return WISH.some(function (w) { return w.name === name; }); },
+    toggle: function (it) {
+      var on = !this.has(it.name);
+      if (on) WISH.unshift({ img: it.img, name: it.name, price: it.price, sale: it.sale });
+      else for (var k = WISH.length - 1; k >= 0; k--) if (WISH[k].name === it.name) WISH.splice(k, 1);
+      renderWish();
+      return on;
+    }
+  };
   function renderCart() {
     var list = document.querySelector('.cart-list');
     if (!list) return;

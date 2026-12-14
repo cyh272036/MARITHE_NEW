@@ -54,6 +54,7 @@
         '<div class="pl-imgs">' + imgs + '</div>' + dots +
         '<div class="pl-sizes" role="group" aria-label="사이즈 선택"></div>' +
         '<button type="button" class="pl-size-btn" aria-expanded="false">SIZE' + CHEV + '</button>' +
+        '<button type="button" class="pl-wish" aria-pressed="false" aria-label="위시리스트 담기"><svg viewBox="0 0 24 24"><path d="M6.5 4.25h11v16l-5.5-4-5.5 4z"/></svg></button>' +
       '</div>' +
       '<div class="pl-info"><a href="#" class="pl-name"></a><p class="pl-price"></p></div>';
     li.querySelectorAll('.pl-imgs img').forEach(function (im, k) { im.src = p.imgs[k]; });
@@ -88,9 +89,27 @@
       li.classList.toggle('is-size', open);
       this.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    // 위시리스트 아이콘 (썸네일 우측 상단 · PC 는 호버 때 보임) : 누르면 헤더 위시리스트에 담김 / 빠짐
+    var wish = li.querySelector('.pl-wish');
+    wish.dataset.name = p.name;
+    setWish(wish);
+    wish.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!window.mfgWish) return;
+      var on = window.mfgWish.toggle({ img: p.imgs[0], name: p.name, price: p.price, sale: p.sale });
+      toast(on ? '위시리스트에 담았습니다.' : '위시리스트에서 뺐습니다.');
+    });
     bindImgs(li);
     return li;
   }
+  function setWish(btn) {
+    var on = !!(window.mfgWish && window.mfgWish.has(btn.dataset.name));
+    btn.classList.toggle('is-on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '위시리스트에서 빼기' : '위시리스트 담기');
+  }
+  // 헤더 위시리스트 팝업에서 빼도 카드 아이콘이 같이 바뀜
+  document.addEventListener('mfgwish', function () { grid.querySelectorAll('.pl-wish').forEach(setWish); });
   function closeSizes() {
     grid.querySelectorAll('.pl-item.is-size').forEach(function (it) {
       it.classList.remove('is-size');
