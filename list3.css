@@ -179,11 +179,6 @@ body.page-list { background: var(--paper); }
   transition: opacity .3s;
 }
 .pl-edit-cap.is-out { opacity: 0; }
-.pl-edit-price { display: flex; align-items: baseline; gap: 5px; font-size: 14px; color: #333; }
-.pl-edit-price del { color: #9a9a9a; }
-.pl-edit-price em { font-style: normal; font-weight: 600; color: #f26a1b; }
-.pl-edit-price strong { font-weight: 400; color: var(--ink); }
-.pl-edit-name:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* 왼쪽 아래 썸네일 : 밝은 박스 안에 룩 · 가로 한 줄 (넘치면 옆으로 스크롤) · 지금 룩 = 아래 검정 줄 */
 .pl-edit-thumbs {
@@ -222,12 +217,15 @@ body.page-list { background: var(--paper); }
 .pl-empty { padding: 120px 0; text-align: center; font-size: 13px; color: #888; }
 
 /* ============ 5. 페이지 번호 ============ */
-.pl-pager { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 80px 0 120px; }
-.pl-pager button { min-width: 28px; height: 28px; font-size: 12px; color: #9a9a9a; transition: color .2s; }
+/* 번호끼리 14px · 번호 ↔ ‹ › 30px · ‹ ↔ « 30px (화살표 칸 28px) */
+.pl-pager { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 80px 0 120px; }
+.pl-pager button { min-width: 28px; height: 28px; font-size: 16px; color: #8a8a8a; transition: color .2s; }
 .pl-pager button:hover, .pl-pager button.is-on { color: var(--ink); }
-.pl-pager button.is-on { font-weight: 600; }
-.pl-pager-arrow { display: grid; place-items: center; }
-.pl-pager-arrow svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.pl-pager button.is-on { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.pl-pager-arrow { display: grid; place-items: center; color: #555; }
+.pl-pager-prev { margin: 0 16px 0 16px; }
+.pl-pager-next { margin: 0 16px 0 16px; }
+.pl-pager-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.2; }
 .pl-pager-arrow:disabled { opacity: .3; cursor: default; }
 
 /* ============ 6. 카테고리 보기 ============
@@ -350,17 +348,17 @@ body.page-list { background: var(--paper); }
   .pl-edit-prev { left: 16px; }
   .pl-edit-next { left: auto; right: 16px; }
   .pl-edit-cap { top: calc(214px + var(--look-h)); bottom: auto; font-size: 11px; }
-  .pl-edit-price { font-size: 11px; }
   .pl-edit-thumbs { left: 0; right: 0; bottom: 24px; max-width: none; gap: 8px; padding: 0 16px; }
   .pl-edit-thumbs button { width: 80px; }
-  .pl-edit-price { font-size: 12px; }
   /* 피처 이미지 : 맨 위 화면 폭 전체 */
   .pl-feature, .pl-grid.is-dense .pl-feature { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 4 / 5; }
   .pl-feature-txt { left: 18px; bottom: 30px; }
   .pl-feature-txt strong { font-size: 17px; margin: 0; }
   .pl-feature-txt small { font-size: 11px; }
 
-  .pl-pager { padding: 0 0 30px; }
+  .pl-pager { padding: 0 0 30px; gap: 8px; }
+  .pl-pager button { font-size: 14px; }
+  .pl-pager-prev, .pl-pager-next { margin: 0 6px; }
   .pl-cat { bottom: 16px; }
   .pl-cat-btn { height: 52px; min-width: 170px; }
   .pl-cat-panel {

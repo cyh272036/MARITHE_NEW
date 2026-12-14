@@ -185,7 +185,7 @@
       var spots = Array.prototype.map.call(li.querySelectorAll('i'), function (i) {   // 옷마다 + 버튼
         return { x: +i.getAttribute('data-x'), y: +i.getAttribute('data-y'), name: i.getAttribute('data-name'), price: i.getAttribute('data-price'), href: i.getAttribute('data-href') || '#' };
       });
-      return { img: li.getAttribute('data-img'), name: li.getAttribute('data-name'), price: +li.getAttribute('data-price'), sale: +(li.getAttribute('data-sale') || li.getAttribute('data-price')), spots: spots };
+      return { img: li.getAttribute('data-img'), name: li.getAttribute('data-name'), spots: spots };
     });
     var N = looks.length;
     if (!N) return;
@@ -265,19 +265,8 @@
       }, 350);
     };
     var setCap = function (first) {
-      var lk = looks[cur];
       var apply = function () {
-        cap.querySelector('.pl-edit-name').textContent = lk.name;
-        var pr = cap.querySelector('.pl-edit-price');   // 정상가 · 할인율 · 할인가 (상품 카드와 같은 모양)
-        if (lk.sale < lk.price) {
-          pr.innerHTML = '<del></del><em></em><strong></strong>';
-          pr.querySelector('del').textContent = won(lk.price);
-          pr.querySelector('em').textContent = Math.round((1 - lk.sale / lk.price) * 100) + '%';
-          pr.querySelector('strong').textContent = won(lk.sale);
-        } else {
-          pr.innerHTML = '<strong></strong>';
-          pr.querySelector('strong').textContent = won(lk.price);
-        }
+        cap.querySelector('.pl-edit-name').textContent = 'LOOK ' + (cur + 1);
         cap.classList.remove('is-out');
       };
       clearTimeout(capT);
@@ -469,7 +458,7 @@
 
   /* ---------- 페이지 번호 (시안 : 번호만 바뀌고 맨 위로) ---------- */
   var pages = Array.prototype.slice.call(document.querySelectorAll('.pl-pager button:not(.pl-pager-arrow)'));
-  var arrows = document.querySelectorAll('.pl-pager-arrow');
+  var arrows = Array.prototype.slice.call(document.querySelectorAll('.pl-pager-arrow'));
   var page = 0;
   var setPage = function (k) {
     page = Math.max(0, Math.min(pages.length - 1, k));
@@ -477,13 +466,19 @@
       b.classList.toggle('is-on', j === page);
       if (j === page) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
-    arrows[0].disabled = page === 0;
-    arrows[1].disabled = page === pages.length - 1;
+    arrows.forEach(function (a) {   // 처음 · 이전 = 첫 페이지에서 / 다음 · 마지막 = 끝 페이지에서 흐리게
+      var g = a.getAttribute('data-go');
+      a.disabled = (g === 'first' || g === 'prev') ? page === 0 : page === pages.length - 1;
+    });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   pages.forEach(function (b, k) { b.addEventListener('click', function () { setPage(k); }); });
-  arrows[0].addEventListener('click', function () { setPage(page - 1); });
-  arrows[1].addEventListener('click', function () { setPage(page + 1); });
+  arrows.forEach(function (a) {
+    a.addEventListener('click', function () {
+      var g = a.getAttribute('data-go');
+      setPage(g === 'first' ? 0 : g === 'last' ? pages.length - 1 : page + (g === 'prev' ? -1 : 1));
+    });
+  });
 
   /* ---------- 안내 문구 ---------- */
   var toastEl = document.querySelector('.pl-toast'), toastT;
