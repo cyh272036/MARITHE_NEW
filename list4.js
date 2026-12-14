@@ -30,7 +30,7 @@
   ];
   var COLORS = { '화이트': '#f4f2ec', '그레이': '#a9a9a9', '차콜': '#444', '네이비': '#1f2a44', '블루': '#4a6c9b', '브라운': '#7a5a40' };
   var SIZES = ['XS', 'S', 'M', 'L', 'XL'];
-  var FLOAT_AFTER = 8;    // 떠다니는 카드 배너 위치 (상품 몇 개 뒤)
+  var WIDE_AFTER = 8;     // 와이드 배너 위치 (상품 몇 개 뒤)
   var SPLIT_AFTER = 16;   // 반반 배너 위치 (상품 몇 개 뒤)
   var SPLIT_COUNT = 6;    // 반반 배너 왼쪽에서 넘겨 볼 상품 수 (상품 목록 앞에서부터)
 
@@ -140,7 +140,7 @@
 
   /* ---------- 목록 그리기 ---------- */
   var tplSplit = document.getElementById('tplSplit');
-  var tplFloat = document.getElementById('tplFloat');
+  var tplWide = document.getElementById('tplWide');
   var tplFeature = document.getElementById('tplFeature');
   function list() {
     var rows = PRODUCTS.filter(function (p) {
@@ -170,7 +170,7 @@
       var li = card(p);
       li.style.animationDelay = Math.min(i % 8, 7) * 40 + 'ms';
       grid.appendChild(li);
-      if (i + 1 === FLOAT_AFTER && tplFloat) { grid.appendChild(tplFloat.content.cloneNode(true)); bindFloat(); }
+      if (i + 1 === WIDE_AFTER && tplWide) grid.appendChild(tplWide.content.cloneNode(true));
       if (i + 1 === SPLIT_AFTER && tplSplit) { grid.appendChild(tplSplit.content.cloneNode(true)); bindSplit(); }
     });
     document.querySelector('.pl-count strong').textContent = rows.length;
@@ -185,24 +185,6 @@
     var nf = state.colors.length + state.prices.length + (state.onlySale ? 1 : 0);
     var nEl = document.querySelector('.pl-filter-n');
     nEl.hidden = !nf; nEl.textContent = nf;
-  }
-
-  /* 떠다니는 카드 배너 : 오른쪽 아래 버튼으로 움직임 멈춤 / 재생 (움직임 줄이기 설정 기기는 처음부터 멈춤) */
-  var floatPaused = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function bindFloat() {
-    var fl = grid.querySelector('.pl-float:last-child');
-    if (!fl) return;
-    var btn = fl.querySelector('.pl-float-pause');
-    var PAUSE = '<svg viewBox="0 0 12 12"><path d="M4 2.5v7M8 2.5v7"/></svg>';
-    var PLAY = '<svg viewBox="0 0 12 12"><path d="M4 2.5l5.5 3.5L4 9.5z"/></svg>';
-    var set = function () {
-      fl.classList.toggle('is-paused', floatPaused);
-      btn.setAttribute('aria-pressed', floatPaused ? 'true' : 'false');
-      btn.setAttribute('aria-label', floatPaused ? '움직임 재생' : '움직임 멈춤');
-      btn.innerHTML = floatPaused ? PLAY : PAUSE;
-    };
-    btn.addEventListener('click', function () { floatPaused = !floatPaused; set(); });
-    set();
   }
 
   /* 반반 배너 : 왼쪽 상품 슬라이드 (메인 스플릿 슬라이드와 같은 방식)

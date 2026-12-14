@@ -8,7 +8,7 @@
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="style3.css?v=1214i">
-  <link rel="stylesheet" href="list4.css?v=1214d">
+  <link rel="stylesheet" href="list4.css?v=1214e">
 </head>
 <body class="page-list tone-light has-strip">
 
@@ -17,7 +17,7 @@
   상품 목록 페이지 (보통 스크롤)
   - 상단 메뉴 · 팝업 · 모바일 메뉴 · 푸터 = index3 와 동일 (style3.css / style3.js 공용)
   - 상품 목록 = list4.js 의 PRODUCTS 배열에서 수정 (이미지 · 이름 · 가격 · 카테고리)
-  - 피처 이미지(맨 위 오른쪽 2x2) · 떠다니는 카드 배너(상품 8개 뒤) · 반반 배너(상품 16개 뒤)은 아래 <template> 안에서 수정
+  - 피처 이미지(맨 위 오른쪽 2x2) · 와이드 배너(상품 8개 뒤) · 반반 배너(상품 16개 뒤)은 아래 <template> 안에서 수정
   ================================================================
 -->
 <!-- ===== 상단 띠 배너 : 문구가 4초마다 제자리에서 바뀜 (마우스를 올리면 멈춤)
@@ -548,28 +548,10 @@
   </nav>
 </main>
 
-<!-- ===== 중간 배너 : 떠다니는 카드 (상품 8개 뒤 · 화면 폭 전체)
-     - 차분한 단색 바탕 위에 이미지 · 엽서 뒷면 카드가 기울어진 채 천천히 떠다님 / 아래 가운데 = 제목 · 글 · 링크
-     - 카드 : span 한 줄씩 (img 교체 · 엽서 뒷면 = is-back) · --x / --y = 위치(%) · --w = 폭 · --r = 기울기 · --dx / --dy / --dr = 떠다니는 거리 · 회전 · --t = 속도(초)
-     - 오른쪽 아래 버튼 = 움직임 멈춤 / 재생 · 움직임 줄이기 설정한 기기는 처음부터 멈춤 ===== -->
-<template id="tplFloat">
-  <li class="pl-float">
-    <div class="pl-float-cards" aria-hidden="true">
-      <span class="pl-float-card" style="--x:-2%; --y:22%; --w:14%; --r:-10deg; --dx:14px; --dy:-18px; --dr:4deg; --t:9s; aspect-ratio:5 / 6"><img src="img/W_THUMB_01.jpg" alt="" draggable="false"></span>
-      <span class="pl-float-card is-back" style="--x:8%; --y:50%; --w:21%; --r:-30deg; --dx:18px; --dy:-10px; --dr:-3deg; --t:11s; aspect-ratio:3 / 2"></span>
-      <span class="pl-float-card is-back" style="--x:33%; --y:-14%; --w:15%; --r:35deg; --dx:-12px; --dy:16px; --dr:3deg; --t:10s; aspect-ratio:3 / 2"></span>
-      <span class="pl-float-card" style="--x:52%; --y:8%; --w:11%; --r:22deg; --dx:-16px; --dy:14px; --dr:-5deg; --t:8s; aspect-ratio:5 / 6"><img src="img/K_THUMB_02.jpg" alt="" draggable="false"></span>
-      <span class="pl-float-card" style="--x:77%; --y:-8%; --w:13%; --r:30deg; --dx:10px; --dy:18px; --dr:4deg; --t:12s; aspect-ratio:5 / 6"><img src="img/M_THUMB_01.jpg" alt="" draggable="false"></span>
-      <span class="pl-float-card" style="--x:87%; --y:50%; --w:11%; --r:-14deg; --dx:-14px; --dy:-16px; --dr:-4deg; --t:10s; aspect-ratio:5 / 6"><img src="img/B_THUMB_01.jpg" alt="" draggable="false"></span>
-      <span class="pl-float-card" style="--x:66%; --y:58%; --w:8%; --r:12deg; --dx:12px; --dy:-12px; --dr:5deg; --t:9s; aspect-ratio:5 / 6"><img src="img/D_THUMB_02.jpg" alt="" draggable="false"></span>
-    </div>
-    <div class="pl-float-txt">
-      <h2 class="pl-float-title">Winter Gift Edition</h2>
-      <p class="pl-float-desc">소중한 사람에게 전할 겨울 선물을 골라보세요.<br>따뜻한 니트부터 작은 소품까지 준비했습니다.</p>
-      <a href="#" class="pl-float-more">선물 보러가기</a>
-    </div>
-    <button type="button" class="pl-float-pause" aria-pressed="false" aria-label="움직임 멈춤"><svg viewBox="0 0 12 12"><path d="M4 2.5v7M8 2.5v7"/></svg></button>
-  </li>
+<!-- ===== 중간 배너 : 와이드 이미지 (상품 8개 뒤 · 화면 폭 전체 · 이미지 비율 그대로)
+     - 이미지 교체 : 아래 img (로고 · 문구가 이미지에 들어 있어 위에 글을 올리지 않음) · 링크 = a 의 href ===== -->
+<template id="tplWide">
+  <li class="pl-wide"><a href="#"><img src="img/LIST_BANNER_01.jpg" alt="born in blue. Marithé + François Girbaud"></a></li>
 </template>
 
 <!-- ===== 중간 배너 : 반반 (상품 16개 뒤 · 화면 폭 전체)
@@ -710,6 +692,6 @@
 <a href="#" class="ft-qna" aria-label="Q&amp;A">Q&amp;A</a>
 
 <script src="style3.js?v=1214h"></script>
-<script src="list4.js?v=1214c"></script>
+<script src="list4.js?v=1214e"></script>
 </body>
 </html>
