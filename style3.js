@@ -489,7 +489,7 @@
         var hay = (it.name + ' ' + it.tags).toLowerCase();
         return words.every(function (w) { return hay.indexOf(w) > -1; });
       });
-      spTitle.textContent = q ? '‘' + spInput.value.trim() + '’ 검색 결과 ' + hits.length + '개' : '추천 상품';
+      spTitle.textContent = q ? '‘' + spInput.value.trim() + '’ 검색 결과 ' + hits.length + '개' : '최근 본 상품';
       spGrid.innerHTML = '';
       hits.forEach(function (it) {
         var li = document.createElement('li');
