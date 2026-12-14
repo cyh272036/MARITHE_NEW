@@ -53,7 +53,10 @@
   var CHEV = '<svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg>';
 
   /* 상태 : 카테고리 · 세부 · 정렬 · 필터 */
-  var state = { cat: '', sub: '', sort: 'new', colors: [], prices: [], onlySale: false };
+  var state = { cat: '', sub: '', sort: 'new', colors: [], prices: [], onlySale: false, q: '' };
+  // 검색 팝업 '전체보기' 로 들어오면 (list3.html?q=검색어) 그 검색 결과만 보여줌
+  var qm = /[?&]q=([^&#]*)/.exec(location.search);
+  if (qm) { try { state.q = decodeURIComponent(qm[1].replace(/\+/g, ' ')).trim(); } catch (e) {} }
 
   /* ---------- 상품 카드 ---------- */
   function card(p) {
@@ -136,6 +139,10 @@
     var rows = PRODUCTS.filter(function (p) {
       if (state.cat === 'NEW' ? p.badge !== 'NEW' : (state.cat && p.cat !== state.cat)) return false;   // NEW = 신상품 뱃지
       if (state.sub && p.sub !== state.sub) return false;
+      if (state.q) {   // 띄어쓰기로 나눈 단어가 모두 들어간 상품 (상품명 · 분류 · 색상)
+        var hay = (p.name + ' ' + p.cat + ' ' + p.sub + ' ' + p.color).toLowerCase();
+        if (!state.q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; })) return false;
+      }
       if (state.colors.length && state.colors.indexOf(p.color) < 0) return false;
       if (state.onlySale && !(p.sale < p.price)) return false;
       if (state.prices.length && !state.prices.some(function (r) { return p.sale >= r[0] && p.sale <= r[1]; })) return false;
@@ -154,7 +161,7 @@
     var rows = list();
     grid.innerHTML = '';
     // 피처 이미지 : 맨 위 오른쪽 2x2 칸 (상품이 4개 이상일 때만 · 앞 상품 4개가 왼쪽 2x2 를 채움)
-    if (tplFeature && rows.length >= 4) grid.appendChild(tplFeature.content.cloneNode(true));
+    if (tplFeature && rows.length >= 4 && !state.q) grid.appendChild(tplFeature.content.cloneNode(true));
     rows.forEach(function (p, i) {
       var li = card(p);
       li.style.animationDelay = Math.min(i % 8, 7) * 40 + 'ms';
@@ -165,6 +172,8 @@
     document.querySelector('.pl-empty').hidden = rows.length > 0;
     // 제목 · 칩 · 하단 버튼 문구
     var subTxt = state.sub || (state.cat === 'NEW' ? '신상품' : (state.cat || '전체상품'));
+    if (state.q) subTxt = '‘' + state.q + '’ 검색 결과';
+    document.querySelector('.pl-title-main').textContent = state.q ? '' : '여성';
     document.querySelector('.pl-title-sub').textContent = subTxt;
     document.querySelectorAll('.pl-chips button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-cat') === state.cat); });
     document.querySelector('.pl-cat-cur').textContent = subTxt;
@@ -302,7 +311,7 @@
   }
 
   function setCat(cat, sub) {
-    state.cat = cat; state.sub = sub || '';
+    state.cat = cat; state.sub = sub || ''; state.q = '';   // 카테고리를 고르면 검색은 풀림
     render();
     var top = document.querySelector('.pl-head').getBoundingClientRect().top + window.scrollY - 92;
     if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });

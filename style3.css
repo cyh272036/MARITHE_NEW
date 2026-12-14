@@ -261,6 +261,10 @@ body.has-strip { --strip-h: 32px; }
 .sp-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 40px; }
 .sp-head-row .sp-title { margin-top: 0; }
 .sp-clear { font-size: 12px; color: #777; border-bottom: 1px solid #bbb; }
+.sp-all { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: #333; white-space: nowrap; }   /* 검색 결과 전체보기 */
+.sp-all svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+.sp-all:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sp-all[hidden] { display: none; }
 .sp-chip { display: inline-flex; align-items: center; height: 36px; border: 1px solid #ddd; transition: border-color .2s; }
 .sp-chip:hover { border-color: var(--ink); }
 .sp-chips .sp-chip button { height: 34px; border: 0; }
@@ -417,6 +421,7 @@ input[type="search"]::-webkit-search-cancel-button {
 @media (max-width: 1024px) {
   .search-pop { max-height: calc(100vh - 64px); padding: 20px 16px 32px; }
   .sp-title, .sp-head-row { margin-top: 28px; }
+  .sp-all { font-size: 12px; }
   /* 추천 상품 / 검색 결과 : 한 줄 좌우 스크롤 (화면 끝까지 넘치게 · 처음/끝 여백 16px) */
   .sp-grid {
     display: flex; gap: 12px;

@@ -482,6 +482,7 @@
     var spGrid = document.querySelector('.sp-grid');
     var spTitle = document.querySelector('.sp-result-title');
     var spEmpty = document.querySelector('.sp-empty');
+    var spAll = document.querySelector('.sp-all');   // 결과 2개 이상 → 전체보기
     var renderSearch = function () {
       var q = spInput.value.trim().toLowerCase();
       var words = q ? q.split(/\s+/) : [];
@@ -499,6 +500,10 @@
         spGrid.appendChild(li);
       });
       spEmpty.hidden = hits.length > 0;
+      if (spAll) {
+        spAll.hidden = !(q && hits.length >= 2);
+        spAll.href = 'list3.html?q=' + encodeURIComponent(spInput.value.trim());
+      }
     };
     // 최근 검색어 : 시안용 샘플로 시작 (새로고침하면 처음으로 돌아감)
     var RECENT = ['네이비', '스웻셔츠', '로고 티셔츠'];

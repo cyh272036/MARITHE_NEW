@@ -7,7 +7,7 @@
   <meta name="claude:search" content="A fashion product listing page for a women's category: small title with category chips, a toolbar with item count, grid view toggle, filter and sort, and a four-column product grid with image dots and size buttons. Editorial blocks interrupt the grid, and a floating black button opens a category panel.">
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="style3.css?v=1214b">
+  <link rel="stylesheet" href="style3.css?v=1214c">
   <link rel="stylesheet" href="list3.css?v=1214p">
 </head>
 <body class="page-list tone-light has-strip">
@@ -132,7 +132,11 @@
       <button type="button">네이비</button>
       <button type="button">하프 집업</button>
     </div>
-    <p class="sp-title sp-result-title">최근 본 상품</p>
+    <!-- 결과 제목 줄 : 검색 결과가 2개 이상이면 오른쪽에 전체보기 → 상품 목록 페이지에서 검색 결과 전체 (list3.html?q=검색어) -->
+    <div class="sp-head-row">
+      <p class="sp-title sp-result-title">최근 본 상품</p>
+      <a href="list3.html" class="sp-all" hidden>전체보기<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></a>
+    </div>
     <ul class="sp-grid"></ul>
     <p class="sp-empty" hidden>검색 결과가 없습니다.</p>
   </div>
@@ -712,7 +716,7 @@
 <!-- Q&amp;A : 화면 오른쪽 아래에 항상 떠 있음 (모든 페이지 · 스크롤해도 따라다님) -->
 <a href="#" class="ft-qna" aria-label="Q&amp;A">Q&amp;A</a>
 
-<script src="style3.js?v=1214a"></script>
-<script src="list3.js?v=1214m"></script>
+<script src="style3.js?v=1214c"></script>
+<script src="list3.js?v=1214q"></script>
 </body>
 </html>
