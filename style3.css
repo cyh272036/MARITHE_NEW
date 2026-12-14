@@ -872,7 +872,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .mpop-prev { left: 2px; }
 .mpop-next { right: 2px; }
 .mpop-count {
-  position: absolute; right: 14px; bottom: 14px; z-index: 2;
+  position: absolute; left: 14px; bottom: 14px; z-index: 2;   /* 좌측 하단 */
   padding: 3px 10px; border-radius: 12px; background: rgba(0,0,0,.4);
   color: #fff; font-size: 12px; letter-spacing: .04em;
 }
@@ -902,7 +902,7 @@ input[type="search"]::-webkit-search-cancel-button {
   .mpop-txt small { font-size: 12px; }
   .mpop-txt em { bottom: 14px; font-size: 11px; }
   .mpop-arrow { display: none; }   /* 모바일 = 스와이프 */
-  .mpop-count { right: 12px; bottom: 12px; font-size: 11px; }
+  .mpop-count { left: 12px; bottom: 12px; font-size: 11px; }
   .mpop-foot { padding: 0 22px env(safe-area-inset-bottom, 0px); }
   body.has-mpop .ft-qna { opacity: 0; pointer-events: none; }
 }
