@@ -185,7 +185,7 @@
       var spots = Array.prototype.map.call(li.querySelectorAll('i'), function (i) {   // 옷마다 + 버튼
         return { x: +i.getAttribute('data-x'), y: +i.getAttribute('data-y'), name: i.getAttribute('data-name'), price: i.getAttribute('data-price'), href: i.getAttribute('data-href') || '#' };
       });
-      return { img: li.getAttribute('data-img'), name: li.getAttribute('data-name'), price: li.getAttribute('data-price'), spots: spots };
+      return { img: li.getAttribute('data-img'), name: li.getAttribute('data-name'), price: +li.getAttribute('data-price'), sale: +(li.getAttribute('data-sale') || li.getAttribute('data-price')), spots: spots };
     });
     var N = looks.length;
     if (!N) return;
@@ -268,7 +268,16 @@
       var lk = looks[cur];
       var apply = function () {
         cap.querySelector('.pl-edit-name').textContent = lk.name;
-        cap.querySelector('.pl-edit-price').textContent = lk.price;
+        var pr = cap.querySelector('.pl-edit-price');   // 정상가 · 할인율 · 할인가 (상품 카드와 같은 모양)
+        if (lk.sale < lk.price) {
+          pr.innerHTML = '<del></del><em></em><strong></strong>';
+          pr.querySelector('del').textContent = won(lk.price);
+          pr.querySelector('em').textContent = Math.round((1 - lk.sale / lk.price) * 100) + '%';
+          pr.querySelector('strong').textContent = won(lk.sale);
+        } else {
+          pr.innerHTML = '<strong></strong>';
+          pr.querySelector('strong').textContent = won(lk.price);
+        }
         cap.classList.remove('is-out');
       };
       clearTimeout(capT);

@@ -175,11 +175,14 @@ body.page-list { background: var(--paper); }
 .pl-edit-cap {
   position: absolute; left: var(--look-x); bottom: calc(var(--edit-pad) - 3px); z-index: 3; transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center; gap: 4px;
-  font-size: 12px; text-align: center; white-space: nowrap;
+  font-size: 14px; text-align: center; white-space: nowrap;
   transition: opacity .3s;
 }
 .pl-edit-cap.is-out { opacity: 0; }
-.pl-edit-price { font-size: 12px; color: #333; }
+.pl-edit-price { display: flex; align-items: baseline; gap: 5px; font-size: 14px; color: #333; }
+.pl-edit-price del { color: #9a9a9a; }
+.pl-edit-price em { font-style: normal; font-weight: 600; color: #f26a1b; }
+.pl-edit-price strong { font-weight: 400; color: var(--ink); }
 .pl-edit-name:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* 왼쪽 아래 썸네일 : 밝은 박스 안에 룩 · 가로 한 줄 (넘치면 옆으로 스크롤) · 지금 룩 = 아래 검정 줄 */
@@ -354,7 +357,7 @@ body.page-list { background: var(--paper); }
   /* 피처 이미지 : 맨 위 화면 폭 전체 */
   .pl-feature, .pl-grid.is-dense .pl-feature { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 4 / 5; }
   .pl-feature-txt { left: 18px; bottom: 30px; }
-  .pl-feature-txt strong { font-size: 17px; }
+  .pl-feature-txt strong { font-size: 17px; margin: 0; }
   .pl-feature-txt small { font-size: 11px; }
 
   .pl-pager { padding: 0 0 30px; }
