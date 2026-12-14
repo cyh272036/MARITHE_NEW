@@ -178,7 +178,6 @@ body.page-list { background: var(--paper); }
 .pl-split {
   grid-column: 1 / -1;
   display: grid; grid-template-columns: 1fr 1fr;
-  min-height: clamp(640px, 45vw, 1000px);
   margin: 0 0 72px; background: #f7f7f7;   /* 아래 여백 = 상품 줄과 동일 */
 }
 .pl-split-left { display: flex; align-items: center; justify-content: center; padding: 70px 0; }
@@ -208,7 +207,7 @@ body.page-list { background: var(--paper); }
 .pl-split-arrow svg { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 1.3; }
 .pl-split-prev { right: calc(100% + 40px); }
 .pl-split-next { left: calc(100% + 40px); }
-.pl-split-visual { position: relative; display: block; overflow: hidden; order: -1; }   /* 배너 = 왼쪽 / 상품 슬라이드 = 오른쪽 (모바일 = 배너 위) */
+.pl-split-visual { position: relative; display: block; overflow: hidden; order: -1; aspect-ratio: 1 / 1; }   /* 배너 정사각 → 배너 높이 = 섹션 높이 */   /* 배너 = 왼쪽 / 상품 슬라이드 = 오른쪽 (모바일 = 배너 위) */
 .pl-split-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* 피처 이미지 : 목록 맨 위 오른쪽 2x2 칸 (앞 상품 4개가 왼쪽 2x2) → .pl-grid 의 dense 배치로 자리 채움 */
