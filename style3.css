@@ -823,18 +823,18 @@ input[type="search"]::-webkit-search-cancel-button {
 @media (max-width: 1024px) {
   .fp-ft { padding: 26px 16px 30px; border-top: 0; }
   /* 모바일 : 링크 2열 → 매장 찾기 · 언어(같은 2열) → INFORMATION (펼치면 정보가 세로로) */
-  .ft-top { flex-direction: column; align-items: stretch; gap: 34px; }
+  .ft-top { flex-direction: column; align-items: stretch; gap: 20px; }
   /* 링크 2열 : 왼쪽 → 오른쪽 순서로 채움 (ABOUT · LEGAL / PRIVATE POLICY · HELP / INSTAGRAM · KAKAO PLUS / ETHICS MANAGEMENT) */
-  .ft-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; width: 100%; }
+  .ft-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 5px; width: 100%; }
   .ft-links a { font-size: 12px; line-height: 30px; }
   .ft-links a:nth-child(5) { order: 1; }   /* ETHICS MANAGEMENT 는 맨 끝으로 */
-  .ft-info-btn { margin-top: 36px; font-size: 12px; }
+  .ft-info-btn { margin-top: 25px; font-size: 12px; }
   .ft-info { padding-top: 16px; }
   .ft-cols { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .ft-hd { margin-bottom: 6px; font-size: 12px; }
   .ft-dl > div { font-size: 11px; line-height: 18px; }
   .ft-copy { margin-top: 18px; }
-  .ft-util { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }   /* 링크와 같은 2열에 맞춤 */
+  .ft-util { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5px; }   /* 링크와 같은 2열에 맞춤 */
   .ft-util a { gap: 8px; font-size: 12px; }
   .ft-util svg { width: 19px; height: 19px; }
   .ft-qna { right: 16px; bottom: 22px; width: 54px; height: 54px; font-size: 13px; }
