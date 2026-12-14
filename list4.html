@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOMEN 전체상품</title>
+  <meta name="claude:search" content="A fashion product listing page for a women's category: small title with category chips, a toolbar with item count, grid view toggle, filter and sort, and a four-column product grid with image dots and size buttons. Editorial blocks interrupt the grid, and a floating black button opens a category panel.">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style3.css?v=1214i">
+  <link rel="stylesheet" href="list4.css?v=1214a">
+</head>
+<body class="page-list tone-light has-strip">
+
+<!--
+  ================================================================
+  상품 목록 페이지 (보통 스크롤)
+  - 상단 메뉴 · 팝업 · 모바일 메뉴 · 푸터 = index3 와 동일 (style3.css / style3.js 공용)
+  - 상품 목록 = list4.js 의 PRODUCTS 배열에서 수정 (이미지 · 이름 · 가격 · 카테고리)
+  - 피처 이미지(맨 위 오른쪽 2x2) · 반반 배너(상품 16개 뒤)은 아래 <template> 안에서 수정
+  ================================================================
+-->
+<!-- ===== 상단 띠 배너 : 문구가 4초마다 제자리에서 바뀜 (마우스를 올리면 멈춤)
+     - 문구 추가/삭제 : li 통째로 복제/삭제 (style3.css · style3.js 공용) ===== -->
+<div class="top-strip" role="region" aria-label="안내" aria-roledescription="carousel">
+  <div class="top-strip-inner">
+    <ul class="top-strip-list">
+      <li class="is-on"><a href="#">신규 회원 가입 시 10% 할인 쿠폰 즉시 지급</a></li>
+      <li><a href="#">5만원 이상 구매 시 무료 배송</a></li>
+      <li><a href="#">WINTER COLLECTION 2차 발매 &nbsp;·&nbsp; 지금 만나보기</a></li>
+    </ul>
+  </div>
+</div>
+
+<header class="fp-hd">
+  <a href="index3.html" class="fp-logo" aria-label="MARITHÉ + FRANÇOIS GIRBAUD 홈">
+    <img src="img/blank_logo.png" alt="MARITHÉ + FRANÇOIS GIRBAUD PARIS">
+  </a>
+  <nav class="fp-gnb" aria-label="주 메뉴">
+    <a href="#" data-mega="megaWomen" aria-haspopup="true" aria-expanded="false" aria-controls="megaWomen">WOMEN</a>
+    <a href="#" data-mega="megaMen" aria-haspopup="true" aria-expanded="false" aria-controls="megaMen">MEN</a>
+    <a href="#" data-mega="megaKids" aria-haspopup="true" aria-expanded="false" aria-controls="megaKids">KIDS &amp; BABY</a>
+    <a href="#" data-mega="megaDenim" aria-haspopup="true" aria-expanded="false" aria-controls="megaDenim">DENIM</a>
+    <a href="#" data-mega="megaUnderwear" aria-haspopup="true" aria-expanded="false" aria-controls="megaUnderwear">UNDERWEAR</a>
+    <a href="#">MEMBERSHIP</a>
+    <a href="#">STORE</a>
+  </nav>
+  <div class="fp-util">
+    <button type="button" class="fp-ico hd-pop-btn" aria-label="검색" aria-expanded="false" aria-controls="searchPop"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+    <!-- 헤더 팝업 (찜하기 · 로그인 · 장바구니) : 버튼(hd-pop-btn)을 누르면 아래로 열림 · 바깥 클릭 · ESC · 다시 누르면 닫힘
+         - 버튼의 aria-controls = 열 팝업의 id / 팝업은 모두 오른쪽 아이콘 묶음 끝에 맞춰 열리고, 꼭지는 누른 버튼 가운데로 자동 이동
+         - 찜 · 장바구니 상품은 시안용 샘플 (style3.js 의 WISH / CART 배열에서 수정) -->
+    <div class="hd-pop-wrap hd-pop-wrap--wish">
+      <button type="button" class="fp-ico fp-ico--wish hd-pop-btn" aria-label="위시리스트" aria-expanded="false" aria-controls="wishPop"><svg viewBox="0 0 24 24"><path d="M6.5 4.25h11v16l-5.5-4-5.5 4z"/></svg></button>
+      <div class="hd-pop wish-pop" id="wishPop" role="dialog" aria-label="위시리스트">
+        <div class="pop-head"><p class="pop-title">위시리스트 <span class="wish-count">0</span></p></div>
+        <ul class="pop-list wish-list"></ul>
+        <p class="pop-empty wish-empty">위시리스트에 담긴 상품이 없습니다.</p>
+        <a href="#" class="pop-btn pop-btn--line wish-all">위시리스트 전체보기</a>
+      </div>
+    </div>
+    <a href="#" class="fp-ico fp-ico--gift" aria-label="선물하기"><svg viewBox="0 0 24 24"><path d="M4 8.5h16v3.5H4zM5.5 12v8.5h13V12M12 8.5v12M12 8.5c-1.6-3.2-5-3.6-5-1.4 0 1.2 2.2 1.4 5 1.4zM12 8.5c1.6-3.2 5-3.6 5-1.4 0 1.2-2.2 1.4-5 1.4z"/></svg></a>
+    <!-- 로그인 팝업 : 디자인 시안용 · 입력값은 어디에도 전송/저장되지 않음 -->
+    <div class="hd-pop-wrap hd-pop-wrap--login">
+      <button type="button" class="fp-txt hd-pop-btn" aria-expanded="false" aria-controls="loginPop">LOGIN</button>
+      <div class="hd-pop login-pop" id="loginPop" role="dialog" aria-label="로그인">
+        <div class="lp-head">
+          <p class="lp-title">로그인</p>
+          <a href="#" class="lp-join">회원가입</a>
+        </div>
+        <form class="lp-form" autocomplete="off" novalidate>
+          <input type="text" class="lp-input" placeholder="아이디" aria-label="아이디" autocomplete="off" spellcheck="false">
+          <input type="password" class="lp-input" placeholder="비밀번호" aria-label="비밀번호" autocomplete="off">
+          <div class="lp-row">
+            <label class="lp-check"><input type="checkbox"><span>아이디 저장</span></label>
+            <div class="lp-find"><a href="#">아이디찾기</a><a href="#">비밀번호찾기</a></div>
+          </div>
+          <button type="submit" class="lp-submit">로그인</button>
+          <p class="lp-note" role="status"></p>
+        </form>
+        <div class="lp-sns">
+          <a href="#"><i class="lp-ico"><svg viewBox="0 0 24 24"><path d="M12 5c-4.7 0-8.5 2.9-8.5 6.5 0 2.3 1.6 4.3 4 5.5l-.9 3.3 3.8-2.5c.5.1 1.1.1 1.6.1 4.7 0 8.5-2.9 8.5-6.5S16.7 5 12 5z"/></svg></i>카카오톡</a>
+          <a href="#"><i class="lp-ico lp-ico--naver">N</i>네이버</a>
+          <a href="#"><i class="lp-ico lp-ico--round">G</i>구글</a>
+        </div>
+        <a href="#" class="lp-guest">비회원주문조회</a>
+      </div>
+    </div>
+    <a href="#" class="fp-txt">MY PAGE</a>
+    <div class="hd-pop-wrap">
+      <!-- 모바일 전용 장바구니 아이콘 (PC 는 아래 CART 글자 버튼) · 같은 장바구니 팝업을 엶 -->
+      <button type="button" class="fp-ico fp-ico--cart hd-pop-btn" aria-label="장바구니" aria-expanded="false" aria-controls="cartPop"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12.5H6zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-badge cart-count">0</span></button>
+      <button type="button" class="fp-txt hd-pop-btn" aria-label="장바구니" aria-expanded="false" aria-controls="cartPop">CART <span class="cart-count">0</span></button>
+      <div class="hd-pop cart-pop" id="cartPop" role="dialog" aria-label="장바구니">
+        <div class="pop-head"><p class="pop-title">장바구니 <span class="cart-count">0</span></p></div>
+        <ul class="pop-list cart-list"></ul>
+        <p class="pop-empty cart-empty">장바구니가 비어 있습니다.</p>
+        <dl class="cart-sum">
+          <div class="cart-sum-total"><dt>결제 예정 금액</dt><dd class="cart-total">₩0</dd></div>
+        </dl>
+        <div class="pop-btns">
+          <a href="#" class="pop-btn pop-btn--line">장바구니 보기</a>
+          <button type="button" class="pop-btn cart-order">주문하기</button>
+        </div>
+        <p class="lp-note cart-note" role="status"></p>
+      </div>
+    </div>
+    <button type="button" class="fp-menu" aria-label="메뉴 열기"><i></i><i></i></button>
+  </div>
+
+  <!-- ===== 검색 팝업 : 검색 아이콘을 누르면 헤더 아래로 화면 폭 전체에 펼쳐짐
+       - 입력하면 아래 상품이 바로 걸러짐 (시안용 : 페이지 안 샘플 상품 5개에서만 검색)
+       - 추천 검색어 버튼을 누르면 검색창에 입력됨 ===== -->
+  <div class="hd-pop search-pop" id="searchPop" role="dialog" aria-label="검색">
+    <form class="sp-form" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="search" class="sp-input" placeholder="검색어를 입력하세요" aria-label="검색어" autocomplete="off" spellcheck="false">
+    </form>
+    <!-- 최근 검색어 : 시안용 샘플로 시작 · 검색(Enter)하거나 추천 검색어를 누르면 맨 앞에 추가 · × 로 하나씩 삭제 (새로고침하면 처음으로) -->
+    <div class="sp-head-row">
+      <p class="sp-title">최근 검색어</p>
+      <button type="button" class="sp-clear">전체 삭제</button>
+    </div>
+    <div class="sp-chips sp-recent"></div>
+    <p class="sp-recent-empty" hidden>최근 검색어가 없습니다.</p>
+    <p class="sp-title">추천 검색어</p>
+    <div class="sp-chips sp-reco">
+      <button type="button">스웻셔츠</button>
+      <button type="button">로고 티셔츠</button>
+      <button type="button">스트라이프 셔츠</button>
+      <button type="button">롱 스커트</button>
+      <button type="button">네이비</button>
+      <button type="button">하프 집업</button>
+    </div>
+    <!-- 결과 제목 줄 : 검색 결과가 2개 이상이면 오른쪽에 전체보기 → 상품 목록 페이지에서 검색 결과 전체 (list3.html?q=검색어) -->
+    <div class="sp-head-row">
+      <p class="sp-title sp-result-title">최근 본 상품</p>
+      <a href="list3.html" class="sp-all" hidden>전체보기<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <ul class="sp-grid"></ul>
+    <p class="sp-empty" hidden>검색 결과가 없습니다.</p>
+  </div>
+  <!-- ===== 전체 메뉴 (메가 메뉴) : 메뉴에 마우스를 올리면 헤더 아래로 펼쳐짐 (PC 전용)
+       - 메뉴 <a> 의 data-mega 값 = 펼칠 패널의 id
+       - 하위 메뉴가 있는 항목 = <li class="has-sub"> 안에 <div class="mega-col"><ul>…</ul></div>
+         → 마우스를 올리면 오른쪽에 다음 단이 열림 (최대 3단)
+       - 다른 메뉴 추가 : .mega 블록을 통째로 복제 → id 변경 → 해당 메뉴 <a> 에 data-mega="새 id"
+       - 오른쪽 이미지/문구는 임시 (img 폴더의 룩 이미지 사용) ===== -->
+  <div class="mega" id="megaWomen" aria-label="WOMEN 메뉴">
+    <div class="mega-side">
+      <ul class="mega-cat">
+        <li><a href="#">신상품</a></li>
+        <li><a href="list3.html">전체상품</a></li>
+        <li class="has-sub"><a href="#">아우터</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">다운자켓 &amp; 베스트</a></li>
+              <li><a href="#">가디건</a></li>
+              <li><a href="#">집업</a></li>
+              <li><a href="#">재킷</a></li>
+              <li><a href="#">코트</a></li>
+              <li><a href="#">점퍼</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-sub"><a href="#">상의</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">티셔츠</a></li>
+              <li><a href="#">스웻셔츠 &amp; 후디</a></li>
+              <li><a href="#">니트</a></li>
+              <li><a href="#">셔츠</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-sub"><a href="#">하의</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">팬츠</a></li>
+              <li><a href="#">하프팬츠</a></li>
+              <li><a href="#">스커트 &amp; 드레스</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="#">세트</a></li>
+        <li class="has-sub"><a href="#">액세서리</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">슈즈</a></li>
+              <li><a href="#">백</a></li>
+              <li><a href="#">모자</a></li>
+              <li><a href="#">기타</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+      <ul class="mega-sub">
+        <li><a href="#">SEASON</a></li>
+        <li><a href="#">GO YOUN-JUNG</a></li>
+        <li><a href="#">VERNON</a></li>
+        <li><a href="#">NA YOUNG FAMILY</a></li>
+        <li><a href="#">CHA JUNG WON</a></li>
+        <li><a href="#">EXTRA</a></li>
+      </ul>
+    </div>
+    <div class="mega-body"></div>
+    <a href="#" class="mega-feature">
+      <img src="img/main01.jpg" alt="" style="object-position:38% center">
+      <span>여성 추천 니트</span>
+    </a>
+  </div>
+
+  <div class="mega" id="megaMen" aria-label="MEN 메뉴">
+    <div class="mega-side">
+      <ul class="mega-cat">
+        <li><a href="#">신상품</a></li>
+        <li><a href="#">전체상품</a></li>
+        <li class="has-sub"><a href="#">아우터</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">다운자켓 &amp; 베스트</a></li>
+              <li><a href="#">가디건</a></li>
+              <li><a href="#">집업</a></li>
+              <li><a href="#">재킷</a></li>
+              <li><a href="#">코트</a></li>
+              <li><a href="#">점퍼</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-sub"><a href="#">상의</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">티셔츠</a></li>
+              <li><a href="#">스웻셔츠 &amp; 후디</a></li>
+              <li><a href="#">니트</a></li>
+              <li><a href="#">셔츠</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-sub"><a href="#">하의</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">팬츠</a></li>
+              <li><a href="#">하프팬츠</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="#">세트</a></li>
+        <li class="has-sub"><a href="#">액세서리</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">슈즈</a></li>
+              <li><a href="#">백</a></li>
+              <li><a href="#">모자</a></li>
+              <li><a href="#">기타</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+      <ul class="mega-sub">
+        <li><a href="#">SEASON</a></li>
+        <li><a href="#">GO YOUN-JUNG</a></li>
+        <li><a href="#">VERNON</a></li>
+        <li><a href="#">NA YOUNG FAMILY</a></li>
+        <li><a href="#">CHA JUNG WON</a></li>
+        <li><a href="#">EXTRA</a></li>
+      </ul>
+    </div>
+    <div class="mega-body"></div>
+    <a href="#" class="mega-feature">
+      <img src="img/main04.jpg" alt="" style="object-position:28% center">
+      <span>남성 추천 상품</span>
+    </a>
+  </div>
+
+  <div class="mega" id="megaKids" aria-label="KIDS &amp; BABY 메뉴">
+    <div class="mega-side">
+      <ul class="mega-cat">
+        <li class="has-sub"><a href="#">키즈 (3~11세)</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">신상품</a></li>
+              <li><a href="#">전체상품</a></li>
+              <li><a href="#">아우터</a></li>
+              <li><a href="#">상의</a></li>
+              <li><a href="#">하의</a></li>
+              <li><a href="#">세트</a></li>
+              <li><a href="#">스윔웨어</a></li>
+              <li><a href="#">액세서리</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-sub"><a href="#">리틀키즈 (3~8세)</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">신상품</a></li>
+              <li><a href="#">전체상품</a></li>
+              <li><a href="#">아우터</a></li>
+              <li><a href="#">상의</a></li>
+              <li><a href="#">하의</a></li>
+              <li><a href="#">세트</a></li>
+              <li><a href="#">스윔웨어</a></li>
+              <li><a href="#">액세서리</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-sub"><a href="#">베이비 (0~24개월)</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">신상품</a></li>
+              <li><a href="#">전체상품</a></li>
+              <li><a href="#">선물추천</a></li>
+              <li class="has-sub"><a href="#">의류</a>
+                <div class="mega-col">
+                  <ul>
+                    <li><a href="#">신생아</a></li>
+                    <li><a href="#">바디수트 &amp; 롬퍼</a></li>
+                    <li><a href="#">내의</a></li>
+                    <li><a href="#">아우터</a></li>
+                    <li><a href="#">상의</a></li>
+                    <li><a href="#">하의</a></li>
+                    <li><a href="#">세트</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="has-sub"><a href="#">액세서리</a>
+                <div class="mega-col">
+                  <ul>
+                    <li><a href="#">모자</a></li>
+                    <li><a href="#">양말</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="has-sub"><a href="#">용품</a>
+                <div class="mega-col">
+                  <ul>
+                    <li><a href="#">턱받이</a></li>
+                    <li><a href="#">완구</a></li>
+                  </ul>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="mega-body"></div>
+    <a href="#" class="mega-feature">
+      <img src="img/main06.jpg" alt="" style="object-position:55% center">
+      <span>키즈 추천 상품</span>
+    </a>
+  </div>
+
+  <div class="mega" id="megaDenim" aria-label="DENIM 메뉴">
+    <div class="mega-side">
+      <ul class="mega-cat">
+        <li><a href="#">신상품</a></li>
+        <li class="has-sub"><a href="#">여성</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">신상품</a></li>
+              <li><a href="#">전체상품</a></li>
+              <li><a href="#">아우터</a></li>
+              <li><a href="#">상의</a></li>
+              <li class="has-sub"><a href="#">하의</a>
+                <div class="mega-col mega-col--fit">
+                  <ul>
+                    <li><a href="#">STRAIGHT FIT</a></li>
+                    <li><a href="#">SEMI-WIDE FIT</a></li>
+                    <li><a href="#">WIDE FIT</a></li>
+                    <li><a href="#">BOOT-CUT FIT</a></li>
+                    <li><a href="#">CURVED/BAGGY FIT</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li><a href="#">액세서리</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-sub"><a href="#">남성</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">신상품</a></li>
+              <li><a href="#">전체상품</a></li>
+              <li><a href="#">아우터</a></li>
+              <li><a href="#">상의</a></li>
+              <li class="has-sub"><a href="#">하의</a>
+                <div class="mega-col mega-col--fit">
+                  <ul>
+                    <li><a href="#">STRAIGHT FIT</a></li>
+                    <li><a href="#">SEMI-WIDE FIT</a></li>
+                    <li><a href="#">WIDE FIT</a></li>
+                    <li><a href="#">BOOT-CUT FIT</a></li>
+                    <li><a href="#">BAGGY FIT</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li><a href="#">액세서리</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-sub"><a href="#">키즈</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">신상품</a></li>
+              <li><a href="#">전체상품</a></li>
+              <li><a href="#">아우터</a></li>
+              <li><a href="#">상의</a></li>
+              <li class="has-sub"><a href="#">하의</a>
+                <div class="mega-col mega-col--fit">
+                  <ul>
+                    <li><a href="#">STRAIGHT FIT</a></li>
+                    <li><a href="#">BOOT-CUT FIT</a></li>
+                    <li><a href="#">WIDE FIT</a></li>
+                    <li><a href="#">SKIRT</a></li>
+                    <li><a href="#">OVERALL</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li><a href="#">액세서리</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="#">핏 가이드</a></li>
+      </ul>
+      <ul class="mega-sub">
+        <li><a href="#">SEASON</a></li>
+        <li><a href="#">GO YOUN-JUNG</a></li>
+        <li><a href="#">VERNON</a></li>
+        <li><a href="#">NA YOUNG FAMILY</a></li>
+        <li><a href="#">CHA JUNG WON</a></li>
+        <li><a href="#">EXTRA</a></li>
+      </ul>
+    </div>
+    <div class="mega-body"></div>
+    <a href="#" class="mega-feature">
+      <img src="img/main02.jpg" alt="" style="object-position:76% center">
+      <span>데님 추천 상품</span>
+    </a>
+  </div>
+
+  <div class="mega" id="megaUnderwear" aria-label="UNDERWEAR 메뉴">
+    <div class="mega-side">
+      <ul class="mega-cat">
+        <li><a href="#">신상품</a></li>
+        <li><a href="#">전체상품</a></li>
+        <li class="has-sub"><a href="#">여성</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">브라</a></li>
+              <li><a href="#">팬티</a></li>
+              <li><a href="#">브라탑</a></li>
+              <li><a href="#">세트</a></li>
+              <li><a href="#">라운지웨어</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-sub"><a href="#">남성</a>
+          <div class="mega-col">
+            <ul>
+              <li><a href="#">드로즈</a></li>
+              <li><a href="#">세트</a></li>
+              <li><a href="#">라운지웨어</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="mega-body"></div>
+    <a href="#" class="mega-feature">
+      <img src="img/main03.jpg" alt="" style="object-position:40% center">
+      <span>언더웨어 추천 상품</span>
+    </a>
+  </div>
+</header>
+
+<!-- ===== 모바일 전체 메뉴 (햄버거 버튼 · 1024px 이하)
+     - 탭 · 배너 · 바로가기 · 카테고리 목록은 스크립트가 PC 메가 메뉴(.mega)를 읽어서 자동으로 만듦
+       → PC 메뉴 항목을 고치면 모바일도 같이 바뀜
+     - 배너 이미지/문구는 style3.js 의 MNAV_BANNERS 에서 수정 ===== -->
+<div class="mnav" id="mnav" role="dialog" aria-label="전체 메뉴" aria-hidden="true">
+  <div class="mnav-top">
+    <form class="mnav-search" role="search">
+      <input type="search" placeholder="검색" aria-label="검색어" autocomplete="off" spellcheck="false">
+      <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+    </form>
+    <button type="button" class="mnav-close" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <div class="mnav-tabs" role="tablist"></div>
+  <div class="mnav-body"></div>
+  <div class="mnav-foot">
+    <div><a href="#">로그인</a><a href="#">마이페이지</a><a href="#">장바구니</a></div>
+    <div><a href="#">회원혜택</a><a href="#">스토어</a></div>
+  </div>
+</div>
+
+<main class="pl" id="pl">
+
+  <!-- ===== 제목 + 카테고리 칩 : 칩을 누르면 해당 카테고리만 보임 · 한 번 더 누르면 전체로 (data-cat = list4.js 의 cat 값 · NEW = 신상품 뱃지) ===== -->
+  <div class="pl-head">
+    <h1 class="pl-title"><span class="pl-title-main">여성</span> <span class="pl-title-sub">전체상품</span></h1>
+    <nav class="pl-chips" aria-label="카테고리">
+      <button type="button" data-cat="NEW">여성 신상품</button>
+      <button type="button" data-cat="아우터">아우터</button>
+      <button type="button" data-cat="상의">상의</button>
+      <button type="button" data-cat="하의">하의</button>
+      <button type="button" data-cat="세트">세트</button>
+      <button type="button" data-cat="액세서리">액세서리</button>
+    </nav>
+  </div>
+
+  <!-- ===== 도구 줄 : 상품 수(왼쪽) · 보기 방식(가운데) · 필터 · 정렬(오른쪽) ===== -->
+  <div class="pl-bar">
+    <p class="pl-count"><strong>0</strong> ITEMS</p>
+    <div class="pl-view" role="group" aria-label="보기 방식">
+      <button type="button" class="is-on" data-view="many" aria-label="기본 보기 (4열)" aria-pressed="true"><svg viewBox="0 0 18 18"><rect x="1.5" y="1.5" width="15" height="15"/><path d="M5.25 1.5v15M9 1.5v15M12.75 1.5v15"/></svg></button>
+      <button type="button" data-view="dense" aria-label="촘촘히 보기 (6열)" aria-pressed="false"><svg viewBox="0 0 18 18"><rect x="1.5" y="1.5" width="15" height="15"/><path d="M4 1.5v15M6.5 1.5v15M9 1.5v15M11.5 1.5v15M14 1.5v15M1.5 4h15M1.5 6.5h15M1.5 9h15M1.5 11.5h15M1.5 14h15"/></svg></button>
+    </div>
+    <div class="pl-tools">
+      <button type="button" class="pl-filter-btn" aria-expanded="false" aria-controls="plFilter">FILTER<span class="pl-filter-n" hidden></span><svg viewBox="0 0 18 18"><path d="M2 4.5h8M13 4.5h3M2 9h3M8 9h8M2 13.5h10M15 13.5h1"/><path d="M11.5 3v3M6.5 7.5v3M13.5 12v3"/></svg></button>
+      <div class="pl-sort">
+        <button type="button" class="pl-sort-btn" aria-expanded="false" aria-controls="plSortList">SORT<i class="pl-sort-bar" aria-hidden="true"></i><span>최근 상품</span><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+        <ul class="pl-sort-list" id="plSortList" role="listbox">
+          <li><button type="button" data-sort="new" class="is-on">최근 상품</button></li>
+          <li><button type="button" data-sort="low">낮은 가격순</button></li>
+          <li><button type="button" data-sort="high">높은 가격순</button></li>
+          <li><button type="button" data-sort="sale">할인율순</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 상품 목록 : list4.js 가 PRODUCTS 로 채움 ===== -->
+  <ul class="pl-grid" id="plGrid"></ul>
+  <p class="pl-empty" hidden>조건에 맞는 상품이 없습니다.</p>
+
+  <!-- ===== 페이지 번호 ===== -->
+  <nav class="pl-pager" aria-label="페이지">
+    <button type="button" class="pl-pager-arrow pl-pager-first" data-go="first" aria-label="첫 페이지" disabled><svg viewBox="0 0 16 16"><path d="M8 3L3 8l5 5M13 3L8 8l5 5"/></svg></button>
+    <button type="button" class="pl-pager-arrow pl-pager-prev" data-go="prev" aria-label="이전 페이지" disabled><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
+    <button type="button" class="is-on" aria-current="page">1</button>
+    <button type="button">2</button>
+    <button type="button">3</button>
+    <button type="button">4</button>
+    <button type="button">5</button>
+    <button type="button" class="pl-pager-arrow pl-pager-next" data-go="next" aria-label="다음 페이지"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+    <button type="button" class="pl-pager-arrow pl-pager-last" data-go="last" aria-label="마지막 페이지"><svg viewBox="0 0 16 16"><path d="M3 3l5 5-5 5M8 3l5 5-5 5"/></svg></button>
+  </nav>
+</main>
+
+<!-- ===== 중간 배너 : 반반 (상품 16개 뒤 · 화면 폭 전체)
+     - 왼쪽 = 상품 하나씩 크게 + 좌우 화살표 · 처음 / 마지막 상품에서 멈춤 (더 갈 수 없는 쪽 화살표 연하게) · 모바일 = 손가락으로 밀기
+       상품 = list4.js 의 SPLIT_COUNT (상품 목록 앞에서 몇 개)
+     - 오른쪽 = 캠페인 이미지 : 아래 img 교체 (모바일 = 위로 올라감) ===== -->
+<template id="tplSplit">
+  <li class="pl-split">
+    <div class="pl-split-left">
+      <div class="pl-split-box">
+        <div class="pl-split-media">
+          <a href="#" class="pl-split-img"><img alt="" draggable="false"></a>
+          <button type="button" class="pl-split-arrow pl-split-prev" aria-label="이전 상품"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
+          <button type="button" class="pl-split-arrow pl-split-next" aria-label="다음 상품"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+        </div>
+        <a href="#" class="pl-split-name"></a>
+        <p class="pl-split-price"></p>
+      </div>
+    </div>
+    <a href="#" class="pl-split-visual"><img src="img/CURATION.jpg" alt=""></a>
+  </li>
+</template>
+
+<!-- ===== 피처 이미지 : 목록 맨 위 오른쪽에 상품 2x2 칸 크기로 들어감 (모바일 = 맨 위 화면 폭 전체)
+     - 이미지 · 문구 교체는 여기서 ===== -->
+<template id="tplFeature">
+  <li class="pl-feature">
+    <a href="#" class="pl-feature-img">
+      <img src="img/W.jpg" alt="">
+      <span class="pl-feature-txt"><strong>MARITHÉ + FRANÇOIS GIRBAUD</strong><small>WINTER COLLECTION</small></span>
+    </a>
+  </li>
+</template>
+
+<!-- ===== 카테고리 보기 : 화면 아래 검정 버튼 → 누르면 검정 패널이 펼쳐짐
+     - 위 탭 = 1단 카테고리 / 아래 목록 = 그 탭의 세부 카테고리 (list4.js 의 CATS 에서 수정)
+     - 목록을 누르면 그 카테고리 상품만 보이고 패널이 닫힘 ===== -->
+<div class="pl-cat" id="plCat">
+  <button type="button" class="pl-cat-btn" aria-expanded="false" aria-controls="plCatPanel">
+    <span class="pl-cat-btn-txt"><small class="pl-cat-cur">전체상품</small><strong>카테고리 보기</strong></span>
+    <svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg>
+  </button>
+  <div class="pl-cat-panel" id="plCatPanel" role="dialog" aria-label="카테고리 보기" aria-hidden="true">
+    <div class="pl-cat-tabs" role="tablist"></div>
+    <p class="pl-cat-title">카테고리 보기</p>
+    <ul class="pl-cat-list"></ul>
+    <button type="button" class="pl-cat-x" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</div>
+
+<!-- ===== 필터 : 오른쪽에서 열리는 패널 (컬러 · 가격) ===== -->
+<div class="pl-filter" id="plFilter" aria-hidden="true">
+  <div class="pl-filter-dim"></div>
+  <aside class="pl-filter-box" role="dialog" aria-label="필터">
+    <div class="pl-filter-hd">
+      <p>필터</p>
+      <button type="button" class="pl-filter-x" aria-label="필터 닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="pl-filter-body">
+      <fieldset class="pl-fs">
+        <legend>컬러</legend>
+        <div class="pl-colors"></div>
+      </fieldset>
+      <fieldset class="pl-fs">
+        <legend>가격</legend>
+        <div class="pl-prices">
+          <label><input type="checkbox" value="0-99999"><span>10만원 미만</span></label>
+          <label><input type="checkbox" value="100000-149999"><span>10만원 ~ 15만원</span></label>
+          <label><input type="checkbox" value="150000-99999999"><span>15만원 이상</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="pl-fs">
+        <legend>할인</legend>
+        <div class="pl-prices">
+          <label><input type="checkbox" class="pl-only-sale"><span>할인 상품만 보기</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="pl-filter-ft">
+      <button type="button" class="pl-filter-reset">초기화</button>
+      <button type="button" class="pl-filter-apply">상품 보기</button>
+    </div>
+  </aside>
+</div>
+
+<div class="pl-toast" role="status" aria-live="polite"></div>
+
+<!-- ===== 푸터 : index3 와 동일 (목록 페이지에서는 본문 아래에 그대로 놓임)
+     - INFORMATION 을 누르면 COMPANY / HEAD OFFICE / CONTACT US + 저작권이 아래로 펼쳐짐 ===== -->
+<footer class="fp-ft" id="fpFooter">
+  <div class="ft-top">
+    <nav class="ft-links" aria-label="하단 메뉴">
+      <a href="#">ABOUT</a>
+      <a href="#">LEGAL</a>
+      <a href="#">PRIVATE POLICY</a>
+      <a href="#">HELP</a>
+      <a href="#">ETHICS MANAGEMENT</a>
+      <a href="#">INSTAGRAM</a>
+      <a href="#">KAKAO PLUS</a>
+    </nav>
+    <div class="ft-util">
+      <a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>매장 찾기</a>
+      <a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/></svg>언어 : 한국어</a>
+    </div>
+  </div>
+  <button type="button" class="ft-info-btn" aria-expanded="false" aria-controls="ftInfo">INFORMATION<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+  <div class="ft-info" id="ftInfo">
+    <div class="ft-cols">
+      <div class="ft-col">
+        <p class="ft-hd">COMPANY</p>
+        <dl class="ft-dl">
+          <div><dt>Company</dt><dd>(주)레이어</dd></div>
+          <div><dt>Representative</dt><dd>Chanho Shin | Ohil Kwon</dd></div>
+          <div><dt>Business license</dt><dd>261-81-01530</dd></div>
+          <div><dt>Mail-order business</dt><dd>2013-Seoul Gangnam-02629</dd></div>
+          <div><dt>Web Master</dt><dd>Hanwook Seok</dd></div>
+        </dl>
+      </div>
+      <div class="ft-col">
+        <p class="ft-hd">HEAD OFFICE</p>
+        <dl class="ft-dl">
+          <div><dt>A.</dt><dd>2,3,6F, Dosan-daero 139, Gangnam-Gu, Seoul</dd></div>
+          <div><dt>HOURS.</dt><dd>AM 10:00 - PM 18:00</dd></div>
+        </dl>
+      </div>
+      <div class="ft-col">
+        <p class="ft-hd">CONTACT US</p>
+        <dl class="ft-dl">
+          <div><dt>T.</dt><dd>+82 02 511 7288</dd></div>
+          <div><dt>CS.</dt><dd>cs@layercoltd.com</dd></div>
+          <div><dt>BUSINESS.</dt><dd>marithe@layercoltd.com</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="ft-copy">© LAYER Co., Ltd. All Rights Reserved</p>
+  </div>
+</footer>
+
+<!-- Q&amp;A : 화면 오른쪽 아래에 항상 떠 있음 (모든 페이지 · 스크롤해도 따라다님) -->
+<a href="#" class="ft-qna" aria-label="Q&amp;A">Q&amp;A</a>
+
+<script src="style3.js?v=1214h"></script>
+<script src="list4.js?v=1214a"></script>
+</body>
+</html>
