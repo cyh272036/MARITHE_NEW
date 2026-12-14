@@ -117,7 +117,6 @@ body.page-list { background: var(--paper); }
 .pl-price em { font-style: normal; font-weight: 600; color: #f26a1b; }
 .pl-price strong { font-weight: 400; color: var(--ink); }
 .pl-grid.is-dense .pl-name, .pl-grid.is-dense .pl-price { font-size: 14px; }   /* PC 최소 글자 크기 14px */
-@media (max-width: 1024px) { .pl-name, .pl-price, .pl-grid.is-dense .pl-name, .pl-grid.is-dense .pl-price { font-size: 11px; } }   /* 모바일은 그대로 11px */
 
 /* ============ 4. 중간 배너 ============ */
 .pl-edit { grid-column: 1 / -1; }
