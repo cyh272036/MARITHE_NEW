@@ -468,15 +468,31 @@
   });
   renderWish();
   renderCart();
-  /* 검색 팝업 : 입력하면 샘플 상품에서 바로 거름 (띄어쓰기로 나눈 단어가 모두 들어간 상품)
-     - tags 에 한글 검색어를 넣어 두면 한글로도 찾아짐 */
-  var SEARCH = [
-    { img: 'img/PD01.jpg', name: 'CLASSIC LOGO LONG SLEEVE T-SHIRT white', price: 69000, tags: '로고 티셔츠 긴팔 롱슬리브 화이트' },
-    { img: 'img/PD02.jpg', name: 'STRIPE LOGO SHIRT blue', price: 119000, tags: '스트라이프 셔츠 로고 블루' },
-    { img: 'img/PD03.jpg', name: 'SWEAT LONG SKIRT navy', price: 99000, tags: '스웻 롱 스커트 네이비' },
-    { img: 'img/PD04.jpg', name: 'CLASSIC LOGO EMBROIDERY SWEATSHIRT navy', price: 109000, tags: '스웻셔츠 맨투맨 로고 자수 네이비' },
-    { img: 'img/PD05.jpg', name: 'LOGO HALF ZIP-UP SWEATSHIRT brown', price: 129000, tags: '스웻셔츠 하프 집업 반집업 로고 브라운' }
+  /* 상품 (시안용 임시 데이터 · 이름/가격 임시) : 검색 팝업 · 상품 목록(list3.js)이 같이 씀
+     imgs  : 첫 장 = 목록 이미지, 나머지 = 넘겨 보는 이미지
+     cat   : 1단 카테고리 (칩 · 패널 탭과 같은 이름) / sub : 세부 카테고리 (패널 목록과 같은 이름)
+     color : 필터 컬러 이름 (COLORS 의 키) / badge : 이미지 왼쪽 위 작은 글씨 (없으면 비움)
+     tags  : 한글 검색어 (한글로도 찾아짐) */
+  var MFG_PRODUCTS = window.MFG_PRODUCTS = [
+    { imgs: ['img/W_THUMB_01.jpg', 'img/W.jpg'], name: 'CLASSIC LOGO WOOL CARDIGAN charcoal', price: 159000, sale: 151050, cat: '아우터', sub: '가디건', color: '차콜', badge: 'NEW', tags: '로고 울 가디건 차콜 아우터' },
+    { imgs: ['img/PD01.jpg', 'img/main01.jpg'], name: 'CLASSIC LOGO LONG SLEEVE T-SHIRT white', price: 69000, sale: 55200, cat: '상의', sub: '티셔츠', color: '화이트', tags: '로고 티셔츠 긴팔 롱슬리브 화이트' },
+    { imgs: ['img/W_THUMB_02.jpg', 'img/main09.jpg'], name: 'COTTON WIDE CHINO PANTS khaki brown', price: 129000, sale: 122550, cat: '하의', sub: '팬츠', color: '브라운', badge: 'NEW', tags: '코튼 와이드 치노 팬츠 바지 카키 브라운' },
+    { imgs: ['img/PD04.jpg', 'img/main05.jpg'], name: 'CLASSIC LOGO EMBROIDERY SWEATSHIRT navy', price: 109000, sale: 76300, cat: '상의', sub: '스웻셔츠 & 후디', color: '네이비', tags: '스웻셔츠 맨투맨 로고 자수 네이비' },
+    { imgs: ['img/D_THUMB_02.jpg', 'img/D.jpg'], name: 'SIDE PANEL FLARE DENIM PANTS blue', price: 149000, sale: 149000, cat: '하의', sub: '팬츠', color: '블루', badge: 'NEW', tags: '사이드 패널 플레어 데님 팬츠 청바지 블루' },
+    { imgs: ['img/PD02.jpg', 'img/main04.jpg'], name: 'STRIPE LOGO SHIRT blue', price: 119000, sale: 83300, cat: '상의', sub: '셔츠', color: '블루', tags: '스트라이프 셔츠 로고 블루' },
+    { imgs: ['img/M_THUMB_01.jpg', 'img/M.jpg'], name: 'STRIPE LOGO HOODIE ZIP-UP grey', price: 139000, sale: 132050, cat: '아우터', sub: '집업', color: '그레이', tags: '스트라이프 로고 후드 집업 그레이' },
+    { imgs: ['img/PD03.jpg', 'img/main02.jpg'], name: 'SWEAT LONG SKIRT navy', price: 99000, sale: 79200, cat: '하의', sub: '스커트 & 드레스', color: '네이비', tags: '스웻 롱 스커트 네이비' },
+    { imgs: ['img/W_THUMB_03.jpg', 'img/W.jpg'], name: 'CLASSIC LOGO LONG SLEEVE T-SHIRT ivory', price: 69000, sale: 69000, cat: '상의', sub: '티셔츠', color: '화이트', tags: '로고 티셔츠 긴팔 롱슬리브 아이보리 화이트' },
+    { imgs: ['img/PD05.jpg', 'img/main05.jpg'], name: 'LOGO HALF ZIP-UP SWEATSHIRT brown', price: 129000, sale: 103200, cat: '상의', sub: '스웻셔츠 & 후디', color: '브라운', tags: '스웻셔츠 하프 집업 반집업 로고 브라운' },
+    { imgs: ['img/M_THUMB_02.jpg', 'img/main08.jpg'], name: 'COTTON WIDE CHINO PANTS navy', price: 129000, sale: 122550, cat: '하의', sub: '팬츠', color: '네이비', tags: '코튼 와이드 치노 팬츠 바지 네이비' },
+    { imgs: ['img/PD04.jpg', 'img/main01.jpg'], name: 'LOGO KNIT CARDIGAN navy', price: 149000, sale: 119200, cat: '아우터', sub: '가디건', color: '네이비', tags: '로고 니트 가디건 네이비 아우터' }
   ];
+  // 검색 : 띄어쓰기로 나눈 단어가 모두 들어간 상품 (상품명 · 분류 · 색상 · 한글 검색어)
+  window.mfgMatch = function (p, q) {
+    var hay = (p.name + ' ' + p.cat + ' ' + p.sub + ' ' + p.color + ' ' + (p.tags || '')).toLowerCase();
+    return String(q).trim().toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; });
+  };
+  /* 검색 팝업 : 입력하면 위 상품에서 바로 거름 (상품 목록 페이지 검색 결과와 같은 개수) */
   var spInput = document.querySelector('.sp-input');
   if (spInput) {
     var spGrid = document.querySelector('.sp-grid');
@@ -485,17 +501,13 @@
     var spAll = document.querySelector('.sp-all');   // 결과 2개 이상 → 전체보기
     var renderSearch = function () {
       var q = spInput.value.trim().toLowerCase();
-      var words = q ? q.split(/\s+/) : [];
-      var hits = SEARCH.filter(function (it) {
-        var hay = (it.name + ' ' + it.tags).toLowerCase();
-        return words.every(function (w) { return hay.indexOf(w) > -1; });
-      });
+      var hits = q ? MFG_PRODUCTS.filter(function (it) { return window.mfgMatch(it, q); }) : MFG_PRODUCTS.slice(0, 5);   // 검색어 없을 땐 최근 본 상품(시안 : 앞 5개)
       spTitle.textContent = q ? '‘' + spInput.value.trim() + '’ 검색 결과 ' + hits.length + '개' : '최근 본 상품';
       spGrid.innerHTML = '';
       hits.forEach(function (it) {
         var li = document.createElement('li');
         li.innerHTML = '<a href="#"><span class="sp-img"><img alt=""></span><span class="sp-name"></span></a>';
-        li.querySelector('img').src = it.img;
+        li.querySelector('img').src = it.imgs[0];
         li.querySelector('.sp-name').textContent = it.name;
         spGrid.appendChild(li);
       });
