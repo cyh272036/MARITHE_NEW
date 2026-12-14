@@ -129,7 +129,51 @@ body.page-list { background: var(--paper); }
 .pl-price strong { font-weight: 400; color: var(--ink); }
 .pl-grid.is-dense .pl-name, .pl-grid.is-dense .pl-price { font-size: 14px; }   /* PC 최소 글자 크기 14px */
 
-/* ============ 4. 중간 배너 : 반반 ============ */
+/* ============ 4. 중간 배너 : 떠다니는 카드 ============ */
+/* 단색 바탕 위 기울어진 카드들이 천천히 떠다님 · 아래 가운데 글 · 오른쪽 아래 멈춤 버튼
+   - 카드 크기 = 배너 폭 기준 % (--w × --k) · 모바일은 --k 로 크게 */
+.pl-float {
+  --k: 1;
+  grid-column: 1 / -1; position: relative; overflow: hidden;
+  height: clamp(560px, 40vw, 820px);
+  margin: 0 0 72px; background: #6f7584;   /* 아래 여백 = 상품 줄과 동일 */
+}
+.pl-float-cards { position: absolute; inset: 0; }
+.pl-float-card {
+  position: absolute; left: var(--x); top: var(--y); width: calc(var(--w) * var(--k));
+  background: #ece9e3; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  transform: rotate(var(--r));
+  animation: plFloat var(--t) ease-in-out infinite alternate;
+}
+.pl-float-card img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+/* 엽서 뒷면 : 가운데 세로줄 + 오른쪽 주소 줄 */
+.pl-float-card.is-back {
+  background:
+    linear-gradient(#c9c5bd, #c9c5bd) 50% 12% / 1px 76% no-repeat,
+    repeating-linear-gradient(to bottom, transparent 0 22%, #cfcbc3 22% calc(22% + 1px)) 88% 40% / 34% 52% no-repeat,
+    #ece9e3;
+}
+@keyframes plFloat {
+  from { transform: translate(0, 0) rotate(var(--r)); }
+  to { transform: translate(var(--dx), var(--dy)) rotate(calc(var(--r) + var(--dr))); }
+}
+.pl-float.is-paused .pl-float-card { animation-play-state: paused; }
+.pl-float-txt {
+  position: absolute; left: 50%; bottom: 48px; z-index: 2; transform: translateX(-50%);
+  width: 90%; max-width: 520px; text-align: center; color: #fff;
+}
+.pl-float-title { font-size: 24px; font-weight: 500; letter-spacing: -.01em; }
+.pl-float-desc { margin-top: 14px; font-size: 14px; line-height: 1.6; word-break: keep-all; opacity: .92; }
+.pl-float-more { display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.pl-float-pause {
+  position: absolute; right: 24px; bottom: 24px; z-index: 2;
+  display: flex; padding: 8px; opacity: .8; transition: opacity .2s;
+}
+.pl-float-pause:hover { opacity: 1; }
+.pl-float-pause svg { width: 12px; height: 12px; fill: #fff; stroke: #fff; stroke-width: 1.5; }
+
+/* ============ 4-2. 중간 배너 : 반반 ============ */
 /* 왼쪽 = 밝은 바탕 가운데 상품 하나 (이미지 · 상품명 · 가격) + 좌우 화살표 / 오른쪽 = 캠페인 이미지 꽉 차게 */
 .pl-split {
   grid-column: 1 / -1;
@@ -139,24 +183,28 @@ body.page-list { background: var(--paper); }
 }
 .pl-split-left { display: flex; align-items: center; justify-content: center; padding: 70px 0; }
 .pl-split-box { width: 40%; min-width: 280px; }
-.pl-split-media { position: relative; }
-.pl-split-img { display: block; aspect-ratio: 5 / 6; background: #efefef; overflow: hidden; touch-action: pan-y; }
+.pl-split-box { position: relative; }
+.pl-split-vp { overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; }
+.pl-split-vp.is-dragging { cursor: grabbing; }
+.pl-split-track { display: flex; will-change: transform; }
+.pl-split-track.is-anim { transition: transform 1s cubic-bezier(.65, 0, .35, 1); }   /* 메인 스플릿 슬라이드와 같은 움직임 */
+.pl-split-track > li { flex: 0 0 100%; min-width: 0; }
+.pl-split-img { display: block; aspect-ratio: 5 / 6; background: #efefef; overflow: hidden; }
 .pl-split-img img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; }
-.pl-split-img img, .pl-split-name, .pl-split-price { transition: opacity .28s ease; }
-.pl-split-box.is-swap .pl-split-img img, .pl-split-box.is-swap .pl-split-name, .pl-split-box.is-swap .pl-split-price { opacity: 0; }   /* 바뀌는 순간 살짝 사라짐 */
 .pl-split-name { display: block; margin-top: 18px; font-size: 14px; line-height: 1.45; color: #333; }
 .pl-split-name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pl-split-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px; margin-top: 8px; font-size: 14px; }
 .pl-split-price del { color: #9a9a9a; }
 .pl-split-price em { font-style: normal; font-weight: 600; color: #f26a1b; }
 .pl-split-price strong { font-weight: 400; color: var(--ink); }
-/* 화살표 : 상품 이미지 세로 가운데 · 이미지 양옆 40px */
+/* 화살표 : 상품 이미지 세로 가운데 · 이미지 양옆 40px (이미지와 같은 크기의 칸 위에 올림) */
+.pl-split-arrows { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 5 / 6; pointer-events: none; }
+.pl-split-arrows[hidden] { display: none; }
 .pl-split-arrow {
   position: absolute; top: 50%; transform: translateY(-50%);
-  display: flex; padding: 8px; opacity: .75; transition: opacity .2s;
+  display: flex; padding: 8px; opacity: .75; transition: opacity .2s; pointer-events: auto;
 }
 .pl-split-arrow:hover { opacity: 1; }
-.pl-split-arrow:disabled { opacity: .25; cursor: default; }   /* 처음 / 마지막 상품 : 더 갈 수 없는 쪽 */
 .pl-split-arrow svg { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 1.3; }
 .pl-split-prev { right: calc(100% + 40px); }
 .pl-split-next { left: calc(100% + 40px); }
@@ -301,6 +349,12 @@ body.page-list { background: var(--paper); }
   .pl-sizes button { min-width: 32px; height: 28px; }
 
   /* 에디토리얼 : 제목 · 글 → 큰 룩(가운데) + 상품명 → 썸네일 줄(맨 아래 · 옆으로 스크롤) · 손가락으로 밀어 넘김 */
+  .pl-float { --k: 1.9; height: 520px; margin: 0 0 40px; }   /* 모바일 : 카드 크게 */
+  .pl-float-txt { bottom: 32px; }
+  .pl-float-title { font-size: 18px; }
+  .pl-float-desc { margin-top: 10px; font-size: 12px; }
+  .pl-float-more { margin-top: 12px; font-size: 12px; }
+  .pl-float-pause { right: 10px; bottom: 10px; }
   .pl-split { grid-template-columns: 1fr; min-height: 0; margin: 0 0 40px; }
   .pl-split-visual { order: -1; aspect-ratio: 1 / 1; }   /* 모바일 : 캠페인 이미지 위 */
   .pl-split-left { padding: 36px 0 40px; }
@@ -329,3 +383,4 @@ body.page-list { background: var(--paper); }
   .pl-cat-title { margin-top: 40px; font-size: 18px; }
   .pl-cat-list button { font-size: 13px; padding: 9px 20px; }
 }
+@media (prefers-reduced-motion: reduce) { .pl-float-card { animation: none; } }

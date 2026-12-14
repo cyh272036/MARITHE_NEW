@@ -17,7 +17,7 @@
   상품 목록 페이지 (보통 스크롤)
   - 상단 메뉴 · 팝업 · 모바일 메뉴 · 푸터 = index3 와 동일 (style3.css / style3.js 공용)
   - 상품 목록 = list4.js 의 PRODUCTS 배열에서 수정 (이미지 · 이름 · 가격 · 카테고리)
-  - 피처 이미지(맨 위 오른쪽 2x2) · 반반 배너(상품 16개 뒤)은 아래 <template> 안에서 수정
+  - 피처 이미지(맨 위 오른쪽 2x2) · 떠다니는 카드 배너(상품 8개 뒤) · 반반 배너(상품 16개 뒤)은 아래 <template> 안에서 수정
   ================================================================
 -->
 <!-- ===== 상단 띠 배너 : 문구가 4초마다 제자리에서 바뀜 (마우스를 올리면 멈춤)
@@ -548,21 +548,43 @@
   </nav>
 </main>
 
+<!-- ===== 중간 배너 : 떠다니는 카드 (상품 8개 뒤 · 화면 폭 전체)
+     - 차분한 단색 바탕 위에 이미지 · 엽서 뒷면 카드가 기울어진 채 천천히 떠다님 / 아래 가운데 = 제목 · 글 · 링크
+     - 카드 : span 한 줄씩 (img 교체 · 엽서 뒷면 = is-back) · --x / --y = 위치(%) · --w = 폭 · --r = 기울기 · --dx / --dy / --dr = 떠다니는 거리 · 회전 · --t = 속도(초)
+     - 오른쪽 아래 버튼 = 움직임 멈춤 / 재생 · 움직임 줄이기 설정한 기기는 처음부터 멈춤 ===== -->
+<template id="tplFloat">
+  <li class="pl-float">
+    <div class="pl-float-cards" aria-hidden="true">
+      <span class="pl-float-card" style="--x:-2%; --y:22%; --w:14%; --r:-10deg; --dx:14px; --dy:-18px; --dr:4deg; --t:9s; aspect-ratio:5 / 6"><img src="img/W_THUMB_01.jpg" alt="" draggable="false"></span>
+      <span class="pl-float-card is-back" style="--x:8%; --y:50%; --w:21%; --r:-30deg; --dx:18px; --dy:-10px; --dr:-3deg; --t:11s; aspect-ratio:3 / 2"></span>
+      <span class="pl-float-card is-back" style="--x:33%; --y:-14%; --w:15%; --r:35deg; --dx:-12px; --dy:16px; --dr:3deg; --t:10s; aspect-ratio:3 / 2"></span>
+      <span class="pl-float-card" style="--x:52%; --y:8%; --w:11%; --r:22deg; --dx:-16px; --dy:14px; --dr:-5deg; --t:8s; aspect-ratio:5 / 6"><img src="img/K_THUMB_02.jpg" alt="" draggable="false"></span>
+      <span class="pl-float-card" style="--x:77%; --y:-8%; --w:13%; --r:30deg; --dx:10px; --dy:18px; --dr:4deg; --t:12s; aspect-ratio:5 / 6"><img src="img/M_THUMB_01.jpg" alt="" draggable="false"></span>
+      <span class="pl-float-card" style="--x:87%; --y:50%; --w:11%; --r:-14deg; --dx:-14px; --dy:-16px; --dr:-4deg; --t:10s; aspect-ratio:5 / 6"><img src="img/B_THUMB_01.jpg" alt="" draggable="false"></span>
+      <span class="pl-float-card" style="--x:66%; --y:58%; --w:8%; --r:12deg; --dx:12px; --dy:-12px; --dr:5deg; --t:9s; aspect-ratio:5 / 6"><img src="img/D_THUMB_02.jpg" alt="" draggable="false"></span>
+    </div>
+    <div class="pl-float-txt">
+      <h2 class="pl-float-title">Winter Gift Edition</h2>
+      <p class="pl-float-desc">소중한 사람에게 전할 겨울 선물을 골라보세요.<br>따뜻한 니트부터 작은 소품까지 준비했습니다.</p>
+      <a href="#" class="pl-float-more">선물 보러가기</a>
+    </div>
+    <button type="button" class="pl-float-pause" aria-pressed="false" aria-label="움직임 멈춤"><svg viewBox="0 0 12 12"><path d="M4 2.5v7M8 2.5v7"/></svg></button>
+  </li>
+</template>
+
 <!-- ===== 중간 배너 : 반반 (상품 16개 뒤 · 화면 폭 전체)
-     - 왼쪽 = 상품 하나씩 크게 + 좌우 화살표 · 처음 / 마지막 상품에서 멈춤 (더 갈 수 없는 쪽 화살표 연하게) · 모바일 = 손가락으로 밀기
+     - 왼쪽 = 상품 하나씩 크게 · 옆으로 밀리며 자동 넘김 (3.5초 · 끝↔처음 이어짐 · 마우스 올리면 멈춤) · 좌우 화살표 · 끌기/밀기
        상품 = list4.js 의 SPLIT_COUNT (상품 목록 앞에서 몇 개)
      - 오른쪽 = 캠페인 이미지 : 아래 img 교체 (모바일 = 위로 올라감) ===== -->
 <template id="tplSplit">
   <li class="pl-split">
     <div class="pl-split-left">
       <div class="pl-split-box">
-        <div class="pl-split-media">
-          <a href="#" class="pl-split-img"><img alt="" draggable="false"></a>
+        <div class="pl-split-vp"><ul class="pl-split-track"></ul></div>
+        <div class="pl-split-arrows">
           <button type="button" class="pl-split-arrow pl-split-prev" aria-label="이전 상품"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
           <button type="button" class="pl-split-arrow pl-split-next" aria-label="다음 상품"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
         </div>
-        <a href="#" class="pl-split-name"></a>
-        <p class="pl-split-price"></p>
       </div>
     </div>
     <a href="#" class="pl-split-visual"><img src="img/CURATION.jpg" alt=""></a>

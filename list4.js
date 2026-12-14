@@ -30,6 +30,7 @@
   ];
   var COLORS = { '화이트': '#f4f2ec', '그레이': '#a9a9a9', '차콜': '#444', '네이비': '#1f2a44', '블루': '#4a6c9b', '브라운': '#7a5a40' };
   var SIZES = ['XS', 'S', 'M', 'L', 'XL'];
+  var FLOAT_AFTER = 8;    // 떠다니는 카드 배너 위치 (상품 몇 개 뒤)
   var SPLIT_AFTER = 16;   // 반반 배너 위치 (상품 몇 개 뒤)
   var SPLIT_COUNT = 6;    // 반반 배너 왼쪽에서 넘겨 볼 상품 수 (상품 목록 앞에서부터)
 
@@ -139,6 +140,7 @@
 
   /* ---------- 목록 그리기 ---------- */
   var tplSplit = document.getElementById('tplSplit');
+  var tplFloat = document.getElementById('tplFloat');
   var tplFeature = document.getElementById('tplFeature');
   function list() {
     var rows = PRODUCTS.filter(function (p) {
@@ -168,6 +170,7 @@
       var li = card(p);
       li.style.animationDelay = Math.min(i % 8, 7) * 40 + 'ms';
       grid.appendChild(li);
+      if (i + 1 === FLOAT_AFTER && tplFloat) { grid.appendChild(tplFloat.content.cloneNode(true)); bindFloat(); }
       if (i + 1 === SPLIT_AFTER && tplSplit) { grid.appendChild(tplSplit.content.cloneNode(true)); bindSplit(); }
     });
     document.querySelector('.pl-count strong').textContent = rows.length;
@@ -184,8 +187,29 @@
     nEl.hidden = !nf; nEl.textContent = nf;
   }
 
-  /* 반반 배너 : 왼쪽 상품 하나씩 크게 (화살표 · 밀기) · 바뀔 때 살짝 사라졌다 나타남
-     - 처음 / 마지막 상품에서 멈춤 · 더 갈 수 없는 쪽 화살표는 연하게 */
+  /* 떠다니는 카드 배너 : 오른쪽 아래 버튼으로 움직임 멈춤 / 재생 (움직임 줄이기 설정 기기는 처음부터 멈춤) */
+  var floatPaused = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function bindFloat() {
+    var fl = grid.querySelector('.pl-float:last-child');
+    if (!fl) return;
+    var btn = fl.querySelector('.pl-float-pause');
+    var PAUSE = '<svg viewBox="0 0 12 12"><path d="M4 2.5v7M8 2.5v7"/></svg>';
+    var PLAY = '<svg viewBox="0 0 12 12"><path d="M4 2.5l5.5 3.5L4 9.5z"/></svg>';
+    var set = function () {
+      fl.classList.toggle('is-paused', floatPaused);
+      btn.setAttribute('aria-pressed', floatPaused ? 'true' : 'false');
+      btn.setAttribute('aria-label', floatPaused ? '움직임 재생' : '움직임 멈춤');
+      btn.innerHTML = floatPaused ? PLAY : PAUSE;
+    };
+    btn.addEventListener('click', function () { floatPaused = !floatPaused; set(); });
+    set();
+  }
+
+  /* 반반 배너 : 왼쪽 상품 슬라이드 (메인 스플릿 슬라이드와 같은 방식)
+     - 앞뒤에 복제 1장씩 → 끝↔처음 끊김 없이 이어짐 (복제에 도착하면 진짜 위치로 몰래 이동)
+     - 자동 넘김 SPLIT_DELAY (화면에 보일 때만 · 마우스 올리면 멈춤) · 화살표 · 끌기/밀기 */
+  var SPLIT_DELAY = 3500;
+  var splitTimer, splitIO;
   function bindSplit() {
     var sp = grid.querySelector('.pl-split:last-child');
     if (!sp) return;
@@ -193,17 +217,14 @@
     var N = items.length;
     if (!N) return;
     var box = sp.querySelector('.pl-split-box');
-    var media = sp.querySelector('.pl-split-img');
-    var img = media.querySelector('img');
-    var name = sp.querySelector('.pl-split-name');
-    var price = sp.querySelector('.pl-split-price');
-    var prev = sp.querySelector('.pl-split-prev'), next = sp.querySelector('.pl-split-next');
-    var cur = 0, swapT;
-    items.forEach(function (p) { new Image().src = p.imgs[0]; });   // 미리 불러와서 바뀔 때 깜빡임 없게
-    var fill = function () {
-      var p = items[cur];
-      img.src = p.imgs[0]; img.alt = p.name;
-      name.textContent = p.name;
+    var vp = sp.querySelector('.pl-split-vp');
+    var track = sp.querySelector('.pl-split-track');
+    var slide = function (p, clone) {
+      var li = document.createElement('li');
+      li.innerHTML = '<a href="#" class="pl-split-img"><img alt="" draggable="false"></a><a href="#" class="pl-split-name"></a><p class="pl-split-price"></p>';
+      var im = li.querySelector('img'); im.src = p.imgs[0]; im.alt = clone ? '' : p.name;
+      li.querySelector('.pl-split-name').textContent = p.name;
+      var price = li.querySelector('.pl-split-price');
       if (p.sale < p.price) {
         price.innerHTML = '<del></del><em></em><strong></strong>';
         price.querySelector('del').textContent = won(p.price);
@@ -213,30 +234,77 @@
         price.innerHTML = '<strong></strong>';
         price.querySelector('strong').textContent = won(p.price);
       }
-      prev.disabled = cur === 0;
-      next.disabled = cur === N - 1;
+      if (clone) { li.setAttribute('aria-hidden', 'true'); li.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; }); }
+      track.appendChild(li);
     };
-    var go = function (k) {
-      if (k < 0 || k > N - 1 || k === cur) return;
-      cur = k;
-      clearTimeout(swapT);
-      prev.disabled = cur === 0; next.disabled = cur === N - 1;
-      box.classList.add('is-swap');
-      swapT = setTimeout(function () { fill(); box.classList.remove('is-swap'); }, 280);
+    if (N > 1) slide(items[N - 1], true);
+    items.forEach(function (p) { slide(p); });
+    if (N > 1) slide(items[0], true);
+    var pos = N > 1 ? 1 : 0;   // 복제 포함 위치 (1 ~ N 이 진짜 상품)
+    var paint = function (anim, dx) {
+      track.classList.toggle('is-anim', !!anim);
+      track.style.transform = 'translate3d(' + (-pos * vp.clientWidth + (dx || 0)) + 'px,0,0)';
     };
-    prev.addEventListener('click', function () { go(cur - 1); });
-    next.addEventListener('click', function () { go(cur + 1); });
-    // 밀기 (마우스 · 손가락) : 40px 이상이면 넘어감 · 민 뒤 클릭은 무시
-    var x0 = null, dx = 0;
-    media.addEventListener('pointerdown', function (e) { x0 = e.clientX; dx = 0; });
-    window.addEventListener('pointermove', function (e) { if (x0 !== null) dx = e.clientX - x0; });
-    window.addEventListener('pointerup', function () {
-      if (x0 === null) return;
-      x0 = null;
-      if (dx < -40) go(cur + 1); else if (dx > 40) go(cur - 1);
+    var fix = function () {   // 복제 칸이면 진짜 칸으로 몰래 이동
+      if (N < 2) return;
+      if (pos <= 0) { pos = N + pos; paint(false); }
+      else if (pos >= N + 1) { pos = pos - N; paint(false); }
+    };
+    var go = function (p) {
+      if (N < 2) return;
+      var step = p - pos;
+      fix(); void track.offsetWidth;
+      pos = Math.max(0, Math.min(N + 1, pos + step));
+      paint(true);
+    };
+    track.addEventListener('transitionend', function (e) { if (e.target === track) fix(); });
+    sp.querySelector('.pl-split-prev').addEventListener('click', function () { go(pos - 1); auto(); });
+    sp.querySelector('.pl-split-next').addEventListener('click', function () { go(pos + 1); auto(); });
+    if (N < 2) sp.querySelector('.pl-split-arrows').hidden = true;
+    // 자동 넘김 : 화면에 보일 때만 · 마우스 올리면 멈춤
+    var hover = false, seen = false, drag = null, moved = false;
+    var auto = function () {
+      clearInterval(splitTimer);
+      splitTimer = setInterval(function () { if (seen && !hover && !drag && !document.hidden) go(pos + 1); }, SPLIT_DELAY);
+    };
+    box.addEventListener('mouseenter', function () { hover = true; });
+    box.addEventListener('mouseleave', function () { hover = false; });
+    if (splitIO) splitIO.disconnect();
+    if ('IntersectionObserver' in window) {
+      splitIO = new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.3 });
+      splitIO.observe(sp);
+    } else seen = true;
+    // 끌기 / 밀기 : 손을 따라 움직이다 놓으면 가까운 상품으로
+    vp.addEventListener('pointerdown', function (e) {
+      if ((e.pointerType === 'mouse' && e.button !== 0) || N < 2) return;
+      fix();
+      drag = { x: e.clientX, t: performance.now() }; moved = false;
     });
-    media.addEventListener('click', function (e) { if (Math.abs(dx) > 5) e.preventDefault(); });
-    fill();
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) < 6) return;
+      moved = true;
+      vp.classList.add('is-dragging');
+      paint(false, dx);
+    });
+    var release = function (e) {
+      if (!drag) return;
+      var dx = (e && e.clientX != null ? e.clientX : drag.x) - drag.x;
+      var v = Math.abs(dx) / Math.max(1, performance.now() - drag.t);
+      drag = null;
+      vp.classList.remove('is-dragging');
+      if (!moved) return;
+      if (Math.abs(dx) > vp.clientWidth * 0.2 || v > 0.5) go(pos + (dx < 0 ? 1 : -1)); else paint(true);
+      auto();
+    };
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', function () { release(null); });
+    vp.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+    window.addEventListener('resize', function () { paint(false); });
+    paint(false);
+    auto();
   }
 
   function setCat(cat, sub) {
