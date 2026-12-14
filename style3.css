@@ -615,7 +615,7 @@ input[type="search"]::-webkit-search-cancel-button {
    상품이 2~3개면 같은 크기 칸이 가운데 모임 */
 .pd-card {
   --card-w: 460px;
-  position: absolute; left: 50%; bottom: 6%; z-index: 5;
+  position: absolute; left: 50%; bottom: 30px; z-index: 5;   /* 아래 라인 = 메인 팝업 아래(30px)와 맞춤 */
   margin-left: calc(var(--card-w) / -2);           /* 가운데 정렬 (transform은 애니메이션용) */
   width: var(--card-w);
   background: var(--paper);
