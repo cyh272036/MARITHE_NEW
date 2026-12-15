@@ -277,7 +277,82 @@ body.page-list { background: var(--paper); }
 .pl-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
 /* ============ 8. 모바일 (1024px 이하) ============ */
+/* ============ 최근 본 상품 : 화면에 붙어 다님 ============ */
+/* PC : 오른쪽 Q&A(58px) 위 세로 바 · 폭 74px · 썸네일 56px */
+.rv-bar {
+  position: fixed; right: 22px; bottom: 100px; z-index: 94;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  width: 74px; padding: 12px 0; background: #fff; border: 1px solid #e6e6e6;
+  box-shadow: 0 4px 14px rgba(0,0,0,.06);
+}
+.rv-title { font-size: 14px; line-height: 1.35; text-align: center; color: #333; }
+.rv-title .rv-count { display: block; font-weight: 600; color: var(--ink); }
+.rv-list { display: flex; flex-direction: column; gap: 6px; }
+.rv-list li { position: relative; }
+.rv-thumb { display: block; width: 56px; aspect-ratio: 5 / 6; background: #f5f5f5; overflow: hidden; }
+.rv-thumb img { width: 100%; height: 100%; object-fit: cover; }
+/* 마우스 올리면 왼쪽에 상품명 · 가격 */
+.rv-tip {
+  position: absolute; right: calc(100% + 18px); top: 50%; transform: translate(6px, -50%);
+  display: flex; flex-direction: column; gap: 4px;
+  width: max-content; max-width: 260px; padding: 10px 14px;
+  background: #fff; border: 1px solid #e6e6e6; font-size: 14px; line-height: 1.4;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .2s, transform .2s, visibility 0s .2s;
+}
+.rv-list li:hover .rv-tip { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity .2s, transform .2s; }
+.rv-tip-name { color: #333; }
+.rv-tip-price { display: flex; gap: 5px; }
+.rv-tip-price em { font-style: normal; font-weight: 600; color: #f26a1b; }
+.rv-tip-price strong { font-weight: 400; }
+.rv-arrow { display: flex; padding: 2px 8px; opacity: .7; transition: opacity .2s; }
+.rv-arrow:hover { opacity: 1; }
+.rv-arrow:disabled { opacity: .2; cursor: default; }
+.rv-arrow[hidden], .rv[hidden] { display: none; }
+.rv-arrow svg { width: 14px; height: 14px; fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.rv-fab, .rv-sheet { display: none; }   /* 모바일 전용 */
+
+
 @media (max-width: 1024px) {
+  /* 최근 본 상품 : 모바일 = Q&A(54px) 위 동그란 버튼 → 아래 시트 */
+  .rv-bar { display: none; }
+  .rv-fab {
+    position: fixed; right: 16px; bottom: 88px; z-index: 94;
+    display: block; width: 54px; height: 54px; padding: 0; border-radius: 50%;
+    background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  }
+  .rv-fab img { width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff; object-fit: cover; }
+  .rv-fab .rv-count {
+    position: absolute; left: -3px; top: -3px;
+    display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
+    background: var(--ink); color: #fff; font-size: 11px; font-weight: 600;
+  }
+  .rv-sheet { display: block; position: fixed; inset: 0; z-index: 220; visibility: hidden; transition: visibility 0s .4s; }
+  .rv-sheet.is-open { visibility: visible; transition: none; }
+  .rv-dim { position: absolute; inset: 0; background: rgba(0,0,0,.45); opacity: 0; transition: opacity .35s ease; }
+  .rv-sheet.is-open .rv-dim { opacity: 1; }
+  .rv-panel {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 20px 0 calc(26px + env(safe-area-inset-bottom, 0px)); background: #fff; border-radius: 5px 5px 0 0;
+    transform: translateY(100%); transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+  }
+  .rv-sheet.is-open .rv-panel { transform: none; }
+  .rv-head { display: flex; justify-content: space-between; align-items: center; padding: 0 16px; font-size: 14px; }
+  .rv-head .rv-count { font-weight: 600; }
+  .rv-close { display: flex; padding: 4px; }
+  .rv-close svg { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 1.4; }
+  .rv-cards { display: flex; gap: 8px; margin-top: 14px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .rv-cards::-webkit-scrollbar { display: none; }
+  .rv-cards li { flex: 0 0 36%; min-width: 0; }
+  .rv-cards a { display: block; }
+  .rv-card-img { display: block; aspect-ratio: 5 / 6; background: #f5f5f5; overflow: hidden; }
+  .rv-card-img img { width: 100%; height: 100%; object-fit: cover; }
+  .rv-card-name { display: block; margin-top: 8px; font-size: 12px; line-height: 1.4; color: #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rv-card-price { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; font-size: 12px; }
+  .rv-card-price del { color: #9a9a9a; }
+  .rv-card-price em { font-style: normal; font-weight: 600; color: #f26a1b; }
+  .rv-card-price strong { font-weight: 400; }
+
   .pl { padding-top: 64px; }
   .pl-head { padding: 24px 16px 0; }
   .pl-title { font-size: 14px; }

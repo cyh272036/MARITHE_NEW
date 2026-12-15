@@ -49,6 +49,7 @@
   function card(p) {
     var li = document.createElement('li');
     li.className = 'pl-item';
+    li.setAttribute('data-name', p.name);   // 최근 본 상품에서 찾을 때 씀
     var imgs = p.imgs.map(function () { return '<a href="#" tabindex="-1"><img alt="" loading="lazy" draggable="false"></a>'; }).join('');
     var dots = p.imgs.length > 1 ? '<span class="pl-dots">' + p.imgs.map(function (_, k) { return '<i' + (k ? '' : ' class="is-on"') + '></i>'; }).join('') + '</span>' : '';
     li.innerHTML =
@@ -465,6 +466,91 @@
       setPage(g === 'first' ? 0 : g === 'last' ? pages.length - 1 : page + (g === 'prev' ? -1 : 1));
     });
   });
+
+  /* ---------- 최근 본 상품 (화면에 붙어 다님) ----------
+     PC = 오른쪽 세로 바 · 3개씩 위아래로 넘김 / 모바일 = 동그란 버튼 → 아래 시트
+     시안 : 처음엔 샘플 5개 · 목록에서 상품 이미지 · 상품명을 누르면 맨 앞에 추가 (최대 RV_MAX 개) */
+  var RV_MAX = 10, RV_PAGE = 3;
+  var recent = PRODUCTS.filter(function (p) { return !p.copy; }).slice(0, 5);
+  var rv = document.getElementById('rv');
+  if (rv) {
+    var rvList = rv.querySelector('.rv-list'), rvCards = rv.querySelector('.rv-cards');
+    var rvUp = rv.querySelector('.rv-up'), rvDown = rv.querySelector('.rv-down');
+    var rvFab = rv.querySelector('.rv-fab'), rvSheet = rv.querySelector('.rv-sheet');
+    var rvTop = 0;
+    var rvPrice = function (el, p, full) {   // full = 원가까지 / 아니면 할인율 + 판매가
+      if (p.sale < p.price) {
+        el.innerHTML = (full ? '<del></del>' : '') + '<em></em><strong></strong>';
+        if (full) el.querySelector('del').textContent = won(p.price);
+        el.querySelector('em').textContent = Math.round((1 - p.sale / p.price) * 100) + '%';
+        el.querySelector('strong').textContent = won(p.sale);
+      } else {
+        el.innerHTML = '<strong></strong>';
+        el.querySelector('strong').textContent = won(p.price);
+      }
+    };
+    var rvRender = function () {
+      var n = recent.length;
+      rv.hidden = !n;
+      rv.querySelectorAll('.rv-count').forEach(function (el) { el.textContent = n; });
+      if (!n) return;
+      rvTop = Math.max(0, Math.min(rvTop, n - RV_PAGE));
+      // PC 세로 바
+      rvList.innerHTML = '';
+      recent.slice(rvTop, rvTop + RV_PAGE).forEach(function (p) {
+        var li = document.createElement('li');
+        li.innerHTML = '<a href="#" class="rv-thumb"><img alt=""></a><span class="rv-tip" aria-hidden="true"><span class="rv-tip-name"></span><span class="rv-tip-price"></span></span>';
+        li.querySelector('img').src = p.imgs[0];
+        li.querySelector('a').setAttribute('aria-label', p.name);
+        li.querySelector('.rv-tip-name').textContent = p.name;
+        rvPrice(li.querySelector('.rv-tip-price'), p);
+        rvList.appendChild(li);
+      });
+      var many = n > RV_PAGE;
+      rvUp.hidden = rvDown.hidden = !many;
+      rvUp.disabled = rvTop === 0;
+      rvDown.disabled = rvTop + RV_PAGE >= n;
+      // 모바일 버튼 · 시트
+      rvFab.querySelector('img').src = recent[0].imgs[0];
+      rvCards.innerHTML = '';
+      recent.forEach(function (p) {
+        var li = document.createElement('li');
+        li.innerHTML = '<a href="#"><span class="rv-card-img"><img alt=""></span><span class="rv-card-name"></span><span class="rv-card-price"></span></a>';
+        li.querySelector('img').src = p.imgs[0];
+        li.querySelector('.rv-card-name').textContent = p.name;
+        rvPrice(li.querySelector('.rv-card-price'), p, true);
+        rvCards.appendChild(li);
+      });
+    };
+    var rvAdd = function (p) {
+      recent = recent.filter(function (r) { return r.name !== p.name; });
+      recent.unshift(p);
+      if (recent.length > RV_MAX) recent.length = RV_MAX;
+      rvTop = 0;
+      rvRender();
+    };
+    rvUp.addEventListener('click', function () { rvTop -= RV_PAGE; rvRender(); });
+    rvDown.addEventListener('click', function () { rvTop += RV_PAGE; rvRender(); });
+    // 목록에서 상품 이미지 · 상품명을 누르면 최근 본 상품 맨 앞으로
+    grid.addEventListener('click', function (e) {
+      var a = e.target.closest('.pl-imgs a, .pl-name');
+      var li = a && a.closest('.pl-item');
+      if (!li) return;
+      var name = li.getAttribute('data-name');
+      var p = PRODUCTS.filter(function (q) { return q.name === name; })[0];
+      if (p) rvAdd(p);
+    });
+    // 모바일 시트 열기 / 닫기 (바깥 어두운 곳 · 닫기 · ESC)
+    var rvOpen = function (open) {
+      rvSheet.classList.toggle('is-open', open);
+      rvFab.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    rvFab.addEventListener('click', function () { rvOpen(!rvSheet.classList.contains('is-open')); });
+    rv.querySelector('.rv-dim').addEventListener('click', function () { rvOpen(false); });
+    rv.querySelector('.rv-close').addEventListener('click', function () { rvOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') rvOpen(false); });
+    rvRender();
+  }
 
   /* ---------- 안내 문구 ---------- */
   var toastEl = document.querySelector('.pl-toast'), toastT;
