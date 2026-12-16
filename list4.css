@@ -281,24 +281,31 @@ body.page-list { background: var(--paper); }
 /* PC : 오른쪽 Q&A(58px) 위 세로 바 · 글자 없이 썸네일만 · 썸네일 84px (오른쪽 끝 = Q&A 와 맞춤) */
 .rv-bar {
   position: fixed; right: 30px; bottom: 100px; z-index: 94;
+  /* .rv-tip 위치 기준 */
   display: flex; flex-direction: column; align-items: center; gap: 8px;
   width: 100px; padding: 8px 0; background: #fff; border: 1px solid #e6e6e6;
   box-shadow: 0 4px 14px rgba(0,0,0,.06);
 }
-.rv-list { display: flex; flex-direction: column; gap: 6px; }
-.rv-list li { position: relative; }
+/* 3개 보이는 창 : 썸네일 높이(--th) × 3 + 간격 · 안의 목록이 한 칸(--th + 6px)씩 위아래로 밀림 */
+.rv-bar { --th: calc(84px * 6 / 5); }
+.rv-vp { height: calc(var(--th) * 3 + 12px); overflow: hidden; }
+.rv-list {
+  display: flex; flex-direction: column; gap: 6px;
+  transform: translateY(calc((var(--th) + 6px) * var(--top, 0) * -1));
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
 .rv-thumb { display: block; width: 84px; aspect-ratio: 5 / 6; background: #f5f5f5; overflow: hidden; }
 .rv-thumb img { width: 100%; height: 100%; object-fit: cover; }
 /* 마우스 올리면 왼쪽에 상품명 · 가격 */
 .rv-tip {
-  position: absolute; right: calc(100% + 18px); top: 50%; transform: translate(6px, -50%);
+  position: absolute; right: calc(100% + 18px); top: 50%; transform: translate(6px, -50%); z-index: 1;
   display: flex; flex-direction: column; gap: 4px;
   width: max-content; max-width: 260px; padding: 10px 14px;
   background: #fff; border: 1px solid #e6e6e6; font-size: 14px; line-height: 1.4;
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity .2s, transform .2s, visibility 0s .2s;
 }
-.rv-list li:hover .rv-tip { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity .2s, transform .2s; }
+.rv-tip.is-on { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity .2s, transform .2s, top 0s; }
 .rv-tip-name { color: #333; }
 .rv-tip-price { display: flex; gap: 5px; }
 .rv-tip-price em { font-style: normal; font-weight: 600; color: #f26a1b; }
