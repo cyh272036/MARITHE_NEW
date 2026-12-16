@@ -328,7 +328,7 @@ body.page-list { background: var(--paper); }
   }
   .rv-fab img { width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff; object-fit: cover; }
   .rv-fab .rv-count {
-    position: absolute; left: -3px; top: -3px;
+    position: absolute; right: -3px; top: -3px;   /* 개수 : 오른쪽 위 */
     display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
     background: var(--ink); color: #fff; font-size: 11px; font-weight: 600;
   }
