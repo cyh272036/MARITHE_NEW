@@ -454,20 +454,8 @@ input[type="search"]::-webkit-search-cancel-button {
 .fp-bg img { object-fit: cover; object-position: center; }
 .fp-bg--contain img { object-fit: contain; object-position: center bottom; }   /* 누끼/세로컷용 */
 
-/* ============ 3. 등장 애니메이션 ============ */
-/* 섹션이 화면에 완전히 도착(is-arrived)하면 아래에서 위로 올라오며 나타남
-   - is-arrived 는 스크립트가 섹션 이동이 거의 끝난 순간에 붙임 (이동 중에 올라와 묻히지 않도록) */
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, 120px, 0);
-  transition: opacity .8s var(--ease-out), transform 1.1s var(--ease-out);
-}
-.fp-sec.is-arrived .reveal { opacity: 1; transform: none; }
-
-/* 상품 카드는 카드 전체가 한 번에 올라옴 (상품 개별 효과 없음) */
-
-/* 다른 섹션으로 떠날 땐 바로 숨김 (다음에 다시 도착하면 또 올라옴) */
-.fp-sec:not(.is-arrived) .reveal { transition-delay: 0s; transition-duration: .25s; }
+/* ============ 3. 등장 애니메이션 : 사용 안 함 (요소들이 처음부터 제자리에 보임) ============ */
+.reveal { opacity: 1; transform: none; }
 
 /* ============ 4. 01 히어로 ============ */
 /* 히어로 슬라이드 (르라보 메인 레퍼런스)
@@ -641,7 +629,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .pd-more { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; color: #888; transition: color .2s; }
 .pd-more:hover { color: var(--ink); }
 .pd-more svg { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 1.3; }
-/* PC : 추천상품 = 오른쪽에 위아래로 꽉 찬 흰 칸 (화면 맨 위 ~ 끝) · 섹션에 도착하면 오른쪽에서 밀려 나옴 · 상품 2개씩 · 칸 세로 가운데
+/* PC : 추천상품 = 오른쪽에 위아래로 꽉 찬 흰 칸 (화면 맨 위 ~ 끝) · 상품 2개씩 · 칸 세로 가운데
    - 폭 --pd-w · 이 섹션에서는 상단 오른쪽 메뉴(검색 ~ CART)를 검정으로 (흰 칸 위에서 보이게 · body.hd-util-ink)
    - 모바일은 아래 @media 의 하단 카드 그대로 */
 @media (min-width: 1025px) {
@@ -659,9 +647,6 @@ input[type="search"]::-webkit-search-cancel-button {
   .look .pd-list > li { flex: 0 0 calc((100% - 8px) / 2); }
   .look .pd-list a { gap: 10px; }
   .look .pd-name, .look .pd-price { font-size: 14px; }
-  /* 등장 : 아래에서 올라오는 대신 오른쪽에서 밀려 나옴 */
-  .look .pd-card.reveal { opacity: 1; transform: none; transition: transform .9s var(--ease-out); }
-  .look:not(.is-arrived) .pd-card.reveal { transform: translate3d(100%, 0, 0); transition-duration: .45s; }
   body.hd-util-ink .fp-util { color: var(--ink); }
   body.hd-util-ink .fp-util .fp-ico svg { stroke: var(--ink); }
   .fp-util { transition: color .4s ease; }
@@ -795,7 +780,6 @@ input[type="search"]::-webkit-search-cancel-button {
 
 /* 동작 줄이기 설정 사용자 : 이동 거리만 줄이고 올라오는 느낌은 유지 */
 @media (prefers-reduced-motion: reduce) {
-  .reveal { transform: translate3d(0, 24px, 0); }
 }
 
 /* ============ 8. 푸터 ============
