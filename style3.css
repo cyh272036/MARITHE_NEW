@@ -641,7 +641,24 @@ input[type="search"]::-webkit-search-cancel-button {
 .pd-more { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; color: #888; transition: color .2s; }
 .pd-more:hover { color: var(--ink); }
 .pd-more svg { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 1.3; }
-
+/* PC : 추천상품 = 오른쪽에 위아래로 꽉 찬 흰 칸 (상단 메뉴 아래 ~ 화면 끝) · 상품 2개씩 · 칸 세로 가운데
+   - 폭 --pd-w · 모바일은 아래 @media 의 하단 카드 그대로 */
+@media (min-width: 1025px) {
+  .look { --pd-w: clamp(420px, 25vw, 520px); }
+  .look .pd-card {
+    left: auto; right: 0; top: calc(var(--strip-h, 0px) + 92px); bottom: 0;
+    width: var(--pd-w); margin: 0; padding: 40px 36px;
+    display: flex; flex-direction: column; justify-content: center;
+    box-shadow: none;
+  }
+  .look .pd-head { margin: 0 0 32px; gap: 10px; }
+  .look .pd-title { font-size: 20px; }
+  .look .pd-more { font-size: 14px; }
+  .look .pd-list { flex-wrap: wrap; gap: 28px 8px; }
+  .look .pd-list > li { flex: 0 0 calc((100% - 8px) / 2); }
+  .look .pd-list a { gap: 10px; }
+  .look .pd-name, .look .pd-price { font-size: 14px; }
+}
 /* ============ 6. 06 스플릿 ============ */
 .split { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); }
 .split-main { position: relative; order: 2; overflow: hidden; background: #7a1a14; }
