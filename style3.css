@@ -645,6 +645,7 @@ input[type="search"]::-webkit-search-cancel-button {
    - 모바일은 아래 @media 의 하단 카드 그대로 */
 @media (min-width: 1025px) {
   .look { --pd-w: clamp(410px, 25vw, 400px); }
+  .look > .fp-bg { right: var(--pd-w); width: auto; }   /* 비주얼은 흰 패널 앞까지만 */
   .look .pd-card {
     left: auto; right: 0; top: 0; bottom: 0;
     width: var(--pd-w); margin: 0; padding: calc(var(--strip-h, 0px) + 92px) 36px 40px;   /* 위 = 상단 메뉴 높이만큼 비움 */
