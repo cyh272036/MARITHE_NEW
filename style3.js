@@ -57,6 +57,7 @@
     if (idx === toneIdx) return;
     toneIdx = idx;
     document.body.classList.toggle('tone-light', slides[idx].dataset.tone === 'light');
+    document.body.classList.toggle('hd-util-ink', slides[idx].classList.contains('look'));   // 추천상품 흰 칸(PC 오른쪽) 위 메뉴는 검정
   }
 
   function tick(now) {
