@@ -643,7 +643,7 @@ input[type="search"]::-webkit-search-cancel-button {
   .look .pd-head { margin: 0 0 32px; gap: 10px; }
   .look .pd-title { font-size: 20px; }
   .look .pd-more { font-size: 14px; }
-  .look .pd-list { flex-wrap: wrap; gap: 28px 8px; }
+  .look .pd-list { flex-wrap: wrap; justify-content: flex-start; gap: 28px 8px; }   /* 홀수일 때 마지막 상품도 왼쪽부터 */
   .look .pd-list > li { flex: 0 0 calc((100% - 8px) / 2); }
   .look .pd-list a { gap: 10px; }
   .look .pd-name, .look .pd-price { font-size: 14px; }
