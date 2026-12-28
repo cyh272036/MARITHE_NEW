@@ -8,7 +8,7 @@
 
 @media (min-width: 1025px) {
   .v4 .look {
-    --card4-w: 560px; --tab-h: 46px; --card4-bg: #f3efe8;
+    --card4-w: 560px; --tab-h: 38px; --card4-bg: #f3efe8;
     /* 카드 높이 : 810px (화면이 낮으면 상단 메뉴 · 탭 · 위아래 여백 빼고 남는 만큼) */
     --card4-h: min(810px, calc(100vh - var(--strip-h, 0px) - 92px - var(--tab-h) - 60px));
   }
