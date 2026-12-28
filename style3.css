@@ -872,7 +872,7 @@ input[type="search"]::-webkit-search-cancel-button {
   .ft-util svg { width: 19px; height: 19px; }
   .ft-qna { right: 16px; bottom: 22px; width: 44px; height: 44px; border-radius: 16px; font-size: 12px; }   /* 모바일 : 44px */
   .ft-qna::after { top: -1px; right: 3px; width: 10px; height: 10px; }
-  .ft-member { right: 16px; bottom: 74px; width: 44px; height: 44px; border-radius: 16px; font-size: 10px; }
+  .ft-member { right: 16px; bottom: 74px; width: 44px; height: 44px; border-radius: 16px; font-size: 9px; }
 }
 /* 메인 팝업 : 가로형 이미지 슬라이드 (1500×843 · PC/모바일 같은 이미지 규격)
    - PC = 상단 메뉴 아래 오른쪽 500px 카드 (뒤 어둡게 X) / 모바일 = 아래에서 올라오는 시트 (뒤 어둡게 · 열려 있는 동안 Q&A 숨김) */
