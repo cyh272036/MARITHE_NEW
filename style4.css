@@ -7,13 +7,18 @@
 .pd-tabs { display: none; }
 
 @media (min-width: 1025px) {
-  .v4 .look { --card4-w: 560px; --tab-h: 46px; --card4-bg: #f3efe8; }
+  .v4 .look {
+    --card4-w: 500px; --tab-h: 46px; --card4-bg: #f3efe8;
+    /* 카드 높이 : 810px (화면이 낮으면 상단 메뉴 · 탭 · 위아래 여백 빼고 남는 만큼) */
+    --card4-h: min(810px, calc(100vh - var(--strip-h, 0px) - 92px - var(--tab-h) - 60px));
+  }
   .v4 .look > .fp-bg { right: 0; }   /* 비주얼은 다시 화면 전체 */
 
   .v4 .look .pd-card {
-    left: auto; right: 108px; bottom: 30px;   /* 오른쪽 = MEMBERSHIP · Q&A 버튼 자리(30 + 58 + 20) 비움 */
-    top: calc(var(--strip-h, 0px) + 92px + var(--tab-h));   /* 상단 메뉴 + 탭 높이만큼 아래에서 시작 */
-    width: var(--card4-w); margin: 0;
+    left: auto; right: 108px; bottom: auto;   /* 오른쪽 = MEMBERSHIP · Q&A 버튼 자리(30 + 58 + 20) 비움 */
+    /* 탭 + 카드 묶음을 화면 세로 가운데 (단, 상단 메뉴 아래로는 안 올라감) */
+    top: max(calc(50% - (var(--card4-h) + var(--tab-h)) / 2 + var(--tab-h)), calc(var(--strip-h, 0px) + 92px + var(--tab-h) + 10px));
+    width: var(--card4-w); height: var(--card4-h); margin: 0;
     padding: 56px 44px 44px;
     display: flex; flex-direction: column; justify-content: flex-start;
     background: var(--card4-bg);
@@ -28,7 +33,7 @@
   }
   .v4 .pd-tab {
     flex: 1 1 auto;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    display: flex; align-items: center; justify-content: center;
     padding: 0 16px;
     border: 0; border-radius: 18px 18px 0 0;
     background: rgba(243, 239, 232, .62);
@@ -36,20 +41,19 @@
     color: #555; font: inherit; font-size: 14px; cursor: pointer;
     transition: background .3s ease, color .3s ease;
   }
-  .v4 .pd-tab i { font-style: normal; color: #999; font-variant-numeric: tabular-nums; }
   .v4 .pd-tab:hover { background: rgba(243, 239, 232, .85); color: var(--ink); }
   .v4 .pd-tab.is-on { background: var(--card4-bg); color: var(--ink); cursor: default; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .v4 .pd-tab.is-on i { color: var(--ink); }
 
   /* 제목 : 크게 · 왼쪽 정렬 */
-  .v4 .look .pd-head { align-items: flex-start; gap: 14px; margin: 0; }
+  .v4 .look .pd-head { align-items: flex-start; gap: 14px; margin: 0 0 24px; }
   .v4 .pd-eyebrow { font-size: 14px; color: #888; letter-spacing: .02em; }
   .v4 .look .pd-title { font-size: 44px; font-weight: 300; line-height: 1.12; letter-spacing: -.01em; }
   .v4 .look .pd-more { font-size: 14px; margin-top: 4px; }
 
-  /* 상품 : 카드 아래쪽에 3개씩 */
+  /* 상품 : 카드 아래쪽에 2개씩 (2단) */
   .v4 .look .pd-list { margin-top: auto; flex-wrap: wrap; justify-content: flex-start; gap: 24px 10px; }
-  .v4 .look .pd-list > li { flex: 0 0 calc((100% - 20px) / 3); }
+  /* 화면이 낮아 카드가 작아지면 상품 칸도 같이 줄어듦 (제목과 안 겹치게) */
+  .v4 .look .pd-list > li { flex: 0 0 min(calc((100% - 10px) / 2), calc(((var(--card4-h) - 278px) / 2 - 23px) * 5 / 6)); }
   .v4 .look .pd-thumb { background: #fff; }
 
   /* 상단 오른쪽 메뉴 : 카드가 메뉴 아래에서 시작하므로 원래 색(섹션 톤)대로 */
