@@ -48,7 +48,7 @@
     names.forEach(function (n, j) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'pd-tab' + (j === k ? ' is-on' : '');
+      b.className = 'pd-tab' + (j === k ? ' is-on' : '') + (j === k - 1 ? ' nx-on' : '');   // nx-on = 현재 탭 바로 왼쪽
       b.textContent = n;
       if (j === k) b.setAttribute('aria-current', 'true');
       b.addEventListener('click', function () {

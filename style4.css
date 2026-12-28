@@ -27,47 +27,39 @@
   }
 
   /* 탭 : 카드 바로 위에 붙은 폴더 인덱스
-     - 왼쪽 = 둥근 모서리 · 오른쪽 = 완만한 S자 경사로 다음 탭 위에 겹침 (왼쪽 탭이 위)
-     - 경사 부분은 ::after (SVG 모양 마스크) · 색은 --tc 하나로 몸통/경사 같이 바뀜
-     - 현재 탭 = 카드와 같은 색 · 맨 위로 */
+     - 이웃한 두 탭 사이를 하나의 S자 곡선으로 나눔 (곡선 한쪽 = 앞 탭 경사 / 다른 쪽 = 뒤 탭 어깨)
+       → 탭끼리 겹치지 않아 반투명이어도 진해지지 않고, 틈도 없음 · 곡선에만 아주 옅은 선
+     - 기본은 왼쪽 탭이 앞 · 현재 탭은 양옆 모두 앞 (JS 가 현재 탭 왼쪽 탭에 .nx-on)
+     - 곡선 조각은 흰색(#fff) SVG 배경 · 카드/탭 색을 바꾸면 SVG fill 도 같이 바꿔야 함 */
   .v4 .pd-tabs {
-    --slope: 30px;
+    --slope: 28px;
     position: absolute; left: 0; right: var(--slope); bottom: 100%;
-    display: flex; height: var(--tab-h);
+    display: flex; gap: var(--slope); height: var(--tab-h);
   }
   .v4 .pd-tab {
-    --tc: #fff;
     position: relative;
     flex: 1 1 0; min-width: 0;   /* 탭 5개 모두 같은 너비 */
-    display: flex; align-items: center; justify-content: flex-start;
-    padding: 2px 0 0 calc(var(--slope) + 10px); white-space: nowrap; overflow: visible;   /* 글자는 앞 탭 경사 뒤에서 시작 */
-    border: 0; border-radius: 14px 0 0 0;
-    background: var(--tc);
+    display: flex; align-items: center; justify-content: center;
+    padding: 2px 0 0; white-space: nowrap; overflow: visible;
+    border: 0; border-radius: 0;
+    background: #fff;
     color: #6f6a62; font: inherit; font-size: 14px; cursor: pointer;
     transition: color .3s ease, opacity .3s ease;
   }
-  .v4 .pd-tab::after {
-    content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; right: calc(var(--slope) * -1);   /* 글자 뒤로 */
+  .v4 .pd-tab::before, .v4 .pd-tab::after {
+    content: ''; position: absolute; z-index: -1; top: 0; bottom: 0;
     width: var(--slope);
-    background: var(--tc);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H5C11 0 14 3 16.5 9L27 37C29.5 43 33 46 40 46H0Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H5C11 0 14 3 16.5 9L27 37C29.5 43 33 46 40 46H0Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
+    background: no-repeat 0 0 / 100% 100%;
   }
-  .v4 .pd-tab::before {
-    content: ''; position: absolute; z-index: -2; top: 0; bottom: 0; right: calc(var(--slope) * -1 - 1px);   /* 경사 테두리 1px (그림자 대신 · 탭 구분용) */
-    width: var(--slope);
-    background: #ddd;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H5C11 0 14 3 16.5 9L27 37C29.5 43 33 46 40 46H0Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H5C11 0 14 3 16.5 9L27 37C29.5 43 33 46 40 46H0Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
-  }
-  .v4 .pd-tab:nth-child(1) { z-index: 5; padding-left: 20px; }
-  .v4 .pd-tab:nth-child(2) { z-index: 4; }
-  .v4 .pd-tab:nth-child(3) { z-index: 3; }
-  .v4 .pd-tab:nth-child(4) { z-index: 2; }
-  .v4 .pd-tab:nth-child(5) { z-index: 1; }
+  .v4 .pd-tab::before { left: calc(var(--slope) * -1); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 38' preserveAspectRatio='none'%3E%3Cpath d='M0 0C10 0 12 8 14 19C16 30 18 38 28 38V0Z' fill='%23fff'/%3E%3C/svg%3E"); }
+  .v4 .pd-tab::after { right: calc(var(--slope) * -1); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 38' preserveAspectRatio='none'%3E%3Cpath d='M0 0C10 0 12 8 14 19C16 30 18 38 28 38H0Z' fill='%23fff'/%3E%3Cpath d='M0 0C10 0 12 8 14 19C16 30 18 38 28 38' fill='none' stroke='rgba(0,0,0,.12)' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+  .v4 .pd-tab.is-on::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 38' preserveAspectRatio='none'%3E%3Cpath d='M28 0C18 0 16 8 14 19C12 30 10 38 0 38H28Z' fill='%23fff'/%3E%3Cpath d='M28 0C18 0 16 8 14 19C12 30 10 38 0 38' fill='none' stroke='rgba(0,0,0,.12)' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+  .v4 .pd-tab.nx-on::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 38' preserveAspectRatio='none'%3E%3Cpath d='M28 0C18 0 16 8 14 19C12 30 10 38 0 38V0Z' fill='%23fff'/%3E%3C/svg%3E"); }
+  .v4 .pd-tab:first-child { border-top-left-radius: 10px; }
+  .v4 .pd-tab:first-child::before { display: none; }
   .v4 .pd-tab:not(.is-on) { opacity: .75; }   /* 활성화 안 된 탭 */
   .v4 .pd-tab:hover { opacity: .9; color: var(--ink); }
-  .v4 .pd-tab.is-on { --tc: var(--card4-bg); z-index: 10; color: var(--ink); cursor: default; }
+  .v4 .pd-tab.is-on { opacity: 1; color: var(--ink); cursor: default; }
 
   /* 제목 : 크게 · 왼쪽 정렬 */
   .v4 .look .pd-head { align-items: flex-start; gap: 14px; margin: 0 0 24px; }
