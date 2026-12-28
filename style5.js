@@ -25,7 +25,7 @@
     var band = document.createElement('div');
     band.className = 'kw-band';
     band.innerHTML =
-      '<div class="kw-txt"><p class="kw-label">떠오르는 키워드</p>' +
+      '<div class="kw-txt"><p class="kw-label">RECOMMENDED</p>' +
       '<ul class="kw-list">' + names.map(function (n, j) {
         return '<li' + (j === k ? ' class="is-on"' : '') + '><a href="#" data-go="' + j + '"' + (j === k ? ' aria-current="true"' : '') + '>' + n + (j < names.length - 1 ? ',' : '') + '</a></li>' + (j === 2 ? '<li class="kw-br" aria-hidden="true"></li>' : '');   // 3개 · 2개로 줄바꿈
       }).join('') + '</ul></div>' +
