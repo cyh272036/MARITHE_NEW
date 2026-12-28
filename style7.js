@@ -22,17 +22,19 @@
     var head = document.createElement('div');
     head.className = 'l7-head';
     head.innerHTML =
-      '<strong class="l7-title">' + (KO[keys[k]] || keys[k]) + ' 추천상품</strong>' +
-      '<a href="' + (more ? more.getAttribute('href') : '#') + '" class="l7-more">전체보기</a>' +
       '<nav class="l7-cats" aria-label="추천상품 카테고리">' + keys.map(function (n, j) {
         return '<a href="#" data-go="' + j + '"' + (j === k ? ' class="is-on" aria-current="true"' : '') + '>' + n + '</a>';
       }).join('') + '</nav>';
     sec.appendChild(head);
 
-    var grid = document.createElement('ul');
-    grid.className = 'l7-grid n' + items.length;
-    grid.innerHTML = items.map(function (li) { return '<li>' + li.innerHTML + '</li>'; }).join('');
-    sec.appendChild(grid);
+    // 오른쪽 : 제목 + 전체보기 / 상품 2×2
+    var side = document.createElement('div');
+    side.className = 'l7-side';
+    side.innerHTML =
+      '<div class="l7-top"><strong class="l7-title">' + (KO[keys[k]] || keys[k]) + ' 추천상품</strong>' +
+      '<a href="' + (more ? more.getAttribute('href') : '#') + '" class="l7-more">전체보기</a></div>' +
+      '<ul class="l7-grid">' + items.map(function (li) { return '<li>' + li.innerHTML + '</li>'; }).join('') + '</ul>';
+    sec.appendChild(side);
 
     head.querySelector('.l7-cats').addEventListener('click', function (e) {
       var a = e.target.closest('a[data-go]');

@@ -4,10 +4,10 @@
    - 카테고리 누르면 제자리에서 해당 추천상품으로 바뀜 (style7.js)
    - 섹션 원래 상품 카드는 PC 에서 숨김 · 모바일은 index3 과 동일
    ========================================================= */
-.l7-head, .l7-grid { display: none; }
+.l7-head, .l7-side { display: none; }
 
 @media (min-width: 1025px) {
-  .v7 .look { --l7-w: 54%; background: #fff; }   /* 사진 폭 54% (상단 메뉴 STORE 까지 사진 위에 오게) */
+  .v7 .look { --l7-w: 54%; --l7-w-px: 54vw; background: #fff; }   /* 사진 폭 54% (상단 메뉴 STORE 까지 사진 위에 오게) */
   .v7 .look > .fp-bg { right: calc(100% - var(--l7-w)); width: auto; }   /* 사진 = 왼쪽 */
   .v7 .look .pd-card { display: none; }
 
@@ -17,34 +17,44 @@
     background: linear-gradient(to top, rgba(0, 0, 0, .38), rgba(0, 0, 0, 0));
   }
 
-  /* 제목 · 전체보기 · 카테고리 줄 : 사진 아래 가운데 */
+  /* 카테고리 이동 줄 : 사진 아래 가운데 */
   .v7 .l7-head {
     display: flex; flex-direction: column; align-items: center;
     position: absolute; left: 0; width: var(--l7-w); bottom: 44px; z-index: 3;
     color: #fff; text-align: center;
   }
-  .l7-title { font-size: 26px; font-weight: 400; letter-spacing: -.01em; }
-  .l7-more { margin-top: 14px; font-size: 14px; color: rgba(255, 255, 255, .85); text-decoration: underline; text-underline-offset: 4px; }
-  .l7-more:hover { color: #fff; }
-  .l7-cats { display: flex; gap: 22px; margin-top: 40px; font-size: 14px; letter-spacing: .04em; }
-  .l7-cats a { color: rgba(255, 255, 255, .55); padding-bottom: 4px; border-bottom: 1px solid transparent; transition: color .3s ease, border-color .3s ease; }
+  .l7-cats { display: flex; gap: 22px; font-size: 14px; letter-spacing: .04em; }
+  .l7-cats a { color: rgba(255, 255, 255, .6); padding-bottom: 4px; border-bottom: 1px solid transparent; transition: color .3s ease, border-color .3s ease; }
   .l7-cats a:hover { color: #fff; }
   .l7-cats a.is-on { color: #fff; border-bottom-color: #fff; }
 
-  /* 오른쪽 상품 : 2×2 (상품이 적으면 칸이 커짐) · 상품 사진은 잘리지 않게 칸 안에 맞춤 */
-  .v7 .l7-grid {
-    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px;   /* 항상 2×2 (상품이 적으면 빈칸) */
+  /* 오른쪽 : 위 = 제목 + 전체보기 / 아래 = 상품 2×2 (항상 4칸 · 상품이 적으면 빈칸)
+     - 여백 : 좌우 120px · 위(상단 메뉴 아래) · 아래 60px
+     - 썸네일 2:3 · 너비 = 남는 폭과 남는 높이 중 작은 쪽에 맞춤 (화면이 낮아도 안 넘침) */
+  .v7 .l7-side {
+    --pad-x: 120px; --pad-y: 60px; --gap-x: 20px; --gap-y: 24px; --txt: 46px; --top: 56px;
+    --tw: min(
+      calc((100vw - var(--l7-w-px) - var(--pad-x) * 2 - var(--gap-x)) / 2),
+      calc((100vh - var(--strip-h, 0px) - 92px - var(--pad-y) * 2 - var(--top) - var(--txt) * 2 - var(--gap-y)) / 3)
+    );
     position: absolute; z-index: 3;
-    left: calc(var(--l7-w) + 80px); right: 80px;                     /* 상하좌우 여백 80px (위는 상단 메뉴 아래부터) */
-    top: calc(var(--strip-h, 0px) + 92px + 80px); bottom: 80px;
+    left: var(--l7-w); right: 0;
+    top: calc(var(--strip-h, 0px) + 92px + var(--pad-y)); bottom: var(--pad-y);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
-  .l7-grid > li { min-height: 0; }
-  .l7-grid a { position: relative; display: block; height: 100%; background: #f8f8f8; overflow: hidden; }   /* = 상품 사진 배경색 */
-  .l7-grid .pd-thumb { position: absolute; inset: 0; aspect-ratio: auto; background: transparent; }
-  .l7-grid .pd-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 6% 6% 12%; mix-blend-mode: darken;   /* 사진 배경(흰색 · #f8f8f8)이 칸 색에 묻혀 박스가 안 보임 */ transition: transform .5s var(--ease-out); }
+  .l7-top { width: calc(var(--tw) * 2 + var(--gap-x)); height: var(--top); display: flex; justify-content: space-between; align-items: flex-start; }
+  .l7-title { font-size: 22px; font-weight: 400; letter-spacing: -.01em; color: #111; }
+  .l7-more { font-size: 14px; color: #555; text-decoration: underline; text-underline-offset: 4px; margin-top: 5px; }
+  .l7-more:hover { color: #111; }
+  .v7 .l7-grid {
+    display: grid; gap: var(--gap-y) var(--gap-x);
+    grid-template-columns: repeat(2, var(--tw));
+    grid-template-rows: repeat(2, calc(var(--tw) * 1.5 + var(--txt)));
+  }
+  .l7-grid a { display: flex; flex-direction: column; gap: 10px; }
+  .l7-grid .pd-thumb { aspect-ratio: 2 / 3; background: #f8f8f8; }   /* = 상품 사진 배경색 */
+  .l7-grid .pd-thumb img { object-fit: contain; mix-blend-mode: darken; transition: transform .5s var(--ease-out); }   /* 사진 배경(흰색 · #f8f8f8)이 칸 색에 묻힘 */
   .l7-grid a:hover .pd-thumb img { transform: scale(1.05); }
-  .l7-grid .pd-name { position: absolute; left: 16px; right: 16px; bottom: 14px; font-size: 13px; color: #333; }
-  .l7-grid .pd-price { display: none; }
-
-  /* 상단 오른쪽 메뉴 : 흰 영역 위라 검정 (index3 의 '추천상품 위 검정' 규칙 그대로 사용) */
+  .l7-grid .pd-name { font-size: 13px; color: #222; text-align: left; }
+  .l7-grid .pd-price { font-size: 13px; color: #222; margin-top: -6px; }
 }
