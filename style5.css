@@ -20,7 +20,7 @@
   }
   .kw-txt { min-width: 0; flex: 1 1 auto; max-width: 900px; }
   .kw-label { margin-bottom: 14px; font-size: 14px; color: #fff; }
-  /* 키워드 : 2줄까지 · 넘치면 오른쪽이 흐려지며 잘림 · 하나씩 돌아가며 흰색 */
+  /* 키워드 : 2줄까지 · 넘치면 오른쪽이 흐려지며 잘림 */
   .kw-list {
     display: flex; flex-wrap: wrap; gap: 6px 22px;
     max-height: calc(1.3em * 2 + 6px); overflow: hidden;
@@ -29,7 +29,7 @@
             mask: linear-gradient(to right, #000 85%, transparent);
   }
   .kw-list li { color: #8c8c8c; white-space: nowrap; transition: color .6s ease; }
-  .kw-list li.is-on { color: #fff; }
+  .kw-list li:hover, .kw-list li.is-on { color: #fff; }   /* 현재 섹션 키워드 = 흰색 */
   .kw-list a { color: inherit; }
 
   /* 상품 박스 : 흰 박스에 2개씩 */
