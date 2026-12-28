@@ -1,6 +1,6 @@
 /* index4 시안 : 추천상품 카드 위 탭 (PC)
    - 각 카드에 탭 5개(WOMEN ~ UNDERWEAR)를 자동으로 넣고, 현재 섹션 탭을 켬
-   - 탭 누르면 해당 추천상품 섹션으로 이동 (style3.js 의 window.mfgGo) */
+   - 탭 누르면 제자리에서 해당 추천상품 섹션으로 바뀜 (style3.js 의 window.mfgJump · 페이드) */
 (function () {
   'use strict';
   var slides = Array.prototype.slice.call(document.querySelectorAll('.fp-sec'));
@@ -11,6 +11,33 @@
     var t = s.querySelector('.pd-title');
     return t ? t.textContent.replace('추천상품', '').trim() : '';
   });
+
+  /* 탭 클릭 : 위아래로 넘어가지 않고 제자리에서 바뀜
+     - 바로 그 섹션으로 이동(mfgJump) → 이전 섹션을 아래에 잠깐 깔아두고 새 섹션을 페이드인
+     - 카드 틀 · 탭 위치는 섹션마다 같아서 사진과 상품만 바뀌어 보임 · 스크롤은 그대로 한 칸씩 */
+  var FADE = 600, busy = false;
+  function swap(from, to) {
+    if (busy || !window.mfgJump) return;
+    busy = true;
+    window.mfgJump(slides.indexOf(to));
+    var z = from.style.zIndex;
+    from.style.zIndex = '0';
+    from.style.transform = 'translate3d(0,0,0)';
+    from.style.visibility = 'visible';
+    from.style.setProperty('--dim', '0');
+    to.style.transition = 'none';
+    to.style.opacity = '0';
+    void to.offsetWidth;
+    to.style.transition = 'opacity ' + FADE + 'ms ease';
+    to.style.opacity = '1';
+    setTimeout(function () {
+      from.style.zIndex = z;
+      from.style.visibility = 'hidden';
+      to.style.transition = '';
+      to.style.opacity = '';
+      busy = false;
+    }, FADE + 50);
+  }
 
   looks.forEach(function (sec, k) {
     var card = sec.querySelector('.pd-card');
@@ -25,7 +52,7 @@
       b.textContent = n;
       if (j === k) b.setAttribute('aria-current', 'true');
       b.addEventListener('click', function () {
-        if (j !== k && window.mfgGo) window.mfgGo(slides.indexOf(looks[j]));
+        if (j !== k) swap(looks[k], looks[j]);
       });
       nav.appendChild(b);
     });

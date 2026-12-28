@@ -98,6 +98,14 @@
     kick();
   }
   window.mfgGo = function (i) { if (FP) go(i); };   // 다른 시안(index4 탭 등)에서 섹션 이동용
+  // 애니메이션 없이 바로 그 섹션으로 (index4 탭 : 제자리에서 바뀌는 효과용)
+  window.mfgJump = function (i) {
+    if (!FP) return;
+    var n = Math.max(0, Math.min(MAX, i));
+    closeMega();
+    sIndex = n; sPos = n; sVel = 0;
+    setActive(); paint();
+  };
 
   /* 휠 : 마우스 휠은 한 칸에 바로 이동 / 트랙패드는 한 번 쓸어올림 = 한 섹션 */
   var wLast = 0, wPrev = 0, wUsed = false, wAcc = 0;

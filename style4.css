@@ -73,8 +73,8 @@
   .v4 .look .pd-title { font-size: 24px; font-weight: 300; line-height: 1.12; letter-spacing: -.01em; }
   .v4 .look .pd-more { font-size: 14px; margin-top: 4px; }
 
-  /* 상품 : 카드 아래쪽에 2개씩 (2단) */
-  .v4 .look .pd-list { margin-top: auto; flex-wrap: wrap; justify-content: flex-start; gap: 24px 10px; }
+  /* 상품 : 제목 바로 아래부터 2개씩 (2단) */
+  .v4 .look .pd-list { margin-top: 0; flex-wrap: wrap; justify-content: flex-start; gap: 24px 10px; }
   /* 화면이 낮아 카드가 작아지면 상품 칸도 같이 줄어듦 (제목과 안 겹치게) */
   .v4 .look .pd-list > li { flex: 0 0 min(calc((100% - 10px) / 2), calc(((var(--card4-h) - 216px) / 2 - 23px) * 5 / 6)); }
   .v4 .look .pd-thumb { background: #fff; }
