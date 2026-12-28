@@ -937,3 +937,21 @@ input[type="search"]::-webkit-search-cancel-button {
   body.has-mpop .ft-qna, body.has-mpop .ft-member { opacity: 0; pointer-events: none; }
 }
 .ft-qna { transition: opacity .3s ease; }
+/* ============ index3 전용 (body.v3) : 추천상품 사진 아래 카테고리 인덱스 (PC) ============
+   - WOMEN · MEN · KIDS · BABY · UNDERWEAR · 현재 카테고리 밑줄 · 누르면 제자리에서 바뀜 (style3.js 끝부분)
+   - 모바일은 영향 없음 */
+.l3-cats { display: none; }
+@media (min-width: 1025px) {
+  .v3 .look::before {   /* 사진 아래쪽 글자 가독성 */
+    content: ''; position: absolute; left: 0; bottom: 0; right: var(--pd-w); height: 28%; z-index: 1; pointer-events: none;
+    background: linear-gradient(to top, rgba(0, 0, 0, .32), rgba(0, 0, 0, 0));
+  }
+  .v3 .l3-cats {
+    display: flex; justify-content: center; gap: 22px;
+    position: absolute; left: 0; right: var(--pd-w); bottom: 44px; z-index: 3;
+    font-size: 14px; letter-spacing: .04em;
+  }
+  .l3-cats a { color: rgba(255, 255, 255, .6); padding-bottom: 4px; border-bottom: 1px solid transparent; transition: color .3s ease, border-color .3s ease; }
+  .l3-cats a:hover { color: #fff; }
+  .l3-cats a.is-on { color: #fff; border-bottom-color: #fff; }
+}

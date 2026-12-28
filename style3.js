@@ -994,3 +994,56 @@
     requestAnimationFrame(function () { setActive(); ready = true; paint(); });
   });
 })();
+
+/* index3 전용 (body.v3) : 추천상품 사진 아래 카테고리 인덱스 (PC)
+   - 각 추천상품 섹션에 WOMEN ~ UNDERWEAR 링크를 넣고 현재 카테고리에 밑줄
+   - 누르면 위아래로 넘어가지 않고 제자리에서 바뀜 (window.mfgJump + 페이드) */
+(function () {
+  'use strict';
+  if (!document.body.classList.contains('v3') || !window.matchMedia('(min-width: 1025px)').matches) return;
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.fp-sec'));
+  var looks = slides.filter(function (s) { return s.classList.contains('look'); });
+  var keys = looks.map(function (s) {
+    var t = s.querySelector('.pd-title');
+    return t ? t.textContent.replace('추천상품', '').trim() : '';
+  });
+  looks.forEach(function (sec, k) {
+    var nav = document.createElement('nav');
+    nav.className = 'l3-cats';
+    nav.setAttribute('aria-label', '추천상품 카테고리');
+    nav.innerHTML = keys.map(function (n, j) {
+      return '<a href="#" data-go="' + j + '"' + (j === k ? ' class="is-on" aria-current="true"' : '') + '>' + n + '</a>';
+    }).join('');
+    sec.appendChild(nav);
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-go]');
+      if (!a) return;
+      e.preventDefault();
+      var j = +a.getAttribute('data-go');
+      if (j !== k) swap(sec, looks[j]);
+    });
+  });
+  var FADE = 600, busy = false;
+  function swap(from, to) {
+    if (busy || !window.mfgJump) return;
+    busy = true;
+    window.mfgJump(slides.indexOf(to));
+    var z = from.style.zIndex;
+    from.style.zIndex = '0';
+    from.style.transform = 'translate3d(0,0,0)';
+    from.style.visibility = 'visible';
+    from.style.setProperty('--dim', '0');
+    to.style.transition = 'none';
+    to.style.opacity = '0';
+    void to.offsetWidth;
+    to.style.transition = 'opacity ' + FADE + 'ms ease';
+    to.style.opacity = '1';
+    setTimeout(function () {
+      from.style.zIndex = z;
+      from.style.visibility = 'hidden';
+      to.style.transition = '';
+      to.style.opacity = '';
+      busy = false;
+    }, FADE + 50);
+  }
+})();
