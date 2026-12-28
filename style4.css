@@ -11,15 +11,15 @@
   .v4 .look { background: #fff; }
   .v4 .look > .fp-bg { display: none; }   /* 원래 전체 배경 사진은 숨기고 패널 안에 다시 넣음 */
 
-  /* 패널 줄 : 상단 메뉴 아래 ~ 화면 아래 (오른쪽은 MEMBERSHIP · Q&A 버튼 자리 비움) */
+  /* 패널 줄 : 화면 전체(풀페이지) · 상단 메뉴는 사진 위에 겹침 */
   .v4 .ac4 {
     position: absolute; z-index: 3;
-    top: calc(var(--strip-h, 0px) + 92px); left: 30px; right: 108px; bottom: 30px;
-    display: flex; gap: 10px;
+    inset: 0;
+    display: flex; gap: 0;
   }
   .v4 .ac4-panel {
     position: relative; flex: 1 1 0; min-width: 0;
-    border-radius: 10px; overflow: hidden; cursor: pointer;
+    overflow: hidden; cursor: pointer;
     background: #ddd;
     transition: flex-grow .8s var(--ease-out);
   }
@@ -30,11 +30,12 @@
     content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: rgba(0, 0, 0, .45); transition: background-color .6s ease;
   }
-  .v4 .ac4-panel.is-on::after { background: linear-gradient(to top, rgba(0,0,0,.4), rgba(0,0,0,0) 40%); }
+  .v4 .ac4-panel.is-on::after { background: linear-gradient(to bottom, rgba(0,0,0,.25), rgba(0,0,0,0) 20%), linear-gradient(to top, rgba(0,0,0,.4), rgba(0,0,0,0) 40%); }   /* 위 = 상단 메뉴용 · 아래 = 글자용 */
+  .v4 .ac4-panel + .ac4-panel { box-shadow: inset 1px 0 0 rgba(255,255,255,.25); }   /* 패널 사이 얇은 구분선 */
   .v4 .ac4-panel:not(.is-on):hover::after { background-color: rgba(0, 0, 0, .3); }
 
   /* 문구 : 패널 왼쪽 아래 */
-  .v4 .ac4-info { position: absolute; left: 26px; bottom: 26px; z-index: 2; right: 26px; color: #fff; }
+  .v4 .ac4-info { position: absolute; left: 30px; bottom: 40px; z-index: 2; right: 26px; color: #fff; }
   .v4 .ac4-num { display: block; font-size: 14px; margin-bottom: 8px; opacity: .75; }
   .v4 .ac4-name { display: block; font-size: 18px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .v4 .ac4-panel:not(.is-on) .ac4-info { opacity: .8; left: 20px; right: 12px; }
@@ -45,8 +46,8 @@
   /* 상품 카드 : 넓은 패널 오른쪽 아래 */
   .v4 .ac4 .pd-card {
     position: absolute; z-index: 2;
-    left: auto; top: auto; right: 20px; bottom: 20px;
-    width: 380px; max-height: calc(100% - 40px); margin: 0;
+    left: auto; top: auto; right: 108px; bottom: 30px;   /* 오른쪽 = MEMBERSHIP · Q&A 버튼 자리 비움 */
+    width: 380px; max-height: calc(100% - var(--strip-h, 0px) - 92px - 50px); margin: 0;
     padding: 24px 24px 26px;
     display: flex; flex-direction: column; overflow: hidden;
     background: rgba(255, 255, 255, .94);
@@ -62,4 +63,8 @@
   .v4 .ac4 .pd-thumb { background: #f4f4f4; }
   .v4 .ac4 .pd-name { font-size: 13px; text-align: center; }
   .v4 .ac4 .pd-price { display: none; }
+
+  /* 상단 오른쪽 메뉴 : 사진 위라서 섹션 톤대로 (index3 의 '추천상품 위 검정' 규칙 해제) */
+  body.v4.hd-util-ink .fp-util { color: inherit; }
+  body.v4.hd-util-ink .fp-util .fp-ico svg { stroke: currentColor; }
 }

@@ -23,7 +23,6 @@
   var GROW = 800, busy = false;
 
   looks.forEach(function (sec, k) {
-    sec.setAttribute('data-tone', 'light');   // 흰 배경 → 상단 메뉴 검정
     var wrap = document.createElement('div');
     wrap.className = 'ac4';
     var panels = data.map(function (d, j) {
