@@ -1,82 +1,66 @@
-/* index4 시안 : 추천상품 카드 위 탭 (PC)
-   - 각 카드에 탭 5개(WOMEN ~ UNDERWEAR)를 자동으로 넣고, 현재 섹션 탭을 켬
-   - 탭 누르면 제자리에서 해당 추천상품 섹션으로 바뀜 (style3.js 의 window.mfgJump · 페이드) */
+/* index4 시안 : 추천상품 5개 카테고리 가로 아코디언 (PC 전용)
+   - 각 추천상품 섹션 안에 패널 5개(WOMEN ~ UNDERWEAR)를 만듦 · 패널 사진 = 각 섹션의 PC 사진
+   - 현재 섹션 패널이 넓게 + 그 섹션의 상품 카드(.pd-card)를 넓은 패널 안으로 옮김
+   - 좁은 패널 누르면 : 그 자리에서 넓어짐(0.8s) → 해당 섹션으로 바로 이동(style3.js 의 window.mfgJump)
+     섹션마다 패널 배치가 같아서 이동해도 화면이 그대로 이어져 보임 · 스크롤은 그대로 한 칸씩 */
 (function () {
   'use strict';
+  if (!window.matchMedia('(min-width: 1025px)').matches) return;
   var slides = Array.prototype.slice.call(document.querySelectorAll('.fp-sec'));
   var looks = slides.filter(function (s) { return s.classList.contains('look'); });
   if (!looks.length) return;
 
-  var names = looks.map(function (s) {
+  var data = looks.map(function (s) {
     var t = s.querySelector('.pd-title');
-    return t ? t.textContent.replace('추천상품', '').trim() : '';
+    var img = s.querySelector('.fp-bg img');
+    return {
+      name: t ? t.textContent.replace('추천상품', '').trim() : '',
+      src: img ? img.getAttribute('src') : '',
+      pos: img ? (img.style.objectPosition || '') : ''
+    };
   });
 
-  /* 탭 클릭 : 위아래로 넘어가지 않고 제자리에서 바뀜
-     - 바로 그 섹션으로 이동(mfgJump) → 이전 섹션을 아래에 잠깐 깔아두고 새 섹션을 페이드인
-     - 카드 틀 · 탭 위치는 섹션마다 같아서 사진과 상품만 바뀌어 보임 · 스크롤은 그대로 한 칸씩 */
-  var FADE = 600, busy = false;
-  function swap(from, to) {
-    if (busy || !window.mfgJump) return;
-    busy = true;
-    window.mfgJump(slides.indexOf(to));
-    var z = from.style.zIndex;
-    from.style.zIndex = '0';
-    from.style.transform = 'translate3d(0,0,0)';
-    from.style.visibility = 'visible';
-    from.style.setProperty('--dim', '0');
-    to.style.transition = 'none';
-    to.style.opacity = '0';
-    void to.offsetWidth;
-    to.style.transition = 'opacity ' + FADE + 'ms ease';
-    to.style.opacity = '1';
-    setTimeout(function () {
-      from.style.zIndex = z;
-      from.style.visibility = 'hidden';
-      to.style.transition = '';
-      to.style.opacity = '';
-      busy = false;
-    }, FADE + 50);
-  }
+  var GROW = 800, busy = false;
 
   looks.forEach(function (sec, k) {
+    sec.setAttribute('data-tone', 'light');   // 흰 배경 → 상단 메뉴 검정
+    var wrap = document.createElement('div');
+    wrap.className = 'ac4';
+    var panels = data.map(function (d, j) {
+      var p = document.createElement('div');
+      p.className = 'ac4-panel' + (j === k ? ' is-on' : '');
+      p.innerHTML =
+        '<img src="' + d.src + '" alt=""' + (d.pos ? ' style="object-position:' + d.pos + '"' : '') + '>' +
+        '<div class="ac4-info"><span class="ac4-num">' + (j < 9 ? '0' : '') + (j + 1) + '</span><strong class="ac4-name">' + d.name + '</strong></div>';
+      if (j !== k) {
+        p.setAttribute('role', 'button');
+        p.setAttribute('tabindex', '0');
+        p.setAttribute('aria-label', d.name + ' 추천상품 보기');
+        var open = function () { grow(panels, j, looks[j]); };
+        p.addEventListener('click', open);
+        p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      }
+      wrap.appendChild(p);
+      return p;
+    });
     var card = sec.querySelector('.pd-card');
-    if (!card) return;
-    var nav = document.createElement('nav');
-    nav.className = 'pd-tabs';
-    nav.setAttribute('aria-label', '추천상품 카테고리');
-    names.forEach(function (n, j) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'pd-tab' + (j === k ? ' is-on' : '') + (j === k - 1 ? ' nx-on' : '');   // nx-on = 현재 탭 바로 왼쪽
-      b.textContent = n;
-      if (j === k) b.setAttribute('aria-current', 'true');
-      b.addEventListener('click', function () {
-        if (j !== k) swap(looks[k], looks[j]);
-      });
-      nav.appendChild(b);
-    });
-    card.insertBefore(nav, card.firstChild);
+    if (card) panels[k].appendChild(card);
+    sec.appendChild(wrap);
+    sec._ac4 = { panels: panels, k: k };
   });
-})();
 
-/* index4 메인 배너 : 아코디언 패널 (PC)
-   - 흰 배경이라 상단 메뉴를 검정으로(섹션 톤 light)
-   - 패널 누르면 그 패널이 넓어짐 = 숨겨둔 썸네일 버튼을 대신 눌러 style3.js 의 자동 넘김과 같이 움직임 */
-(function () {
-  'use strict';
-  if (!window.matchMedia('(min-width: 1025px)').matches) return;
-  var hero = document.querySelector('.v4 .hero2');
-  if (!hero) return;
-  hero.setAttribute('data-tone', 'light');
-  if (document.querySelector('.fp-sec') === hero) document.body.classList.add('tone-light');   // 첫 화면이면 바로 검정 메뉴 (style3.js 가 이미 톤을 정한 뒤라)
-  var slides = Array.prototype.slice.call(hero.querySelectorAll('.h2-slide'));
-  slides.forEach(function (s, k) {
-    s.addEventListener('click', function (e) {
-      if (s.classList.contains('is-on')) return;
-      e.preventDefault();
-      var t = hero.querySelectorAll('.h2-thumb')[k];
-      if (t) t.click();
-    });
-  });
+  function grow(panels, j, to) {
+    if (busy || !window.mfgJump) return;
+    busy = true;
+    panels.forEach(function (p, i) { p.classList.toggle('is-on', i === j); });
+    setTimeout(function () {
+      window.mfgJump(slides.indexOf(to));
+      // 떠난 섹션은 원래 상태로 되돌려 둠 (다음에 스크롤로 왔을 때 제 카테고리가 넓게)
+      looks.forEach(function (s) {
+        var a = s._ac4;
+        if (a) a.panels.forEach(function (p, i) { p.classList.toggle('is-on', i === a.k); });
+      });
+      busy = false;
+    }, GROW);
+  }
 })();

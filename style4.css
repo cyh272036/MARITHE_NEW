@@ -1,127 +1,65 @@
 /* =========================================================
-   index4 시안 : 추천상품 = 사진 위에 떠 있는 폴더형 카드 (PC 전용)
-   - style3.css 를 그대로 쓰고, 이 파일에서 PC 추천상품 섹션만 덮어씀
-   - 카드 위 탭(WOMEN 01 ~ UNDERWEAR 05) = 섹션 이동 · 현재 섹션 탭은 카드와 같은 색으로 이어짐
+   index4 시안 : 추천상품 5개 카테고리 = 가로 아코디언 패널 (PC 전용)
+   - style3.css 를 그대로 쓰고, 이 파일에서 PC 추천상품 섹션(.look)만 덮어씀
+   - 현재 카테고리 패널은 넓게(사진 + 왼쪽 아래 문구 + 오른쪽 아래 상품 카드) · 나머지는 좁은 세로 패널(어둡게 + 이름)
+   - 좁은 패널 누르면 그 자리에서 넓어지고 → 해당 카테고리 섹션으로 바로 바뀜 (style4.js)
    - 모바일은 index3 과 동일 (이 파일 영향 없음)
    ========================================================= */
-.pd-tabs { display: none; }
+.ac4 { display: none; }
 
 @media (min-width: 1025px) {
-  .v4 .look {
-    --card4-w: 560px; --tab-h: 38px; --card4-bg: #fff;
-    /* 카드 높이 : 810px (화면이 낮으면 상단 메뉴 · 탭 · 위아래 여백 빼고 남는 만큼) */
-    --card4-h: min(810px, calc(100vh - var(--strip-h, 0px) - 92px - var(--tab-h) - 60px));
-  }
-  .v4 .look > .fp-bg { right: 0; }   /* 비주얼은 다시 화면 전체 */
+  .v4 .look { background: #fff; }
+  .v4 .look > .fp-bg { display: none; }   /* 원래 전체 배경 사진은 숨기고 패널 안에 다시 넣음 */
 
-  .v4 .look .pd-card {
-    left: auto; right: 108px; bottom: auto;   /* 오른쪽 = MEMBERSHIP · Q&A 버튼 자리(30 + 58 + 20) 비움 */
-    /* 탭 + 카드 묶음을 화면 세로 가운데 (단, 상단 메뉴 아래로는 안 올라감) */
-    top: max(calc(50% - (var(--card4-h) + var(--tab-h)) / 2 + var(--tab-h)), calc(var(--strip-h, 0px) + 92px + var(--tab-h) + 10px));
-    width: var(--card4-w); height: var(--card4-h); margin: 0;
-    padding: 56px 44px 44px;
-    display: flex; flex-direction: column; justify-content: flex-start;
-    background: var(--card4-bg);
-    border-radius: 0 0 10px 10px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, .10);
-  }
-
-  /* 탭 : 카드 바로 위에 붙은 폴더 인덱스
-     - 이웃한 두 탭 사이를 하나의 S자 곡선으로 나눔 (곡선 한쪽 = 앞 탭 경사 / 다른 쪽 = 뒤 탭 어깨)
-       → 탭끼리 겹치지 않아 반투명이어도 진해지지 않고, 틈도 없음 · 곡선에만 아주 옅은 선
-     - 기본은 왼쪽 탭이 앞 · 현재 탭은 양옆 모두 앞 (JS 가 현재 탭 왼쪽 탭에 .nx-on)
-     - 곡선 조각은 흰색(#fff) SVG 배경 · 카드/탭 색을 바꾸면 SVG fill 도 같이 바꿔야 함 */
-  .v4 .pd-tabs {
-    --slope: 28px;
-    position: absolute; left: 0; right: var(--slope); bottom: 100%;
-    display: flex; gap: var(--slope); height: var(--tab-h);
-  }
-  .v4 .pd-tab {
-    position: relative;
-    flex: 1 1 0; min-width: 0;   /* 탭 5개 모두 같은 너비 */
-    display: flex; align-items: center; justify-content: center;
-    padding: 2px 0 0; white-space: nowrap; overflow: visible;
-    border: 0; border-radius: 0;
-    background: #fff;
-    color: #6f6a62; font: inherit; font-size: 14px; cursor: pointer;
-    transition: color .3s ease, opacity .3s ease;
-  }
-  .v4 .pd-tab::before, .v4 .pd-tab::after {
-    content: ''; position: absolute; z-index: -1; top: 0; bottom: 0;
-    width: var(--slope);
-    background: no-repeat 0 0 / 100% 100%;
-  }
-  .v4 .pd-tab::before { left: calc(var(--slope) * -1); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 38' preserveAspectRatio='none'%3E%3Cpath d='M0 0C10 0 12 8 14 19C16 30 18 38 28 38V0Z' fill='%23fff'/%3E%3C/svg%3E"); }
-  .v4 .pd-tab::after { right: calc(var(--slope) * -1); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 38' preserveAspectRatio='none'%3E%3Cpath d='M0 0C10 0 12 8 14 19C16 30 18 38 28 38H0Z' fill='%23fff'/%3E%3Cpath d='M0 0C10 0 12 8 14 19C16 30 18 38 28 38' fill='none' stroke='rgba(0,0,0,.12)' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
-  .v4 .pd-tab.is-on::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 38' preserveAspectRatio='none'%3E%3Cpath d='M28 0C18 0 16 8 14 19C12 30 10 38 0 38H28Z' fill='%23fff'/%3E%3Cpath d='M28 0C18 0 16 8 14 19C12 30 10 38 0 38' fill='none' stroke='rgba(0,0,0,.12)' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
-  .v4 .pd-tab.nx-on::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 38' preserveAspectRatio='none'%3E%3Cpath d='M28 0C18 0 16 8 14 19C12 30 10 38 0 38V0Z' fill='%23fff'/%3E%3C/svg%3E"); }
-  .v4 .pd-tab:first-child { border-top-left-radius: 10px; }
-  .v4 .pd-tab:first-child::before { display: none; }
-  .v4 .pd-tab:not(.is-on) { opacity: .75; }   /* 활성화 안 된 탭 */
-  .v4 .pd-tab:hover { opacity: .9; color: var(--ink); }
-  .v4 .pd-tab.is-on { opacity: 1; color: var(--ink); cursor: default; }
-
-  /* 제목 : 크게 · 왼쪽 정렬 */
-  .v4 .look .pd-head { align-items: flex-start; gap: 5px; margin: 0 0 30px; }
-  .v4 .look .pd-title { font-size: 24px; font-weight: 300; line-height: 1.12; letter-spacing: -.01em; }
-  .v4 .look .pd-more { font-size: 14px; margin-top: 4px; }
-
-  /* 상품 : 제목 바로 아래부터 2개씩 (2단) */
-  .v4 .look .pd-list { margin-top: 0; flex-wrap: wrap; justify-content: flex-start; gap: 24px 10px; }
-  /* 화면이 낮아 카드가 작아지면 상품 칸도 같이 줄어듦 (제목과 안 겹치게) */
-  .v4 .look .pd-list > li { flex: 0 0 min(calc((100% - 10px) / 2), calc(((var(--card4-h) - 216px) / 2 - 23px) * 5 / 6)); }
-  .v4 .look .pd-thumb { background: #fff; }
-
-  /* 상단 오른쪽 메뉴 : 카드가 메뉴 아래에서 시작하므로 원래 색(섹션 톤)대로 */
-  body.v4.hd-util-ink .fp-util { color: inherit; }
-  body.v4.hd-util-ink .fp-util .fp-ico svg { stroke: currentColor; }
-}
-
-/* =========================================================
-   index4 메인 배너(히어로) : 아코디언 패널 (PC 전용)
-   - 현재 슬라이드는 넓게 + 문구 전체 · 나머지는 좁은 세로 패널(어둡게) + 짧은 이름
-   - 5초마다 자동으로 다음 패널이 넓어짐 (style3.js 그대로) · 패널 누르면 그 패널이 넓어짐 (style4.js)
-   - 하단 썸네일 · 어둡게 까는 층은 PC 에서 숨김 · 모바일은 index3 과 동일
-   ========================================================= */
-@media (min-width: 1025px) {
-  .v4 .hero2 { background: #fff; color: #fff; }
-  .v4 .hero2 .h2-shade, .v4 .hero2 .h2-thumbs { display: none; }
-  .v4 .h2-slides {
-    inset: auto; top: calc(var(--strip-h, 0px) + 92px); left: 30px; right: 30px; bottom: 30px;
+  /* 패널 줄 : 상단 메뉴 아래 ~ 화면 아래 (오른쪽은 MEMBERSHIP · Q&A 버튼 자리 비움) */
+  .v4 .ac4 {
+    position: absolute; z-index: 3;
+    top: calc(var(--strip-h, 0px) + 92px); left: 30px; right: 108px; bottom: 30px;
     display: flex; gap: 10px;
   }
-  .v4 .h2-slide {
-    position: relative; inset: auto;
-    flex: 1 1 0; min-width: 0;
+  .v4 .ac4-panel {
+    position: relative; flex: 1 1 0; min-width: 0;
     border-radius: 10px; overflow: hidden; cursor: pointer;
+    background: #ddd;
     transition: flex-grow .8s var(--ease-out);
   }
-  .v4 .h2-slide.is-on { flex-grow: 4.2; cursor: default; }
-  .v4 .h2-slide .fp-bg { opacity: 1; }
-  .v4 .h2-slide .fp-bg img { transform: none; transition: none; }
+  .v4 .ac4-panel.is-on { flex-grow: 5; cursor: default; }
+  .v4 .ac4-panel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   /* 좁은 패널 = 어둡게 · 넓은 패널 = 아래만 살짝 어둡게(글자용) */
-  .v4 .h2-slide::after {
+  .v4 .ac4-panel::after {
     content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: rgba(0, 0, 0, .45); transition: background-color .6s ease;
   }
-  .v4 .h2-slide.is-on::after { background: linear-gradient(to top, rgba(0,0,0,.45), rgba(0,0,0,0) 45%); }
-  .v4 .h2-slide:not(.is-on):hover::after { background-color: rgba(0, 0, 0, .3); }
+  .v4 .ac4-panel.is-on::after { background: linear-gradient(to top, rgba(0,0,0,.4), rgba(0,0,0,0) 40%); }
+  .v4 .ac4-panel:not(.is-on):hover::after { background-color: rgba(0, 0, 0, .3); }
 
   /* 문구 : 패널 왼쪽 아래 */
-  .v4 .h2-slide .h2-info {
-    visibility: visible; z-index: 2;
-    left: 28px; right: 28px; top: auto; bottom: 28px; max-width: 560px;
+  .v4 .ac4-info { position: absolute; left: 26px; bottom: 26px; z-index: 2; right: 26px; color: #fff; }
+  .v4 .ac4-num { display: block; font-size: 14px; margin-bottom: 8px; opacity: .75; }
+  .v4 .ac4-name { display: block; font-size: 18px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v4 .ac4-panel:not(.is-on) .ac4-info { opacity: .8; left: 20px; right: 12px; }
+  .v4 .ac4-panel:not(.is-on) .ac4-name { font-size: 16px; }   /* 좁은 패널 : UNDERWEAR 까지 한 줄에 */
+  .v4 .ac4-panel.is-on .ac4-info { right: auto; }
+  .v4 .ac4-panel.is-on .ac4-name { font-size: 26px; font-weight: 300; }
+
+  /* 상품 카드 : 넓은 패널 오른쪽 아래 */
+  .v4 .ac4 .pd-card {
+    position: absolute; z-index: 2;
+    left: auto; top: auto; right: 20px; bottom: 20px;
+    width: 380px; max-height: calc(100% - 40px); margin: 0;
+    padding: 24px 24px 26px;
+    display: flex; flex-direction: column; overflow: hidden;
+    background: rgba(255, 255, 255, .94);
+    border-radius: 10px; box-shadow: none;
   }
-  .v4 .h2-num { font-size: 14px; margin-bottom: 14px; }
-  .v4 .h2-title { font-size: 22px; font-weight: 400; line-height: 1.45; }
-  .v4 .h2-sub { font-size: 16px; margin-top: 4px; }
-  .v4 .h2-btn { font-size: 14px; margin-top: 22px; }
-  /* 좁은 패널 : 이름(h2-sub)만 · 흐리게 */
-  .v4 .h2-slide:not(.is-on) .h2-num,
-  .v4 .h2-slide:not(.is-on) .h2-title,
-  .v4 .h2-slide:not(.is-on) .h2-btn { display: none; }
-  .v4 .h2-slide:not(.is-on) .h2-sub { margin: 0; font-size: 16px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  /* 넓은 패널 문구는 패널이 다 넓어진 뒤 나타남 */
-  .v4 .h2-slide.is-on .h2-info { animation: h2v4In .6s .35s both ease; }
-  @keyframes h2v4In { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .v4 .ac4-panel:not(.is-on) .pd-card { display: none; }
+  .v4 .ac4 .pd-head { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 18px; }
+  .v4 .ac4 .pd-title { font-size: 18px; font-weight: 400; }
+  .v4 .ac4 .pd-more { font-size: 14px; }
+  .v4 .ac4 .pd-list { margin-top: 0; flex-wrap: wrap; justify-content: flex-start; gap: 18px 10px; }
+  .v4 .ac4 .pd-list > li { flex: 0 0 calc((100% - 10px) / 2); }
+  .v4 .ac4 .pd-list a { gap: 8px; }
+  .v4 .ac4 .pd-thumb { background: #f4f4f4; }
+  .v4 .ac4 .pd-name { font-size: 13px; text-align: center; }
+  .v4 .ac4 .pd-price { display: none; }
 }
