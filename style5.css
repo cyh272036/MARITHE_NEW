@@ -6,16 +6,16 @@
 .kw-band { display: none; }
 
 @media (min-width: 1025px) {
-  .v5 .look { --band-in: 168px; --band: calc(var(--strip-h, 0px) + 92px + var(--band-in)); background: #000; }
-  .v5 .look > .fp-bg { top: var(--band); right: 0; height: auto; bottom: 0; }   /* 이미지는 띠 아래부터 */
+  .v5 .look { --band-in: 208px; background: #000; }
+  .v5 .look > .fp-bg { top: 0; right: 0; height: auto; bottom: var(--band-in); }   /* 이미지는 위에서 띠 위까지 */
   .v5 .look .pd-card { display: none; }
 
-  /* 검은 띠 : 상단 메뉴 아래 ~ 이미지 위 */
+  /* 검은 띠 : 화면 맨 아래 */
   .v5 .kw-band {
-    position: absolute; left: 0; right: 0; top: calc(var(--strip-h, 0px) + 92px); z-index: 5;
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
     height: var(--band-in);
     display: flex; align-items: flex-start; justify-content: space-between; gap: 40px;
-    padding: 0 30px 0 40px;
+    padding: 26px 112px 26px 40px;   /* 오른쪽 = 플로팅 버튼 자리 비움 */
     color: #fff;
   }
   .kw-txt { min-width: 0; flex: 1 1 auto; }
@@ -24,7 +24,7 @@
   .kw-list {
     display: flex; flex-wrap: wrap; gap: 6px 22px;
     max-height: calc(1.3em * 3 + 12px); overflow: hidden;
-    font-size: 30px; font-weight: 300; line-height: 1.3; letter-spacing: -.005em;
+    font-size: clamp(24px, 1.56vw, 30px); font-weight: 300; line-height: 1.3; letter-spacing: -.005em;
   }
   .kw-list .kw-br { flex-basis: 100%; height: 0; }   /* 3개 다음 줄바꿈 */
   .kw-list li { color: #8c8c8c; white-space: nowrap; transition: color .6s ease; }
@@ -32,7 +32,7 @@
   .kw-list a { color: inherit; }
 
   /* 상품 : 2개씩 묶음 (배경 없이 이미지 + 흰 글자) */
-  .kw-boxes { flex: none; display: flex; gap: 12px; height: 100%; padding-bottom: 20px; }
+  .kw-boxes { flex: none; display: flex; gap: 12px; height: 100%; }
   .kw-box { display: grid; grid-auto-flow: column; grid-auto-columns: 112px; grid-template-rows: minmax(0, 1fr); gap: 8px; }   /* 박스 배경 없음 */
   .kw-box a { display: flex; flex-direction: column; gap: 8px; min-height: 0; color: #fff; }
   .kw-box .pd-thumb { position: relative; flex: 1 1 0; min-height: 0; aspect-ratio: auto; background: #f8f8f8; overflow: hidden; }
@@ -41,7 +41,7 @@
   .kw-box .pd-name { font-size: 13px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .kw-box .pd-price { display: none; }
 
-  /* 상단 오른쪽 메뉴 : 검은 띠 위라서 흰색 그대로 (index3 의 '추천상품 위 검정' 규칙 해제) */
+  /* 상단 오른쪽 메뉴 : 이미지 위라서 흰색 그대로 (index3 의 '추천상품 위 검정' 규칙 해제) */
   body.v5.hd-util-ink .fp-util { color: inherit; }
   body.v5.hd-util-ink .fp-util .fp-ico svg { stroke: currentColor; }
 }
