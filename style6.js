@@ -1,10 +1,10 @@
-/* index6 시안 : 흰 패널 왼쪽 벽 인덱스 탭 (PC 전용 · style3.js 보다 먼저 실행)
+/* index6 시안 : 인덱스 탭 (PC = 흰 패널 왼쪽 벽 세로 탭 · 모바일 = 하단 상품 카드 위 가로 책갈피 탭 · style3.js 보다 먼저 실행)
    - 각 추천상품 섹션에 섹션 제목(WOMEN · MEN · KIDS · BABY · UNDERWEAR)으로 탭을 만들어 붙임
    - 현재 섹션 탭 = 흰색(패널과 한 덩어리) · 나머지는 반투명
    - 탭 누르면 제자리에서 해당 추천상품으로 바뀜 (style3.js 의 window.mfgJump · 페이드) */
 (function () {
   'use strict';
-  if (!window.matchMedia('(min-width: 1025px)').matches) return;
+  var PC = window.matchMedia('(min-width: 1025px)').matches;   // PC = 패널 왼쪽 벽 세로 탭 / 모바일 = 하단 상품 카드 위 가로 책갈피 탭
   var looks = Array.prototype.slice.call(document.querySelectorAll('.fp-sec.look'));
   var names = looks.map(function (s) {
     var t = s.querySelector('.pd-title');
@@ -18,7 +18,9 @@
     nav.innerHTML = names.map(function (n, j) {
       return '<a href="#" class="ix-tab' + (j === k ? ' is-on' : '') + '" data-go="' + j + '"' + (j === k ? ' aria-current="true"' : '') + '>' + n + '</a>';
     }).join('');
-    sec.appendChild(nav);
+    var card = sec.querySelector('.pd-card');
+    if (PC || !card) sec.appendChild(nav);
+    else card.insertBefore(nav, card.firstChild);
     nav.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-go]');
       if (!a) return;
