@@ -92,6 +92,8 @@
   function go(i) {
     var next = Math.max(0, Math.min(MAX, i));
     if (next === sIndex) return;
+    // 섹션 안에서 단계가 있는 시안(index5 스택 등)이 이동을 먼저 가져가면 섹션은 그대로
+    if (window.mfgStep && window.mfgStep(next > sIndex ? 1 : -1, slides[Math.min(sIndex, SN - 1)])) return;
     closeMega();                                // 섹션이 넘어가면 펼친 메뉴 닫기
     sIndex = next;
     setActive();
