@@ -30,12 +30,12 @@
 
   /* 오른쪽 : 위 = 제목 + 전체보기 / 아래 = 상품 2×2 (항상 4칸 · 상품이 적으면 빈칸)
      - 여백 : 좌우 120px · 위(상단 메뉴 아래) · 아래 60px
-     - 썸네일 2:3 · 너비 = 남는 폭과 남는 높이 중 작은 쪽에 맞춤 (화면이 낮아도 안 넘침) */
+     - 썸네일 5:6(기본) · 너비 = 남는 폭과 남는 높이 중 작은 쪽에 맞춤 (화면이 낮아도 안 넘침) */
   .v7 .l7-side {
     --pad-x: 120px; --pad-y: 60px; --gap-x: 20px; --gap-y: 24px; --txt: 46px; --top: 56px;
     --tw: min(
       calc((100vw - var(--l7-w-px) - var(--pad-x) * 2 - var(--gap-x)) / 2),
-      calc((100vh - var(--strip-h, 0px) - 92px - var(--pad-y) * 2 - var(--top) - var(--txt) * 2 - var(--gap-y)) / 3)
+      calc((100vh - var(--strip-h, 0px) - 92px - var(--pad-y) * 2 - var(--top) - var(--txt) * 2 - var(--gap-y)) / 2.4)
     );
     position: absolute; z-index: 3;
     left: var(--l7-w); right: 0;
@@ -49,10 +49,10 @@
   .v7 .l7-grid {
     display: grid; gap: var(--gap-y) var(--gap-x);
     grid-template-columns: repeat(2, var(--tw));
-    grid-template-rows: repeat(2, calc(var(--tw) * 1.5 + var(--txt)));
+    grid-template-rows: repeat(2, calc(var(--tw) * 1.2 + var(--txt)));
   }
   .l7-grid a { display: flex; flex-direction: column; gap: 10px; }
-  .l7-grid .pd-thumb { aspect-ratio: 2 / 3; background: #f8f8f8; }   /* = 상품 사진 배경색 */
+  .l7-grid .pd-thumb { background: #f8f8f8; }   /* 비율은 기본(5:6) 그대로 · 배경 = 상품 사진 배경색 */
   .l7-grid .pd-thumb img { object-fit: contain; mix-blend-mode: darken; transition: transform .5s var(--ease-out); }   /* 사진 배경(흰색 · #f8f8f8)이 칸 색에 묻힘 */
   .l7-grid a:hover .pd-thumb img { transform: scale(1.05); }
   .l7-grid .pd-name { font-size: 13px; color: #222; text-align: left; }
