@@ -8,7 +8,7 @@
 
 @media (min-width: 1025px) {
   .v4 .look {
-    --card4-w: 560px; --tab-h: 38px; --card4-bg: #f3efe8;
+    --card4-w: 560px; --tab-h: 38px; --card4-bg: #fff;
     /* 카드 높이 : 810px (화면이 낮으면 상단 메뉴 · 탭 · 위아래 여백 빼고 남는 만큼) */
     --card4-h: min(810px, calc(100vh - var(--strip-h, 0px) - 92px - var(--tab-h) - 60px));
   }
@@ -36,7 +36,7 @@
     display: flex; height: var(--tab-h);
   }
   .v4 .pd-tab {
-    --tc: #e4ddd1;
+    --tc: #fff;
     position: relative;
     flex: 1 1 0; min-width: 0;   /* 탭 5개 모두 같은 너비 */
     display: flex; align-items: center; justify-content: flex-start;
@@ -44,7 +44,7 @@
     border: 0; border-radius: 14px 0 0 0;
     background: var(--tc);
     color: #6f6a62; font: inherit; font-size: 14px; cursor: pointer;
-    transition: color .3s ease;
+    transition: color .3s ease, opacity .3s ease;
   }
   .v4 .pd-tab::after {
     content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; right: calc(var(--slope) * -1);   /* 글자 뒤로 */
@@ -56,7 +56,7 @@
   .v4 .pd-tab::before {
     content: ''; position: absolute; z-index: -2; top: 0; bottom: 0; right: calc(var(--slope) * -1 - 1px);   /* 경사 테두리 1px (그림자 대신 · 탭 구분용) */
     width: var(--slope);
-    background: #d3cabb;
+    background: #ddd;
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H5C11 0 14 3 16.5 9L27 37C29.5 43 33 46 40 46H0Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
             mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H5C11 0 14 3 16.5 9L27 37C29.5 43 33 46 40 46H0Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
   }
@@ -65,7 +65,8 @@
   .v4 .pd-tab:nth-child(3) { z-index: 3; }
   .v4 .pd-tab:nth-child(4) { z-index: 2; }
   .v4 .pd-tab:nth-child(5) { z-index: 1; }
-  .v4 .pd-tab:hover { --tc: #ebe5db; color: var(--ink); }
+  .v4 .pd-tab:not(.is-on) { opacity: .75; }   /* 활성화 안 된 탭 */
+  .v4 .pd-tab:hover { opacity: .9; color: var(--ink); }
   .v4 .pd-tab.is-on { --tc: var(--card4-bg); z-index: 10; color: var(--ink); cursor: default; }
 
   /* 제목 : 크게 · 왼쪽 정렬 */
