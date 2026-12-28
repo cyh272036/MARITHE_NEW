@@ -1,75 +1,51 @@
 /* =========================================================
-   index7 시안 : 추천상품 5개 섹션 = 왼쪽 큰 컬렉션 목록 + 오른쪽 세로 이미지 열 (PC 전용)
-   - 추천상품 구간에 들어오면 사진이 화면 전체로 확 찼다가 → 오른쪽 이미지 열로 줄어들며 목록이 나타남
-   - 구간 안에서 스크롤하면 화면은 그대로, 목록 강조 · 이미지 열만 다음 컬렉션으로 이동
-   - 화면은 style7.js 가 만드는 고정 레이어(.ix7) · 섹션 원래 내용은 PC 에서 숨김 · 모바일은 index3 과 동일
+   index7 시안 : 추천상품 = 왼쪽 절반 룩 사진 + 오른쪽 상품 2×2 (PC 전용)
+   - 왼쪽 사진 아래 가운데 : "여성 추천상품" + 전체보기 + 다른 카테고리 이동 줄(WOMEN · MEN · KIDS · BABY · UNDERWEAR)
+   - 카테고리 누르면 제자리에서 해당 추천상품으로 바뀜 (style7.js)
+   - 섹션 원래 상품 카드는 PC 에서 숨김 · 모바일은 index3 과 동일
    ========================================================= */
-.ix7 { display: none; }
+.l7-head, .l7-grid { display: none; }
 
 @media (min-width: 1025px) {
-  .v7 .look { background: #efefed; }
-  .v7 .look > .fp-bg, .v7 .look > .pd-card { display: none; }
+  .v7 .look { --l7-w: 54%; background: #fff; }   /* 사진 폭 54% (상단 메뉴 STORE 까지 사진 위에 오게) */
+  .v7 .look > .fp-bg { right: calc(100% - var(--l7-w)); width: auto; }   /* 사진 = 왼쪽 */
+  .v7 .look .pd-card { display: none; }
 
-  .v7 .ix7 {
-    --rail: 52px; --col-l: 54vw; --col-r: 108px; --img-h: 60vh; --img-gap: 24px;
-    display: block; position: fixed; inset: 0; z-index: 40; pointer-events: none;
-    background: #efefed; color: #111;
-    clip-path: inset(100% 0 0 0);   /* 보이는 범위는 JS 가 매 프레임 계산 (추천상품 섹션이 화면에 있는 만큼만) */
+  /* 사진 아래쪽 글자 가독성 */
+  .v7 .look::before {
+    content: ''; position: absolute; left: 0; bottom: 0; width: var(--l7-w); height: 45%; z-index: 1; pointer-events: none;
+    background: linear-gradient(to top, rgba(0, 0, 0, .38), rgba(0, 0, 0, 0));
   }
-  .v7 .ix7.is-on { pointer-events: auto; }
-  .v7.mfg-overlay-open .ix7 { pointer-events: none; }
 
-  /* 왼쪽 세로 레일 : 작은 세로 글자 3개 + 오른쪽 선 */
-  .ix7-rail {
-    position: absolute; left: 0; top: calc(var(--strip-h, 0px) + 92px); bottom: 0; width: var(--rail);
-    display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-    padding: 24px 0 30px; border-right: 1px solid rgba(0, 0, 0, .12);
+  /* 제목 · 전체보기 · 카테고리 줄 : 사진 아래 가운데 */
+  .v7 .l7-head {
+    display: flex; flex-direction: column; align-items: center;
+    position: absolute; left: 0; width: var(--l7-w); bottom: 44px; z-index: 3;
+    color: #fff; text-align: center;
   }
-  .ix7-rail span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 14px; letter-spacing: .08em; color: #777; white-space: nowrap; }
+  .l7-title { font-size: 26px; font-weight: 400; letter-spacing: -.01em; }
+  .l7-more { margin-top: 14px; font-size: 14px; color: rgba(255, 255, 255, .85); text-decoration: underline; text-underline-offset: 4px; }
+  .l7-more:hover { color: #fff; }
+  .l7-cats { display: flex; gap: 22px; margin-top: 40px; font-size: 14px; letter-spacing: .04em; }
+  .l7-cats a { color: rgba(255, 255, 255, .55); padding-bottom: 4px; border-bottom: 1px solid transparent; transition: color .3s ease, border-color .3s ease; }
+  .l7-cats a:hover { color: #fff; }
+  .l7-cats a.is-on { color: #fff; border-bottom-color: #fff; }
 
-  /* 컬렉션 목록 : 현재만 검정 + 오른쪽에 작은 정보 · 나머지 연회색 */
-  .ix7-list {
-    position: absolute; left: calc(var(--rail) + 44px); right: calc(100vw - var(--col-l) + 40px);
-    top: 50%; transform: translateY(-50%);
-    font-size: clamp(34px, 3.2vw, 56px); font-weight: 400; line-height: 1.22; letter-spacing: -.02em;
+  /* 오른쪽 상품 : 2×2 (상품이 적으면 칸이 커짐) · 상품 사진은 잘리지 않게 칸 안에 맞춤 */
+  .v7 .l7-grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 20px;
+    position: absolute; z-index: 3;
+    left: calc(var(--l7-w) + 20px); right: 108px;                    /* 오른쪽 = MEMBERSHIP · Q&A 버튼 자리 비움 */
+    top: calc(var(--strip-h, 0px) + 92px); bottom: 30px;
   }
-  .ix7-list li { display: flex; align-items: flex-start; gap: 14px; }
-  .ix7-list a { color: #cfcfcc; white-space: nowrap; transition: color .5s ease; }
-  .ix7-list a:hover { color: #9a9a96; }
-  .ix7-list li.is-on a { color: #111; }
-  .ix7-meta {
-    margin-top: .55em; font-size: 14px; line-height: 1.25; letter-spacing: .02em; color: #111;
-    opacity: 0; transform: translateX(-6px); transition: opacity .4s ease, transform .4s ease;
-  }
-  .ix7-list li.is-on .ix7-meta { opacity: 1; transform: none; }
+  .l7-grid.n3 > li:last-child { grid-column: 1 / -1; }      /* 3개면 마지막 상품을 아래 한 줄 전체로 */
+  .l7-grid > li { min-height: 0; }
+  .l7-grid a { position: relative; display: block; height: 100%; background: #f8f8f8; overflow: hidden; }   /* = 상품 사진 배경색 */
+  .l7-grid .pd-thumb { position: absolute; inset: 0; aspect-ratio: auto; background: transparent; }
+  .l7-grid .pd-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 6% 6% 12%; mix-blend-mode: darken;   /* 사진 배경(흰색 · #f8f8f8)이 칸 색에 묻혀 박스가 안 보임 */ transition: transform .5s var(--ease-out); }
+  .l7-grid a:hover .pd-thumb img { transform: scale(1.05); }
+  .l7-grid .pd-name { position: absolute; left: 16px; right: 16px; bottom: 14px; font-size: 13px; color: #333; }
+  .l7-grid .pd-price { display: none; }
 
-  /* 현재 컬렉션 상품 : 왼쪽 아래 작은 썸네일 줄 */
-  .ix7-shop { position: absolute; left: calc(var(--rail) + 44px); bottom: 34px; display: flex; align-items: flex-end; gap: 22px; }
-  .ix7-items { display: flex; gap: 8px; }
-  .ix7-items a { display: flex; flex-direction: column; gap: 6px; width: 86px; }
-  .ix7-items .pd-thumb { width: 86px; height: 103px; aspect-ratio: auto; background: #fff; }
-  .ix7-items .pd-name { font-size: 13px; text-align: center; }
-  .ix7-items .pd-price { display: none; }
-  .ix7-more { font-size: 14px; color: #555; white-space: nowrap; padding-bottom: 22px; border-bottom: 0; }
-  .ix7-more:hover { color: #111; }
-  .ix7-shop.is-swap { animation: ix7Fade .5s ease; }
-  @keyframes ix7Fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-  /* 오른쪽 이미지 열 : 현재 사진이 화면 세로 가운데 · 위아래로 이웃 사진이 살짝 보임 */
-  .ix7-col { position: absolute; left: var(--col-l); right: var(--col-r); top: calc(var(--strip-h, 0px) + 92px); bottom: 0; overflow: hidden; }   /* 상단 메뉴 아래부터 (오른쪽 메뉴와 안 겹치게) */
-  .ix7-track { display: flex; flex-direction: column; gap: var(--img-gap); transition: transform .9s cubic-bezier(.65, 0, .25, 1); }
-  .ix7-img { flex: none; height: var(--img-h); overflow: hidden; cursor: pointer; }
-  .ix7-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s ease, filter .6s ease; }
-  .ix7-img:not(.is-on) img { filter: grayscale(.35) brightness(.92); }
-  .ix7-img.is-on { cursor: default; }
-
-  /* 들어올 때 : 화면 전체 사진 → 이미지 열 크기로 줄어듦 */
-  .ix7-full { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; }
-  .ix7-full img { width: 100%; height: 100%; object-fit: cover; }
-  .ix7-list, .ix7-shop, .ix7-rail { transition: opacity .6s ease; }
-  .ix7.is-intro .ix7-list, .ix7.is-intro .ix7-shop, .ix7.is-intro .ix7-rail { opacity: 0; transition: none; }
-
-  /* 상단 메뉴 : 밝은 배경이라 검정 (섹션 톤 light) · 오른쪽 메뉴도 */
-  body.v7.hd-util-ink .fp-util { color: inherit; }
-  body.v7.hd-util-ink .fp-util .fp-ico svg { stroke: currentColor; }
+  /* 상단 오른쪽 메뉴 : 흰 영역 위라 검정 (index3 의 '추천상품 위 검정' 규칙 그대로 사용) */
 }

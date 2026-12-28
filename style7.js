@@ -1,8 +1,6 @@
-/* index7 시안 : 추천상품 = 왼쪽 큰 컬렉션 목록 + 오른쪽 세로 이미지 열 (PC 전용 · style3.js 다음에 실행)
-   - 추천상품 섹션 5개 위에 고정 레이어(.ix7)를 하나 깔고, 섹션이 화면에 있는 만큼만 보이게 잘라냄(clip-path · 매 프레임)
-     → 들어올 때/나갈 때는 섹션과 같이 밀려 들어오고 나가며, 구간 안에서는 레이어가 그대로라 목록 · 이미지 열만 움직임
-   - 구간에 들어오면 : 현재 사진이 화면 전체 → 오른쪽 이미지 열 크기로 줄어들고 목록이 나타남
-   - 컬렉션 이름 / 오른쪽 사진 누르면 해당 섹션으로 이동 (style3.js 의 window.mfgGo) */
+/* index7 시안 : 추천상품 = 왼쪽 룩 사진 + 오른쪽 상품 2×2 (PC 전용)
+   - 각 추천상품 섹션에 제목(여성 추천상품) · 전체보기 · 카테고리 이동 줄 · 상품 그리드를 만들어 넣음
+   - 카테고리 누르면 위아래로 넘어가지 않고 제자리에서 바뀜 (style3.js 의 window.mfgJump · 페이드) */
 (function () {
   'use strict';
   if (!window.matchMedia('(min-width: 1025px)').matches) return;
@@ -10,126 +8,62 @@
   var looks = slides.filter(function (s) { return s.classList.contains('look'); });
   if (!looks.length) return;
 
-  // 컬렉션 이름 · 작은 정보 (섹션 제목 → 이름) · 여기서 수정
-  var NAMES = {
-    WOMEN: ['Sheep Collection', 'WOMEN<br>2026 FW'],
-    MEN: ['Stripe Collection', 'MEN<br>2026 FW'],
-    KIDS: ['Denim Collection', 'KIDS<br>2026 FW'],
-    BABY: ['Baby Bear Collection', 'BABY<br>2026 FW'],
-    UNDERWEAR: ['Logo Label Collection', 'UNDERWEAR<br>2026 FW']
-  };
-
-  var data = looks.map(function (s) {
-    s.setAttribute('data-tone', 'light');
+  // 카테고리 한글 이름 (섹션 제목 → 제목 문구) · 여기서 수정
+  var KO = { WOMEN: '여성', MEN: '남성', KIDS: '키즈', BABY: '베이비', UNDERWEAR: '언더웨어' };
+  var keys = looks.map(function (s) {
     var t = s.querySelector('.pd-title');
-    var key = t ? t.textContent.replace('추천상품', '').trim() : '';
-    var img = s.querySelector('.fp-bg img');
-    var more = s.querySelector('.pd-more');
-    return {
-      name: (NAMES[key] || [key])[0], meta: (NAMES[key] || ['', key])[1],
-      src: img ? img.getAttribute('src') : '', pos: img ? img.style.objectPosition : '',
-      items: Array.prototype.slice.call(s.querySelectorAll('.pd-list > li')).slice(0, 4).map(function (li) { return li.innerHTML; }).join(''),
-      more: more ? more.getAttribute('href') : '#'
-    };
+    return t ? t.textContent.replace('추천상품', '').trim() : '';
   });
 
-  var ov = document.createElement('div');
-  ov.className = 'ix7';
-  ov.setAttribute('aria-label', '추천 컬렉션');
-  ov.innerHTML =
-    '<div class="ix7-rail"><span>MARITHÉ + FRANÇOIS GIRBAUD</span><span>RECOMMENDED</span><span>2026 FW COLLECTION</span></div>' +
-    '<ul class="ix7-list">' + data.map(function (d, j) {
-      return '<li><a href="#" data-go="' + j + '">' + d.name + '</a><span class="ix7-meta">' + d.meta + '</span></li>';
-    }).join('') + '</ul>' +
-    '<div class="ix7-shop"><div class="ix7-items"></div><a href="#" class="ix7-more">상품 전체보기 ›</a></div>' +
-    '<div class="ix7-col"><div class="ix7-track">' + data.map(function (d, j) {
-      return '<div class="ix7-img" data-go="' + j + '"><img src="' + d.src + '" alt=""' + (d.pos ? ' style="object-position:' + d.pos + '"' : '') + '></div>';
-    }).join('') + '</div></div>' +
-    '<div class="ix7-full"><img src="" alt=""></div>';
-  document.body.appendChild(ov);
+  looks.forEach(function (sec, k) {
+    var more = sec.querySelector('.pd-more');
+    var items = Array.prototype.slice.call(sec.querySelectorAll('.pd-list > li')).slice(0, 4);
 
-  var lis = Array.prototype.slice.call(ov.querySelectorAll('.ix7-list li'));
-  var imgs = Array.prototype.slice.call(ov.querySelectorAll('.ix7-img'));
-  var track = ov.querySelector('.ix7-track');
-  var shop = ov.querySelector('.ix7-shop');
-  var items = ov.querySelector('.ix7-items');
-  var more = ov.querySelector('.ix7-more');
-  var full = ov.querySelector('.ix7-full');
-  var fullImg = full.querySelector('img');
+    var head = document.createElement('div');
+    head.className = 'l7-head';
+    head.innerHTML =
+      '<strong class="l7-title">' + (KO[keys[k]] || keys[k]) + ' 추천상품</strong>' +
+      '<a href="' + (more ? more.getAttribute('href') : '#') + '" class="l7-more">전체보기</a>' +
+      '<nav class="l7-cats" aria-label="추천상품 카테고리">' + keys.map(function (n, j) {
+        return '<a href="#" data-go="' + j + '"' + (j === k ? ' class="is-on" aria-current="true"' : '') + '>' + n + '</a>';
+      }).join('') + '</nav>';
+    sec.appendChild(head);
 
-  ov.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-go]');
-    if (!a) return;
-    e.preventDefault();
-    var j = +a.getAttribute('data-go');
-    if (j !== cur && window.mfgGo) window.mfgGo(slides.indexOf(looks[j]));
+    var grid = document.createElement('ul');
+    grid.className = 'l7-grid n' + items.length;
+    grid.innerHTML = items.map(function (li) { return '<li>' + li.innerHTML + '</li>'; }).join('');
+    sec.appendChild(grid);
+
+    head.querySelector('.l7-cats').addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-go]');
+      if (!a) return;
+      e.preventDefault();
+      var j = +a.getAttribute('data-go');
+      if (j !== k) swap(sec, looks[j]);
+    });
   });
 
-  // 이미지 열 : 현재 사진이 화면 세로 가운데
-  function trackY(k) {
-    var h = imgs[0].offsetHeight, gap = parseFloat(getComputedStyle(track).rowGap) || 24;
-    return track.parentNode.clientHeight / 2 - (k * (h + gap) + h / 2);   // 이미지 열(상단 메뉴 아래 영역) 세로 가운데
+  var FADE = 600, busy = false;
+  function swap(from, to) {
+    if (busy || !window.mfgJump) return;
+    busy = true;
+    window.mfgJump(slides.indexOf(to));
+    var z = from.style.zIndex;
+    from.style.zIndex = '0';
+    from.style.transform = 'translate3d(0,0,0)';
+    from.style.visibility = 'visible';
+    from.style.setProperty('--dim', '0');
+    to.style.transition = 'none';
+    to.style.opacity = '0';
+    void to.offsetWidth;
+    to.style.transition = 'opacity ' + FADE + 'ms ease';
+    to.style.opacity = '1';
+    setTimeout(function () {
+      from.style.zIndex = z;
+      from.style.visibility = 'hidden';
+      to.style.transition = '';
+      to.style.opacity = '';
+      busy = false;
+    }, FADE + 50);
   }
-
-  var cur = -1;
-  function setCur(k, instant) {
-    if (k === cur) return;
-    cur = k;
-    lis.forEach(function (li, j) { li.classList.toggle('is-on', j === k); });
-    imgs.forEach(function (im, j) { im.classList.toggle('is-on', j === k); });
-    if (instant) { track.style.transition = 'none'; }
-    track.style.transform = 'translate3d(0,' + trackY(k).toFixed(1) + 'px,0)';
-    if (instant) { void track.offsetWidth; track.style.transition = ''; }
-    items.innerHTML = data[k].items;
-    more.setAttribute('href', data[k].more);
-    shop.classList.remove('is-swap'); void shop.offsetWidth; shop.classList.add('is-swap');
-  }
-
-  // 들어올 때 : 화면 전체 사진 → 오른쪽 열의 현재 사진 자리로 줄어듦
-  var introT1, introT2;
-  function intro(k) {
-    clearTimeout(introT1); clearTimeout(introT2);
-    fullImg.src = data[k].src;
-    fullImg.style.objectPosition = data[k].pos || '';
-    full.style.transition = 'none';
-    full.style.clipPath = 'inset(0 0 0 0)';
-    full.style.opacity = '1';
-    ov.classList.add('is-intro');
-    void full.offsetWidth;
-    introT1 = setTimeout(function () {
-      var r = imgs[k].getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
-      full.style.transition = 'clip-path 1s cubic-bezier(.65, 0, .25, 1)';
-      full.style.clipPath = 'inset(' + r.top + 'px ' + (W - r.right) + 'px ' + (H - r.bottom) + 'px ' + r.left + 'px)';
-      ov.classList.remove('is-intro');
-      introT2 = setTimeout(function () {
-        full.style.transition = 'opacity .35s ease';
-        full.style.opacity = '0';
-      }, 1000);
-    }, 750);
-  }
-
-  // 매 프레임 : 추천상품 구간이 화면에 보이는 만큼 레이어를 잘라 보여줌 + 현재 섹션 확인
-  var first = looks[0], last = looks[looks.length - 1];
-  var after = slides[slides.indexOf(last) + 1] || null;
-  var wasIn = false;
-  function frame() {
-    var H = window.innerHeight;
-    var top = Math.max(0, first.getBoundingClientRect().top);
-    var bottom = after ? Math.max(0, H - after.getBoundingClientRect().top) : 0;
-    var vis = top < H - 1 && bottom < H - 1;
-    ov.style.clipPath = vis ? 'inset(' + top.toFixed(1) + 'px 0 ' + bottom.toFixed(1) + 'px 0)' : 'inset(100% 0 0 0)';
-    var act = document.querySelector('.fp-sec.is-active');
-    var k = looks.indexOf(act);
-    var inLooks = k > -1;
-    ov.classList.toggle('is-on', inLooks && vis);
-    if (inLooks) {
-      if (!wasIn) { setCur(k, true); intro(k); }
-      else setCur(k);
-    }
-    wasIn = inLooks;
-    requestAnimationFrame(frame);
-  }
-  setCur(0, true);
-  requestAnimationFrame(frame);
-  window.addEventListener('resize', function () { var k = cur; cur = -1; setCur(k < 0 ? 0 : k, true); });
 })();
