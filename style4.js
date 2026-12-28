@@ -45,11 +45,13 @@
     var nav = document.createElement('nav');
     nav.className = 'pd-tabs';
     nav.setAttribute('aria-label', '추천상품 카테고리');
-    names.forEach(function (n, j) {
+    // 현재 탭을 맨 앞에, 나머지는 원래 순서대로
+    var order = [k].concat(names.map(function (_, i) { return i; }).filter(function (i) { return i !== k; }));
+    order.forEach(function (j) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'pd-tab' + (j === k ? ' is-on' : '') + (j === k - 1 ? ' nx-on' : '');   // nx-on = 현재 탭 바로 왼쪽
-      b.textContent = n;
+      b.className = 'pd-tab' + (j === k ? ' is-on' : '');
+      b.textContent = names[j];
       if (j === k) b.setAttribute('aria-current', 'true');
       b.addEventListener('click', function () {
         if (j !== k) swap(looks[k], looks[j]);
