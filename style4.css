@@ -64,7 +64,6 @@
 
   /* 제목 : 크게 · 왼쪽 정렬 */
   .v4 .look .pd-head { align-items: flex-start; gap: 14px; margin: 0 0 24px; }
-  .v4 .pd-eyebrow { font-size: 14px; color: #888; letter-spacing: .02em; }
   .v4 .look .pd-title { font-size: 44px; font-weight: 300; line-height: 1.12; letter-spacing: -.01em; }
   .v4 .look .pd-more { font-size: 14px; margin-top: 4px; }
 

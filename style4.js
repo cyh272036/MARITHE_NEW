@@ -30,13 +30,5 @@
       nav.appendChild(b);
     });
     card.insertBefore(nav, card.firstChild);
-
-    var head = card.querySelector('.pd-head');
-    if (head) {
-      var eb = document.createElement('span');
-      eb.className = 'pd-eyebrow';
-      eb.textContent = 'Recommended for you';
-      head.insertBefore(eb, head.firstChild);
-    }
   });
 })();
