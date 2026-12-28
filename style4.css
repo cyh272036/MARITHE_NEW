@@ -8,7 +8,7 @@
 
 @media (min-width: 1025px) {
   .v4 .look {
-    --card4-w: 500px; --tab-h: 46px; --card4-bg: #f3efe8;
+    --card4-w: 560px; --tab-h: 46px; --card4-bg: #f3efe8;
     /* 카드 높이 : 810px (화면이 낮으면 상단 메뉴 · 탭 · 위아래 여백 빼고 남는 만큼) */
     --card4-h: min(810px, calc(100vh - var(--strip-h, 0px) - 92px - var(--tab-h) - 60px));
   }
@@ -26,35 +26,41 @@
     box-shadow: 0 20px 50px rgba(0, 0, 0, .10);
   }
 
-  /* 탭 : 카드 바로 위에 붙은 폴더 인덱스 (사다리꼴 · 위 모서리 둥글게 · 옆 탭과 살짝 겹침)
-     - 모양은 ::before (perspective 로 위쪽만 좁힘) · 현재 탭 = 카드와 같은 색 · 맨 위로 */
+  /* 탭 : 카드 바로 위에 붙은 폴더 인덱스
+     - 왼쪽 = 둥근 모서리 · 오른쪽 = 완만한 S자 경사로 다음 탭 위에 겹침 (왼쪽 탭이 위)
+     - 경사 부분은 ::after (SVG 모양 마스크) · 색은 --tc 하나로 몸통/경사 같이 바뀜
+     - 현재 탭 = 카드와 같은 색 · 맨 위로 */
   .v4 .pd-tabs {
-    position: absolute; left: 12px; right: 12px; bottom: 100%;
+    --slope: 30px;
+    position: absolute; left: 0; right: var(--slope); bottom: 100%;
     display: flex; height: var(--tab-h);
   }
   .v4 .pd-tab {
-    position: relative; z-index: 1;
+    --tc: #e4ddd1;
+    position: relative;
     flex: 1 1 0; min-width: 0;   /* 탭 5개 모두 같은 너비 */
-    display: flex; align-items: center; justify-content: center;
-    padding: 4px 8px 0; white-space: nowrap;
-    border: 0; background: none;
+    display: flex; align-items: center; justify-content: flex-start;
+    padding: 2px 0 0 calc(var(--slope) + 10px); white-space: nowrap; overflow: visible;   /* 글자는 앞 탭 경사 뒤에서 시작 */
+    border: 0; border-radius: 14px 0 0 0;
+    background: var(--tc);
     color: #6f6a62; font: inherit; font-size: 14px; cursor: pointer;
+    filter: drop-shadow(2px 0 3px rgba(0, 0, 0, .10));   /* 경사 가장자리 살짝 그림자 */
     transition: color .3s ease;
   }
-  .v4 .pd-tab::before {
-    content: ''; position: absolute; z-index: -1;
-    top: 0; bottom: 0; left: -12px; right: -12px;
-    background: #e4ddd1;
-    border-radius: 16px 16px 0 0;
-    transform: perspective(70px) rotateX(9deg);   /* 위쪽이 좁은 사다리꼴 */
-    transform-origin: 50% 100%;
-    box-shadow: -6px 0 12px rgba(0, 0, 0, .05);
-    transition: background .3s ease;
+  .v4 .pd-tab::after {
+    content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; right: calc(var(--slope) * -1);   /* 글자 뒤로 */
+    width: var(--slope);
+    background: var(--tc);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H5C11 0 14 3 16.5 9L27 37C29.5 43 33 46 40 46H0Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H5C11 0 14 3 16.5 9L27 37C29.5 43 33 46 40 46H0Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
   }
-  .v4 .pd-tab:hover { color: var(--ink); }
-  .v4 .pd-tab:hover::before { background: #ebe5db; }
-  .v4 .pd-tab.is-on { z-index: 3; color: var(--ink); cursor: default; }
-  .v4 .pd-tab.is-on::before { background: var(--card4-bg); box-shadow: none; }
+  .v4 .pd-tab:nth-child(1) { z-index: 5; padding-left: 20px; }
+  .v4 .pd-tab:nth-child(2) { z-index: 4; }
+  .v4 .pd-tab:nth-child(3) { z-index: 3; }
+  .v4 .pd-tab:nth-child(4) { z-index: 2; }
+  .v4 .pd-tab:nth-child(5) { z-index: 1; }
+  .v4 .pd-tab:hover { --tc: #ebe5db; color: var(--ink); }
+  .v4 .pd-tab.is-on { --tc: var(--card4-bg); z-index: 10; color: var(--ink); cursor: default; }
 
   /* 제목 : 크게 · 왼쪽 정렬 */
   .v4 .look .pd-head { align-items: flex-start; gap: 14px; margin: 0 0 24px; }
