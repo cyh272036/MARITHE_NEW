@@ -26,14 +26,15 @@
     max-height: calc(1.3em * 3 + 12px); overflow: hidden;
     font-size: 30px; font-weight: 300; line-height: 1.3; letter-spacing: -.005em;
   }
+  .kw-list .kw-br { flex-basis: 100%; height: 0; }   /* 3개 다음 줄바꿈 */
   .kw-list li { color: #8c8c8c; white-space: nowrap; transition: color .6s ease; }
   .kw-list li:hover, .kw-list li.is-on { color: #fff; }   /* 현재 섹션 키워드 = 흰색 */
   .kw-list a { color: inherit; }
 
-  /* 상품 박스 : 흰 박스에 2개씩 */
+  /* 상품 : 2개씩 묶음 (배경 없이 이미지 + 흰 글자) */
   .kw-boxes { flex: none; display: flex; gap: 12px; height: 100%; padding-bottom: 20px; }
-  .kw-box { display: grid; grid-auto-flow: column; grid-auto-columns: 112px; grid-template-rows: minmax(0, 1fr); gap: 8px; padding: 8px; background: #fff; }
-  .kw-box a { display: flex; flex-direction: column; gap: 6px; min-height: 0; color: var(--ink); }
+  .kw-box { display: grid; grid-auto-flow: column; grid-auto-columns: 112px; grid-template-rows: minmax(0, 1fr); gap: 8px; }   /* 박스 배경 없음 */
+  .kw-box a { display: flex; flex-direction: column; gap: 8px; min-height: 0; color: #fff; }
   .kw-box .pd-thumb { position: relative; flex: 1 1 0; min-height: 0; aspect-ratio: auto; background: #f8f8f8; overflow: hidden; }
   .kw-box .pd-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease-out); }
   .kw-box a:hover .pd-thumb img { transform: scale(1.06); }
