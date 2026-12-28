@@ -6,7 +6,7 @@
 .ix-tabs { display: none; }
 
 @media (min-width: 1025px) {
-  .v6 .look { --ix-w: 40px; --ix-h: 128px; --ix-gap: 34px; --ix-r: 16px; }
+  .v6 .look { --ix-w: 40px; --ix-h: 128px; --ix-gap: 0px; --ix-r: 16px; }
 
   /* 탭 묶음 : 흰 패널 왼쪽 벽에 붙어서 세로로 쌓임 (패널 세로 가운데) */
   .v6 .ix-tabs {
@@ -31,6 +31,8 @@
   }
   .v6 .ix-tab::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--ix-r) - .5px), #fff var(--ix-r)); }   /* 위 오목 곡선 */
   .v6 .ix-tab::after  { top: 100%;    background: radial-gradient(circle at 0 100%, transparent calc(var(--ix-r) - .5px), #fff var(--ix-r)); }   /* 아래 오목 곡선 */
+  /* 탭끼리 붙어 있어서 사이 곡선은 없앰 · 맨 위 탭 위쪽, 맨 아래 탭 아래쪽만 패널과 곡선으로 이어짐 */
+  .v6 .ix-tab:not(:first-child)::before, .v6 .ix-tab:not(:last-child)::after { display: none; }
   .v6 .ix-tab:hover { opacity: .9; }
   .v6 .ix-tab.is-on { opacity: 1; font-weight: 500; }      /* 현재 섹션 = 패널과 한 덩어리 */
 }
