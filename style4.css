@@ -44,14 +44,19 @@
     border: 0; border-radius: 14px 0 0 0;
     background: var(--tc);
     color: #6f6a62; font: inherit; font-size: 14px; cursor: pointer;
-    filter: drop-shadow(2px 0 3px rgba(0, 0, 0, .10));   /* 경사 가장자리 살짝 그림자 */
-    clip-path: inset(-12px -60px 0 -12px);   /* 그림자가 카드 위로 번지지 않게 아래는 잘라냄 → 탭과 카드가 끊김 없이 이어짐 */
     transition: color .3s ease;
   }
   .v4 .pd-tab::after {
     content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; right: calc(var(--slope) * -1);   /* 글자 뒤로 */
     width: var(--slope);
     background: var(--tc);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H5C11 0 14 3 16.5 9L27 37C29.5 43 33 46 40 46H0Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H5C11 0 14 3 16.5 9L27 37C29.5 43 33 46 40 46H0Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
+  }
+  .v4 .pd-tab::before {
+    content: ''; position: absolute; z-index: -2; top: 0; bottom: 0; right: calc(var(--slope) * -1 - 1px);   /* 경사 테두리 1px (그림자 대신 · 탭 구분용) */
+    width: var(--slope);
+    background: #d3cabb;
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H5C11 0 14 3 16.5 9L27 37C29.5 43 33 46 40 46H0Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
             mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H5C11 0 14 3 16.5 9L27 37C29.5 43 33 46 40 46H0Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
   }
@@ -65,7 +70,7 @@
 
   /* 제목 : 크게 · 왼쪽 정렬 */
   .v4 .look .pd-head { align-items: flex-start; gap: 14px; margin: 0 0 24px; }
-  .v4 .look .pd-title { font-size: 44px; font-weight: 300; line-height: 1.12; letter-spacing: -.01em; }
+  .v4 .look .pd-title { font-size: 24px; font-weight: 300; line-height: 1.12; letter-spacing: -.01em; }
   .v4 .look .pd-more { font-size: 14px; margin-top: 4px; }
 
   /* 상품 : 카드 아래쪽에 2개씩 (2단) */
