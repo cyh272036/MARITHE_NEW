@@ -6,7 +6,7 @@
 .kw-band { display: none; }
 
 @media (min-width: 1025px) {
-  .v5 .look { --band-in: 208px; background: #112749; }
+  .v5 .look { --band-in: 208px; background: #081325; }
   .v5 .look > .fp-bg { top: 0; right: 0; height: auto; bottom: var(--band-in); }   /* 이미지는 위에서 띠 위까지 */
   .v5 .look .pd-card { display: none; }
 
