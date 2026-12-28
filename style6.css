@@ -1,0 +1,28 @@
+/* =========================================================
+   index6 시안 : index3 의 오른쪽 흰 패널 그대로 + 패널 왼쪽 벽에 인덱스 탭 (PC 전용)
+   - style3.css 그대로 쓰고 PC 추천상품 섹션(.look)에 탭만 더함 · 모바일은 index3 과 동일
+   - 탭은 style6.js 가 각 섹션 제목(WOMEN · MEN …)으로 만듦 · 누르면 제자리에서 바뀜
+   ========================================================= */
+.ix-tabs { display: none; }
+
+@media (min-width: 1025px) {
+  .v6 .look { --ix-w: 44px; --ix-h: 132px; --ix-gap: 4px; }
+
+  /* 탭 묶음 : 흰 패널 왼쪽 벽에 붙어서 세로로 쌓임 (패널 세로 가운데) */
+  .v6 .ix-tabs {
+    position: absolute; z-index: 6;
+    right: var(--pd-w); top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: var(--ix-gap);
+  }
+  .v6 .ix-tab {
+    display: flex; align-items: center; justify-content: center;
+    width: var(--ix-w); height: var(--ix-h);
+    background: #fff; opacity: .75;
+    color: #000; font-size: 14px; font-weight: 400; letter-spacing: .06em;
+    writing-mode: vertical-rl; transform: rotate(180deg);   /* 아래에서 위로 읽힘 */
+    border-radius: 0 10px 10px 0;                            /* 회전 후 왼쪽이 둥글게 */
+    transition: opacity .3s ease, width .3s ease;
+  }
+  .v6 .ix-tab:hover { opacity: .9; }
+  .v6 .ix-tab.is-on { opacity: 1; font-weight: 500; }      /* 현재 섹션 = 패널과 한 덩어리 */
+}
