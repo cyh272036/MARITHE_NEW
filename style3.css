@@ -839,7 +839,15 @@ input[type="search"]::-webkit-search-cancel-button {
   background: #000; color: #fff; font-size: 14px; font-weight: 700;
   box-shadow: 0 4px 14px rgba(0,0,0,.18);
 }
-.ft-qna::after {
+/* MEMBERSHIP : Q&A 바로 위에 고정 (흰 배경 · 검은 글자) */
+.ft-member {
+  position: fixed; right: 30px; bottom: 96px; z-index: 95;
+  height: 40px; padding: 0 20px; border-radius: 20px;
+  display: inline-flex; align-items: center;
+  background: #fff; color: #000; font-size: 14px; font-weight: 600; letter-spacing: .02em;
+  box-shadow: 0 4px 14px rgba(0,0,0,.14);
+  transition: opacity .3s ease;
+}.ft-qna::after {
   content: ''; position: absolute; top: 2px; right: 3px;
   width: 11px; height: 11px; border-radius: 50%;
   background: #e5484d; border: 2px solid #fff;
@@ -863,6 +871,7 @@ input[type="search"]::-webkit-search-cancel-button {
   .ft-util a { gap: 8px; font-size: 12px; }
   .ft-util svg { width: 19px; height: 19px; }
   .ft-qna { right: 16px; bottom: 22px; width: 54px; height: 54px; font-size: 13px; }
+  .ft-member { right: 16px; bottom: 86px; height: 36px; padding: 0 16px; font-size: 12px; }
 }
 /* 메인 팝업 : 가로형 이미지 슬라이드 (1500×843 · PC/모바일 같은 이미지 규격)
    - PC = 상단 메뉴 아래 오른쪽 500px 카드 (뒤 어둡게 X) / 모바일 = 아래에서 올라오는 시트 (뒤 어둡게 · 열려 있는 동안 Q&A 숨김) */
@@ -925,6 +934,6 @@ input[type="search"]::-webkit-search-cancel-button {
   .mpop-arrow { display: none; }   /* 모바일 = 스와이프 */
   .mpop-count { left: 12px; bottom: 12px; }
   .mpop-foot { padding: 0 22px env(safe-area-inset-bottom, 0px); }
-  body.has-mpop .ft-qna { opacity: 0; pointer-events: none; }
+  body.has-mpop .ft-qna, body.has-mpop .ft-member { opacity: 0; pointer-events: none; }
 }
 .ft-qna { transition: opacity .3s ease; }

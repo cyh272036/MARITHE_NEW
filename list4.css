@@ -280,7 +280,7 @@ body.page-list { background: var(--paper); }
 /* ============ 최근 본 상품 : 화면에 붙어 다님 ============ */
 /* PC : 오른쪽 Q&A(58px) 위 세로 바 · 글자 없이 썸네일만 · 썸네일 84px (오른쪽 끝 = Q&A 와 맞춤) */
 .rv-bar {
-  position: fixed; right: 30px; bottom: 100px; z-index: 94;
+  position: fixed; right: 30px; bottom: 150px; z-index: 94;
   /* .rv-tip 위치 기준 */
   display: flex; flex-direction: column; align-items: center; gap: 8px;
   width: 100px; padding: 8px 0; background: #fff; border: 1px solid #e6e6e6;
@@ -322,7 +322,7 @@ body.page-list { background: var(--paper); }
   /* 최근 본 상품 : 모바일 = Q&A(54px) 위 동그란 버튼 → 아래 시트 */
   .rv-bar { display: none; }
   .rv-fab {
-    position: fixed; right: 16px; bottom: 88px; z-index: 94;
+    position: fixed; right: 16px; bottom: 136px; z-index: 94;
     display: block; width: 54px; height: 54px; padding: 0; border-radius: 50%;
     background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.18);
   }
