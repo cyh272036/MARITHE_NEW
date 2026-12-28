@@ -45,6 +45,7 @@
     background: var(--tc);
     color: #6f6a62; font: inherit; font-size: 14px; cursor: pointer;
     filter: drop-shadow(2px 0 3px rgba(0, 0, 0, .10));   /* 경사 가장자리 살짝 그림자 */
+    clip-path: inset(-12px -60px 0 -12px);   /* 그림자가 카드 위로 번지지 않게 아래는 잘라냄 → 탭과 카드가 끊김 없이 이어짐 */
     transition: color .3s ease;
   }
   .v4 .pd-tab::after {
