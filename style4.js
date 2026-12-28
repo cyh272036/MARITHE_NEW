@@ -59,3 +59,24 @@
     card.insertBefore(nav, card.firstChild);
   });
 })();
+
+/* index4 메인 배너 : 아코디언 패널 (PC)
+   - 흰 배경이라 상단 메뉴를 검정으로(섹션 톤 light)
+   - 패널 누르면 그 패널이 넓어짐 = 숨겨둔 썸네일 버튼을 대신 눌러 style3.js 의 자동 넘김과 같이 움직임 */
+(function () {
+  'use strict';
+  if (!window.matchMedia('(min-width: 1025px)').matches) return;
+  var hero = document.querySelector('.v4 .hero2');
+  if (!hero) return;
+  hero.setAttribute('data-tone', 'light');
+  if (document.querySelector('.fp-sec') === hero) document.body.classList.add('tone-light');   // 첫 화면이면 바로 검정 메뉴 (style3.js 가 이미 톤을 정한 뒤라)
+  var slides = Array.prototype.slice.call(hero.querySelectorAll('.h2-slide'));
+  slides.forEach(function (s, k) {
+    s.addEventListener('click', function (e) {
+      if (s.classList.contains('is-on')) return;
+      e.preventDefault();
+      var t = hero.querySelectorAll('.h2-thumb')[k];
+      if (t) t.click();
+    });
+  });
+})();

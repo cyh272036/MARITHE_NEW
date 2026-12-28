@@ -76,3 +76,52 @@
   body.v4.hd-util-ink .fp-util { color: inherit; }
   body.v4.hd-util-ink .fp-util .fp-ico svg { stroke: currentColor; }
 }
+
+/* =========================================================
+   index4 메인 배너(히어로) : 아코디언 패널 (PC 전용)
+   - 현재 슬라이드는 넓게 + 문구 전체 · 나머지는 좁은 세로 패널(어둡게) + 짧은 이름
+   - 5초마다 자동으로 다음 패널이 넓어짐 (style3.js 그대로) · 패널 누르면 그 패널이 넓어짐 (style4.js)
+   - 하단 썸네일 · 어둡게 까는 층은 PC 에서 숨김 · 모바일은 index3 과 동일
+   ========================================================= */
+@media (min-width: 1025px) {
+  .v4 .hero2 { background: #fff; color: #fff; }
+  .v4 .hero2 .h2-shade, .v4 .hero2 .h2-thumbs { display: none; }
+  .v4 .h2-slides {
+    inset: auto; top: calc(var(--strip-h, 0px) + 92px); left: 30px; right: 30px; bottom: 30px;
+    display: flex; gap: 10px;
+  }
+  .v4 .h2-slide {
+    position: relative; inset: auto;
+    flex: 1 1 0; min-width: 0;
+    border-radius: 10px; overflow: hidden; cursor: pointer;
+    transition: flex-grow .8s var(--ease-out);
+  }
+  .v4 .h2-slide.is-on { flex-grow: 4.2; cursor: default; }
+  .v4 .h2-slide .fp-bg { opacity: 1; }
+  .v4 .h2-slide .fp-bg img { transform: none; transition: none; }
+  /* 좁은 패널 = 어둡게 · 넓은 패널 = 아래만 살짝 어둡게(글자용) */
+  .v4 .h2-slide::after {
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: rgba(0, 0, 0, .45); transition: background-color .6s ease;
+  }
+  .v4 .h2-slide.is-on::after { background: linear-gradient(to top, rgba(0,0,0,.45), rgba(0,0,0,0) 45%); }
+  .v4 .h2-slide:not(.is-on):hover::after { background-color: rgba(0, 0, 0, .3); }
+
+  /* 문구 : 패널 왼쪽 아래 */
+  .v4 .h2-slide .h2-info {
+    visibility: visible; z-index: 2;
+    left: 28px; right: 28px; top: auto; bottom: 28px; max-width: 560px;
+  }
+  .v4 .h2-num { font-size: 14px; margin-bottom: 14px; }
+  .v4 .h2-title { font-size: 22px; font-weight: 400; line-height: 1.45; }
+  .v4 .h2-sub { font-size: 16px; margin-top: 4px; }
+  .v4 .h2-btn { font-size: 14px; margin-top: 22px; }
+  /* 좁은 패널 : 이름(h2-sub)만 · 흐리게 */
+  .v4 .h2-slide:not(.is-on) .h2-num,
+  .v4 .h2-slide:not(.is-on) .h2-title,
+  .v4 .h2-slide:not(.is-on) .h2-btn { display: none; }
+  .v4 .h2-slide:not(.is-on) .h2-sub { margin: 0; font-size: 16px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* 넓은 패널 문구는 패널이 다 넓어진 뒤 나타남 */
+  .v4 .h2-slide.is-on .h2-info { animation: h2v4In .6s .35s both ease; }
+  @keyframes h2v4In { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
