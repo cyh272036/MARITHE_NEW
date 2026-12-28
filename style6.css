@@ -6,7 +6,7 @@
 .ix-tabs { display: none; }
 
 @media (min-width: 1025px) {
-  .v6 .look { --ix-w: 44px; --ix-h: 132px; --ix-gap: 4px; }
+  .v6 .look { --ix-w: 40px; --ix-h: 128px; --ix-gap: 34px; --ix-r: 16px; }
 
   /* 탭 묶음 : 흰 패널 왼쪽 벽에 붙어서 세로로 쌓임 (패널 세로 가운데) */
   .v6 .ix-tabs {
@@ -14,15 +14,23 @@
     right: var(--pd-w); top: 50%; transform: translateY(-50%);
     display: flex; flex-direction: column; gap: var(--ix-gap);
   }
+  /* 탭 : 패널에서 튀어나온 모양 · 바깥(왼쪽) 모서리는 둥글게, 패널과 만나는 위아래는 오목한 곡선으로 이어짐 */
   .v6 .ix-tab {
+    position: relative;
     display: flex; align-items: center; justify-content: center;
     width: var(--ix-w); height: var(--ix-h);
     background: #fff; opacity: .75;
-    color: #000; font-size: 14px; font-weight: 400; letter-spacing: .06em;
-    writing-mode: vertical-rl; transform: rotate(180deg);   /* 아래에서 위로 읽힘 */
-    border-radius: 0 10px 10px 0;                            /* 회전 후 왼쪽이 둥글게 */
-    transition: opacity .3s ease, width .3s ease;
+    border-radius: var(--ix-r) 0 0 var(--ix-r);
+    color: #000; font-size: 14px; font-weight: 400; letter-spacing: .04em; white-space: nowrap;
+    writing-mode: vertical-rl;   /* 위에서 아래로 읽힘 */
+    transition: opacity .3s ease;
   }
+  .v6 .ix-tab::before, .v6 .ix-tab::after {
+    content: ""; position: absolute; right: 0;
+    width: var(--ix-r); height: var(--ix-r);
+  }
+  .v6 .ix-tab::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--ix-r) - .5px), #fff var(--ix-r)); }   /* 위 오목 곡선 */
+  .v6 .ix-tab::after  { top: 100%;    background: radial-gradient(circle at 0 100%, transparent calc(var(--ix-r) - .5px), #fff var(--ix-r)); }   /* 아래 오목 곡선 */
   .v6 .ix-tab:hover { opacity: .9; }
   .v6 .ix-tab.is-on { opacity: 1; font-weight: 500; }      /* 현재 섹션 = 패널과 한 덩어리 */
 }
