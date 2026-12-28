@@ -33,12 +33,11 @@
 
   /* 오른쪽 상품 : 2×2 (상품이 적으면 칸이 커짐) · 상품 사진은 잘리지 않게 칸 안에 맞춤 */
   .v7 .l7-grid {
-    display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 20px;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px;   /* 항상 2×2 (상품이 적으면 빈칸) */
     position: absolute; z-index: 3;
-    left: calc(var(--l7-w) + 20px); right: 108px;                    /* 오른쪽 = MEMBERSHIP · Q&A 버튼 자리 비움 */
-    top: calc(var(--strip-h, 0px) + 92px); bottom: 30px;
+    left: calc(var(--l7-w) + 80px); right: 80px;                     /* 상하좌우 여백 80px (위는 상단 메뉴 아래부터) */
+    top: calc(var(--strip-h, 0px) + 92px + 80px); bottom: 80px;
   }
-  .l7-grid.n3 > li:last-child { grid-column: 1 / -1; }      /* 3개면 마지막 상품을 아래 한 줄 전체로 */
   .l7-grid > li { min-height: 0; }
   .l7-grid a { position: relative; display: block; height: 100%; background: #f8f8f8; overflow: hidden; }   /* = 상품 사진 배경색 */
   .l7-grid .pd-thumb { position: absolute; inset: 0; aspect-ratio: auto; background: transparent; }
