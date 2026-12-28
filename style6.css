@@ -49,7 +49,7 @@
 @media (max-width: 1024px) {
   .v6 .pd-card .ix-tabs {
     --ix-r: 10px;
-    display: flex; position: absolute; left: 16px; right: 16px; bottom: 100%; height: 34px;
+    display: flex; position: absolute; left: 0; right: 0; bottom: 100%; height: 34px;
   }
   .v6 .pd-card .ix-tab {
     --bg: #ececec;
@@ -64,5 +64,6 @@
     content: ""; position: absolute; bottom: 0; width: var(--ix-r); height: var(--ix-r);
   }
   .v6 .pd-card .ix-tab.is-on::before { right: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--ix-r) - .5px), var(--bg) var(--ix-r)); }
+  .v6 .pd-card .ix-tab:first-child::before, .v6 .pd-card .ix-tab:last-child::after { display: none; }   /* 화면 양끝 탭은 바깥 곡선 없음 */
   .v6 .pd-card .ix-tab.is-on::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--ix-r) - .5px), var(--bg) var(--ix-r)); }
 }
