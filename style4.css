@@ -1,0 +1,58 @@
+/* =========================================================
+   index4 시안 : 추천상품 = 사진 위에 떠 있는 폴더형 카드 (PC 전용)
+   - style3.css 를 그대로 쓰고, 이 파일에서 PC 추천상품 섹션만 덮어씀
+   - 카드 위 탭(WOMEN 01 ~ UNDERWEAR 05) = 섹션 이동 · 현재 섹션 탭은 카드와 같은 색으로 이어짐
+   - 모바일은 index3 과 동일 (이 파일 영향 없음)
+   ========================================================= */
+.pd-tabs { display: none; }
+
+@media (min-width: 1025px) {
+  .v4 .look { --card4-w: 560px; --tab-h: 46px; --card4-bg: #f3efe8; }
+  .v4 .look > .fp-bg { right: 0; }   /* 비주얼은 다시 화면 전체 */
+
+  .v4 .look .pd-card {
+    left: auto; right: 108px; bottom: 30px;   /* 오른쪽 = MEMBERSHIP · Q&A 버튼 자리(30 + 58 + 20) 비움 */
+    top: calc(var(--strip-h, 0px) + 92px + var(--tab-h));   /* 상단 메뉴 + 탭 높이만큼 아래에서 시작 */
+    width: var(--card4-w); margin: 0;
+    padding: 56px 44px 44px;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    background: var(--card4-bg);
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .10);
+  }
+
+  /* 탭 : 카드 바로 위에 붙음 */
+  .v4 .pd-tabs {
+    position: absolute; left: 0; right: 0; bottom: 100%;
+    display: flex; gap: 4px; height: var(--tab-h);
+  }
+  .v4 .pd-tab {
+    flex: 1 1 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 0 16px;
+    border: 0; border-radius: 18px 18px 0 0;
+    background: rgba(243, 239, 232, .62);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    color: #555; font: inherit; font-size: 14px; cursor: pointer;
+    transition: background .3s ease, color .3s ease;
+  }
+  .v4 .pd-tab i { font-style: normal; color: #999; font-variant-numeric: tabular-nums; }
+  .v4 .pd-tab:hover { background: rgba(243, 239, 232, .85); color: var(--ink); }
+  .v4 .pd-tab.is-on { background: var(--card4-bg); color: var(--ink); cursor: default; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .v4 .pd-tab.is-on i { color: var(--ink); }
+
+  /* 제목 : 크게 · 왼쪽 정렬 */
+  .v4 .look .pd-head { align-items: flex-start; gap: 14px; margin: 0; }
+  .v4 .pd-eyebrow { font-size: 14px; color: #888; letter-spacing: .02em; }
+  .v4 .look .pd-title { font-size: 44px; font-weight: 300; line-height: 1.12; letter-spacing: -.01em; }
+  .v4 .look .pd-more { font-size: 14px; margin-top: 4px; }
+
+  /* 상품 : 카드 아래쪽에 3개씩 */
+  .v4 .look .pd-list { margin-top: auto; flex-wrap: wrap; justify-content: flex-start; gap: 24px 10px; }
+  .v4 .look .pd-list > li { flex: 0 0 calc((100% - 20px) / 3); }
+  .v4 .look .pd-thumb { background: #fff; }
+
+  /* 상단 오른쪽 메뉴 : 카드가 메뉴 아래에서 시작하므로 원래 색(섹션 톤)대로 */
+  body.v4.hd-util-ink .fp-util { color: inherit; }
+  body.v4.hd-util-ink .fp-util .fp-ico svg { stroke: currentColor; }
+}
