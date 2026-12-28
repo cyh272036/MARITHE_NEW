@@ -47,9 +47,9 @@
   .v4 .ac4 .pd-card {
     position: absolute; z-index: 2;
     left: auto; top: auto; right: 108px; bottom: 30px;   /* 오른쪽 = MEMBERSHIP · Q&A 버튼 자리 비움 */
-    width: 380px; max-height: calc(100% - var(--strip-h, 0px) - 92px - 50px); margin: 0;
+    width: 380px; height: 544px; max-height: calc(100% - var(--strip-h, 0px) - 92px - 50px); margin: 0;   /* 높이 = 상품 4개(2줄)일 때와 같게 고정 · 상품이 적어도 위에서부터 채움 */
     padding: 24px 24px 26px;
-    display: flex; flex-direction: column; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden;
     background: rgba(255, 255, 255, .94);
     border-radius: 10px; box-shadow: none;
   }
