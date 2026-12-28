@@ -46,3 +46,27 @@
   body.v5.hd-util-ink .fp-util { color: inherit; }
   body.v5.hd-util-ink .fp-util .fp-ico svg { stroke: currentColor; }
 }
+
+/* 모바일 : 사진 전체 + 하단 상품 카드 자리에 네이비 띠
+   - RECOMMENDED · 키워드(자연 줄바꿈) · 상품 4개 한 줄 */
+@media (max-width: 1024px) {
+  .v5 .look .pd-card { display: none; }
+  .v5 .kw-band {
+    display: block; position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+    padding: 22px 16px 20px; background: #081325; color: #fff;
+  }
+  .v5 .kw-label { margin-bottom: 8px; font-size: 11px; letter-spacing: .04em; color: #fff; }
+  .v5 .kw-list { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 17px; font-weight: 300; line-height: 1.35; letter-spacing: -.005em; }
+  .v5 .kw-list .kw-br { display: none; }
+  .v5 .kw-list li { color: #8c8c8c; white-space: nowrap; transition: color .6s ease; }
+  .v5 .kw-list li.is-on { color: #fff; font-weight: 400; }
+  .v5 .kw-list a { color: inherit; }
+  .v5 .kw-boxes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+  .v5 .kw-box { display: contents; }
+  .v5 .kw-box a { display: flex; flex-direction: column; gap: 6px; min-width: 0; color: #fff; }
+  .v5 .kw-box .pd-thumb { position: relative; aspect-ratio: 5 / 6; background: #f8f8f8; overflow: hidden; }
+  .v5 .kw-box .pd-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .v5 .kw-box .pd-name { display: block; color: #fff; font-size: 11px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v5 .kw-box .pd-price { display: none; }
+  .v5 .kw-box:nth-child(n+3) { display: none; }   /* 상품 최대 4개 */
+}
