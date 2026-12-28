@@ -18,7 +18,7 @@
     padding: 26px 112px 26px 40px;   /* 오른쪽 = 플로팅 버튼 자리 비움 */
     color: #fff;
   }
-  .kw-txt { min-width: 0; flex: 1 1 auto; }
+  .kw-txt { min-width: 0; flex: 1 1 auto; align-self: center; }   /* 텍스트 묶음 = 띠 세로 가운데 */
   .kw-label { margin-bottom: 14px; font-size: 14px; color: #fff; }
   /* 키워드 : 3줄까지 (넘치면 잘림) */
   .kw-list {
