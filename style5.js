@@ -1,12 +1,13 @@
 /* index5 시안 : 추천상품 위 검은 띠 (PC 전용 · style3.js 보다 먼저 실행)
    - 각 추천상품 섹션에 '떠오르는 키워드' + 상품 박스(2개씩)를 만들어 넣음
-   - 키워드 = 카테고리(여성 · 남성 · 키즈 · 베이비 · 언더웨어) · 현재 섹션 키워드만 흰색
+   - 키워드 = 섹션별 컬렉션 이름(영문) · 현재 섹션 키워드만 흰색
    - 키워드 누르면 제자리에서 해당 추천상품 배너로 바뀜 (style3.js 의 window.mfgJump · 페이드)
    - 섹션 톤을 dark 로 바꿔 상단 메뉴가 흰색으로 보이게 */
 (function () {
   'use strict';
   if (!window.matchMedia('(min-width: 1025px)').matches) return;
-  var KO = { WOMEN: '여성', MEN: '남성', KIDS: '키즈', BABY: '베이비', UNDERWEAR: '언더웨어' };   // 키워드 이름 (제목 영문 → 한글)
+  // 키워드 이름 (섹션 제목 → 키워드) · 여기서 수정
+  var KO = { WOMEN: 'SHEEP COLLECTION', MEN: 'STRIPE COLLECTION', KIDS: 'DENIM COLLECTION', BABY: 'BABY COLLECTION', UNDERWEAR: 'UNDERWEAR COLLECTION' };
   var looks = Array.prototype.slice.call(document.querySelectorAll('.fp-sec.look'));
   var names = looks.map(function (s) {
     var t = s.querySelector('.pd-title');
