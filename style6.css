@@ -75,3 +75,39 @@
 @media (min-resolution: 2dppx) {
   .v6 { --ix-line: .5px; }
 }
+/* ---------- 애니메이션 ----------
+   1) 섹션에 들어오면 탭이 패널(모바일 = 카드) 뒤에서 하나씩 밀려 나옴 (위 → 아래 / 왼쪽 → 오른쪽 순서)
+   2) 현재 탭은 조금 더 튀어나옴 · 마우스 올리면 살짝 나옴
+   3) 탭 눌러 바꿀 때(.ix-keep)는 등장 애니메이션 생략 */
+@media (min-width: 1025px) {
+  .v6 .ix-tabs { align-items: flex-end; }   /* 폭이 늘어날 때 왼쪽으로만 튀어나오게 */
+  .v6 .ix-tab {
+    opacity: 0; transform: translateX(100%);
+    transition: background-color .3s ease, color .3s ease, width .35s var(--ease-out), opacity .3s ease, transform 0s;
+  }
+  .v6 .look.is-active .ix-tab {
+    opacity: 1; transform: none;
+    transition: background-color .3s ease, color .3s ease, width .35s var(--ease-out),
+                opacity .5s ease calc(.35s + var(--i) * 80ms), transform .7s var(--ease-out) calc(.35s + var(--i) * 80ms);
+  }
+  .v6 .ix-tab:hover { width: calc(var(--ix-w) + 4px); }
+  .v6 .ix-tab.is-on { width: calc(var(--ix-w) + 8px); }
+}
+@media (max-width: 1024px) {
+  .v6 .pd-card .ix-tabs { align-items: flex-end; }
+  .v6 .pd-card .ix-tab {
+    height: 34px; opacity: 0; transform: translateY(100%);
+    transition: background-color .3s ease, color .3s ease, height .35s var(--ease-out), opacity .3s ease, transform 0s;
+  }
+  .v6 .look.is-active .pd-card .ix-tab {
+    opacity: 1; transform: none;
+    transition: background-color .3s ease, color .3s ease, height .35s var(--ease-out),
+                opacity .45s ease calc(.3s + var(--i) * 70ms), transform .6s var(--ease-out) calc(.3s + var(--i) * 70ms);
+  }
+  .v6 .pd-card .ix-tab.is-on { height: 40px; }
+}
+.v6 .look.ix-keep .ix-tab { transition-delay: 0s !important; transition-duration: 0s !important; }
+.v6 .look.ix-hold .ix-tab { opacity: 1 !important; transform: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v6 .look .ix-tab { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
