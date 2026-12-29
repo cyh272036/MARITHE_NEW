@@ -42,7 +42,7 @@
   .v6 .ix-tab:nth-child(5) { z-index: 1; }
   .v6 .ix-tab:not(:first-child):not(.is-on)::before { display: none; }
   .v6 .ix-tab:hover { --bg: #f6f6f6; color: #333; }
-  .v6 .ix-tab + .ix-tab { box-shadow: inset 0 1px 0 #dcdcdc; }   /* 라운드가 없어 탭끼리 붙으니 사이에 1px 구분선 */
+  .v6 .ix-tab + .ix-tab { box-shadow: inset 0 var(--ix-line, 1px) 0 #e2e2e2; }   /* 탭 사이 구분선 (얇게 · 레티나는 0.5px) */
   .v6 .ix-tab.is-on, .v6 .ix-tab.is-on + .ix-tab { box-shadow: none; }
   .v6 .ix-tab.is-on { --bg: #fff; z-index: 10; color: #000; font-weight: 500; }   /* 현재 섹션 = 패널과 한 덩어리 */
 }
@@ -61,7 +61,7 @@
     color: #777; font-size: 11px; white-space: nowrap;
     transition: background-color .3s ease, color .3s ease;
   }
-  .v6 .pd-card .ix-tab + .ix-tab { box-shadow: inset 1px 0 0 #dcdcdc; }   /* 탭 사이 1px 구분선 */
+  .v6 .pd-card .ix-tab + .ix-tab { box-shadow: inset var(--ix-line, 1px) 0 0 #e2e2e2; }   /* 탭 사이 구분선 (얇게 · 레티나는 0.5px) */
   .v6 .pd-card .ix-tab.is-on, .v6 .pd-card .ix-tab.is-on + .ix-tab { box-shadow: none; }
   .v6 .pd-card .ix-tab.is-on { --bg: var(--paper, #fff); z-index: 2; color: #000; font-weight: 500; }
   .v6 .pd-card .ix-tab.is-on::before, .v6 .pd-card .ix-tab.is-on::after {
@@ -70,4 +70,8 @@
   .v6 .pd-card .ix-tab.is-on::before { right: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--ix-r) - .5px), var(--bg) var(--ix-r)); }
   .v6 .pd-card .ix-tab:first-child::before, .v6 .pd-card .ix-tab:last-child::after { display: none; }   /* 화면 양끝 탭은 바깥 곡선 없음 */
   .v6 .pd-card .ix-tab.is-on::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--ix-r) - .5px), var(--bg) var(--ix-r)); }
+}
+/* 구분선 굵기 : 고해상도 화면(레티나 · 모바일)은 0.5px 헤어라인 */
+@media (min-resolution: 2dppx) {
+  .v6 { --ix-line: .5px; }
 }
