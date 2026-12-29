@@ -80,17 +80,17 @@
    2) 현재 탭은 조금 더 튀어나옴 · 마우스 올리면 살짝 나옴
    3) 탭 눌러 바꿀 때(.ix-keep)는 등장 애니메이션 생략 */
 @media (min-width: 1025px) {
-  .v6 .ix-tabs { align-items: flex-end; --ix-spring: cubic-bezier(.34, 1.56, .64, 1); }   /* 폭이 늘어날 때 왼쪽으로만 튀어나오게 · 살짝 튕기는 이징 */
+  .v6 .ix-tabs { align-items: flex-end; --ix-spring: cubic-bezier(.16, 1, .3, 1); }   /* 폭이 늘어날 때 왼쪽으로만 튀어나오게 · 튕김 없이 부드럽게 감속 */
   .v6 .ix-tab {
     opacity: 0; transform: translateX(100%);
-    transition: background-color .3s ease, color .3s ease, width .5s var(--ix-spring), opacity .3s ease, transform 0s;
+    transition: background-color .3s ease, color .3s ease, width .7s var(--ix-spring), opacity .3s ease, transform 0s;
   }
   .v6 .look.is-active .ix-tab {
     opacity: 1; transform: none;
-    transition: background-color .3s ease, color .3s ease, width .5s var(--ix-spring),
+    transition: background-color .3s ease, color .3s ease, width .7s var(--ix-spring),
                 opacity .5s ease calc(.35s + var(--i) * 80ms), transform .7s var(--ease-out) calc(.35s + var(--i) * 80ms);
   }
-  /* 호버 : 서류철 인덱스를 손으로 당긴 것처럼 툭 튀어나왔다가 살짝 되돌아옴 */
+  /* 호버 : 서류철 인덱스를 당긴 것처럼 부드럽게 미끄러져 나옴 */
   .v6 .ix-tab:hover { width: calc(var(--ix-w) + 16px); }
   .v6 .ix-tab.is-on { width: calc(var(--ix-w) + 8px); }
   .v6 .ix-tab.is-on:hover { width: calc(var(--ix-w) + 16px); }
