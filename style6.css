@@ -6,7 +6,7 @@
 .ix-tabs { display: none; }
 
 @media (min-width: 1025px) {
-  .v6 .look { --ix-w: 40px; --ix-h: 128px; --ix-gap: 0px; --ix-r: 16px; }
+  .v6 .look { --ix-w: 40px; --ix-h: 128px; --ix-gap: 0px; --ix-r: 0px; }   /* 라운드 없음 (--ix-r: 0) */
 
   /* 탭 묶음 : 흰 패널 왼쪽 벽에 붙어서 세로로 쌓임 (패널 세로 가운데) */
   .v6 .ix-tabs {
@@ -42,13 +42,15 @@
   .v6 .ix-tab:nth-child(5) { z-index: 1; }
   .v6 .ix-tab:not(:first-child):not(.is-on)::before { display: none; }
   .v6 .ix-tab:hover { --bg: #f6f6f6; color: #333; }
+  .v6 .ix-tab + .ix-tab { box-shadow: inset 0 1px 0 #dcdcdc; }   /* 라운드가 없어 탭끼리 붙으니 사이에 1px 구분선 */
+  .v6 .ix-tab.is-on, .v6 .ix-tab.is-on + .ix-tab { box-shadow: none; }
   .v6 .ix-tab.is-on { --bg: #fff; z-index: 10; color: #000; font-weight: 500; }   /* 현재 섹션 = 패널과 한 덩어리 */
 }
 /* 모바일 : 하단 상품 카드 윗변에 가로 책갈피 탭 (WOMEN ~ UNDERWEAR)
    - 현재 탭 = 흰색(카드와 한 덩어리 · 양옆 아래가 오목한 곡선으로 카드에 이어짐) · 나머지 연회색 */
 @media (max-width: 1024px) {
   .v6 .pd-card .ix-tabs {
-    --ix-r: 10px;
+    --ix-r: 0px;   /* 라운드 없음 */
     display: flex; position: absolute; left: 0; right: 0; bottom: 100%; height: 34px;
   }
   .v6 .pd-card .ix-tab {
@@ -59,6 +61,8 @@
     color: #777; font-size: 11px; white-space: nowrap;
     transition: background-color .3s ease, color .3s ease;
   }
+  .v6 .pd-card .ix-tab + .ix-tab { box-shadow: inset 1px 0 0 #dcdcdc; }   /* 탭 사이 1px 구분선 */
+  .v6 .pd-card .ix-tab.is-on, .v6 .pd-card .ix-tab.is-on + .ix-tab { box-shadow: none; }
   .v6 .pd-card .ix-tab.is-on { --bg: var(--paper, #fff); z-index: 2; color: #000; font-weight: 500; }
   .v6 .pd-card .ix-tab.is-on::before, .v6 .pd-card .ix-tab.is-on::after {
     content: ""; position: absolute; bottom: 0; width: var(--ix-r); height: var(--ix-r);
