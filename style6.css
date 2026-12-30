@@ -113,3 +113,20 @@
 @media (prefers-reduced-motion: reduce) {
   .v6 .look .ix-tab { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+/* ---------- 사진 호버 설명 박스 (PC) ----------
+   - 커서 오른쪽 아래에 어두운 박스 · 이름 + ↗ / 아래 한 줄 설명 · 나타날 때 살짝 커지며 페이드 */
+.ix-tip { display: none; }
+@media (min-width: 1025px) {
+  .v6 .ix-tip { display: block; position: absolute; left: 0; top: 0; z-index: 7; pointer-events: none; will-change: transform; }
+  .v6 .ix-tip-in {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 10px 14px; background: #15140d; color: #f1e9d6; border-radius: 0;
+    opacity: 0; transform: scale(.92); transform-origin: 0 0;
+    transition: opacity .35s ease, transform .5s cubic-bezier(.16, 1, .3, 1);
+  }
+  .v6 .ix-tip strong { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 400; white-space: nowrap; }
+  .v6 .ix-tip strong svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+  .v6 .ix-tip span { font-size: 14px; color: rgba(241, 233, 214, .7); white-space: nowrap; }
+  .v6 .look.ix-tip-on .ix-tip-in { opacity: 1; transform: none; filter: none; }
+  .v6 .look.ix-tip-on { cursor: pointer; }
+}
