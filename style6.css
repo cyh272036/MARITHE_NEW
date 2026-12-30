@@ -121,8 +121,8 @@
   .v6 .ix-tip-in {
     display: flex; flex-direction: column; gap: 4px;
     padding: 10px 14px; background: #15140d; color: #f1e9d6; border-radius: 0;
-    opacity: 0; transform: scale(.92); transform-origin: 0 0;
-    transition: opacity .35s ease, transform .5s cubic-bezier(.16, 1, .3, 1);
+    opacity: 0; transform: translateY(8px) scale(.96); transform-origin: 0 0; filter: blur(4px);
+    transition: opacity .6s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1), filter .6s cubic-bezier(.16, 1, .3, 1);   /* 천천히 떠오르며 선명해짐 */
   }
   .v6 .ix-tip strong { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 400; white-space: nowrap; }
   .v6 .ix-tip strong svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.3; }
